@@ -620,7 +620,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.110</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.111</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -1297,6 +1297,7 @@ body.nuit .card{border-color:#0a1520}
 <div class="c3 fd"><label>Coût soins €</label><input id="g_co" type="number" step="0.01" value="0"></div>
 <div class="c3 fd"><label>Majoration €/j</label><input id="g_ex" type="number" step="0.01" value="0"></div>
 </div>
+<div class="fd"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="g_croq" style="width:auto"> 🦴 Croquettes fournies par Cathy Pets (client venu sans nourriture — supplément <span id="g_croqTarif">5</span> €/jour)</label></div>
 <div class="fd"><label>Notes</label><textarea id="g_no"></textarea></div>
 <div class="il"><button class="btn bu" onclick="calcGrd()">🧮 Calculer</button><button class="btn gn" onclick="addGrd()">➕ Enregistrer</button></div>
 </div></div>
@@ -1744,6 +1745,7 @@ Tel : 06 12 34 56 78
   <button class="btn" id="nutTab-depot" onclick="nutShowTab('depot')" style="padding:5px 10px;font-size:11px;opacity:0.7;">🏪 Dépôt-Vente</button>
   <button class="btn" id="nutTab-produits" onclick="nutShowTab('produits')" style="padding:5px 10px;font-size:11px;opacity:0.7;">📦 Produits</button>
   <button class="btn" id="nutTab-histo" onclick="nutShowTab('histo')" style="padding:5px 10px;font-size:11px;opacity:0.7;">📋 Historique</button>
+  <button class="btn" id="nutTab-croq" onclick="nutShowTab('croq')" style="padding:5px 10px;font-size:11px;opacity:0.7;background:#1a3020;border-color:#2a6030;color:#7bf0a0">🦴 Croquettes gardes</button>
 </div>
 
 <!-- ── VENTE EXPRESS ── -->
@@ -1850,6 +1852,12 @@ Tel : 06 12 34 56 78
 <div class="card"><div class="hd"><h3>⏳ Ventes Nutrica en attente de paiement</h3><span id="nutAttenteStats" style="font-size:11px;color:var(--mt);margin-left:8px"></span></div><div class="bd"><div id="nutAttenteTbl"></div></div></div>
 </div>
 
+<div id="nutTab-croq-panel" style="display:none">
+<div class="card" style="border-top:3px solid #22c55e"><div class="hd"><h3>🦴 Compte croquettes — gardes sans nourriture</h3><select id="croqYear" onchange="nutRenderCroq()" style="margin-left:auto;width:auto"></select></div><div class="bd">
+<div id="croqKpi" class="grid kpi" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px"></div>
+<div id="croqTbl"></div>
+</div></div>
+</div>
 <div id="nutTab-histo-panel" style="display:none">
 <div class="card"><div class="hd"><h3>📋 Historique des ventes Nutrica</h3><span id="nutHistoStats" style="font-size:11px;color:var(--mt)"></span></div><div class="bd"><div id="nutHistoTbl"></div></div></div>
 </div>
@@ -4624,6 +4632,11 @@ document.getElementById('q_contrat_pec').addEventListener('change',function(){
       <div class="c4 fd"><label>Chat €/jour</label><input id="s_gc" type="number" step="0.01" placeholder="15"></div>
       <div class="c4 fd"><label>NAC €/jour</label><input id="s_gn" type="number" step="0.01" placeholder="25"></div>
     </div>
+    <div class="row" style="margin-top:6px">
+      <div class="c6 fd"><label>🦴 Croquettes fournies — vente €/jour</label><input id="s_croq" type="number" step="0.01" placeholder="5"></div>
+      <div class="c6 fd"><label>🦴 Croquettes — coût d'achat €/jour</label><input id="s_croqCout" type="number" step="0.01" placeholder="1.50"></div>
+    </div>
+    <div class="nt" style="font-size:10px;color:var(--mt)">Coche « Croquettes fournies » sur une garde quand le client vient sans nourriture : supplément automatique sur la facture, et suivi dans Nutrica → 🦴 Croquettes gardes.</div>
   </div>
 </div>
 
@@ -6945,7 +6958,7 @@ function applyMode(){
 }
 
 // Appliquer au chargement
-setTimeout(function(){applyMode()},200);
+setTimeout(function(){applyMode();try{var e=$('g_croqTarif');if(e)e.textContent=E(db.settings.croqPrix||5).toFixed(0)}catch(x){}},200);
 document.querySelectorAll('.nb').forEach(function(b){b.addEventListener('click',function(){sTab(b.dataset.t)})});
 function sTab(t){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'&&COMPTA_TABS.indexOf(t)<0)t='fac';
@@ -7661,7 +7674,8 @@ function addGrd(){
   calcGrd();
   var accs=[];try{accs=getAccList('gd')}catch(e){}
   var g={id:uid('g'),ref:'GA-'+(act(db.gardes).length+1).toString().padStart(4,'0'),clientId:V('g_cl'),animalIds:aniIds,animalId:aniIds[0]||'',accompagnants:accs,type:V('g_type')||'garde_domicile',villeDepart:V('g_villeA')||'',villePEC:V('g_villePEC')||'',villeArrivee:V('g_villeB')||'',start:V('g_st'),end:V('g_en'),durationMode:V('g_dm'),priceMode:V('g_pm'),price:E(V('g_pr')),cost:E(V('g_co')),extra:E(V('g_ex')),notes:V('g_no')};
-  stamp(g);db.gardes.push(g);lH('garde','Garde: '+g.ref);sav();
+  g.croquettes=!!($('g_croq')&&$('g_croq').checked);
+  stamp(g);db.gardes.push(g);lH('garde','Garde: '+g.ref+(g.croquettes?' (croquettes fournies)':''));sav();
   if(_gcToken) gcAutoExportGarde(g);
   var gz=$('g_aniZone');if(gz)gz.innerHTML='';
   var ga=$('g_accZone');if(ga)ga.innerHTML='';
@@ -9358,7 +9372,7 @@ function addNut(){var n={id:uid('n'),name:V('n_nm'),stock:E(V('n_st')),cost:E(V(
 
 // ═══ NUTRICA — SOUS-ONGLETS ═══
 function nutShowTab(t){
-  ['vente','attente','depot','produits','histo'].forEach(function(k){
+  ['vente','attente','depot','produits','histo','croq'].forEach(function(k){
     var p=$('nutTab-'+k+'-panel');
     var b=$('nutTab-'+k);
     if(p)p.style.display=(k===t)?'block':'none';
@@ -9369,6 +9383,7 @@ function nutShowTab(t){
   });
   if(t==='vente')nutInitVente();
   if(t==='histo')nutRenderHisto();
+  if(t==='croq')nutRenderCroq();
   if(t==='depot')depInit();
   if(t==='attente')nutRenderAttente();
 }
@@ -9572,6 +9587,30 @@ function nutVenteFacturer(payNow){
   if(!payNow){setTimeout(function(){nutShowTab('attente')},600)}
 }
 
+// V80.111 : compte croquettes — toutes les gardes cochées « croquettes fournies »
+function nutRenderCroq(){
+  var sel=$('croqYear');if(!sel)return;
+  var all=act(db.gardes).filter(function(g){return g.croquettes});
+  var years={};all.forEach(function(g){var y=(g.start||'').slice(0,4);if(y)years[y]=1});
+  var cur=sel.value||String(new Date().getFullYear());
+  sel.innerHTML='<option value="all">Toutes années</option>'+Object.keys(years).sort().reverse().map(function(y){return '<option value="'+y+'"'+(y===cur?' selected':'')+'>'+y+'</option>'}).join('');
+  if(!sel.value)sel.value=years[cur]?cur:'all';
+  var y=sel.value;
+  var gs=all.filter(function(g){return y==='all'||(g.start||'').slice(0,4)===y});
+  var pj=E(db.settings.croqPrix||5),cj=E(db.settings.croqCout||1.5);
+  var tJ=0,tCA=0,tCout=0,tFac=0,tEnc=0;var h='<table><thead><tr><th>Réf</th><th>Client</th><th>Animaux</th><th>Du</th><th>Au</th><th>Jours</th><th>Vente</th><th>Coût</th><th>Marge</th><th>Facture</th></tr></thead><tbody>';
+  gs.sort(function(a,b){return (b.start||'').localeCompare(a.start||'')}).forEach(function(g){
+    var nj=grdJours(g),na=(g.animalIds||[]).length||1,u=nj*na;
+    var f=act(db.factures).find(function(x){return x.gardeId===g.id});
+    var lf=f&&(f.lignes||[]).find(function(l){return l.croquettes});
+    var ca=lf?E(lf.montant):u*pj,cout=u*cj;
+    tJ+=u;tCA+=ca;tCout+=cout;if(f)tFac+=ca;if(f&&f.status==='payée')tEnc+=ca;
+    h+='<tr><td><b>'+esc(g.ref)+'</b></td><td>'+esc(cN(g.clientId))+'</td><td>'+esc(aNs(g))+'</td><td>'+(g.start?new Date(g.start).toLocaleDateString('fr-FR'):'—')+'</td><td>'+(g.end?new Date(g.end).toLocaleDateString('fr-FR'):'—')+'</td><td>'+u+'</td><td>'+euro(ca)+'</td><td>'+euro(cout)+'</td><td style="color:'+(ca-cout>=0?'var(--a2)':'var(--rd)')+'">'+euro(ca-cout)+'</td><td>'+(f?'<span class="pill '+(f.status==='payée'?'gt':'yl')+'">'+esc(f.ref)+(lf?'':' ⚠️ sans ligne')+'</span>':'<span class="pill gy">non facturée</span>')+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  $('croqTbl').innerHTML=gs.length?h:'<div class="itm" style="color:var(--mt)">Aucune garde avec croquettes fournies'+(y!=='all'?' en '+y:'')+'. Coche « 🦴 Croquettes fournies » sur une garde.</div>';
+  $('croqKpi').innerHTML='<div class="card"><div class="lb">Jours·animaux</div><div class="vl">'+tJ+'</div></div><div class="card"><div class="lb">CA croquettes</div><div class="vl" style="color:var(--a2)">'+euro(tCA)+'</div></div><div class="card"><div class="lb">Coût estimé ('+cj.toFixed(2)+' €/j)</div><div class="vl" style="color:var(--rd)">'+euro(tCout)+'</div></div><div class="card"><div class="lb">Marge · facturé / encaissé</div><div class="vl" style="font-size:14px">'+euro(tCA-tCout)+'<br><span style="font-size:11px;color:var(--mt)">'+euro(tFac)+' / '+euro(tEnc)+'</span></div></div>';
+}
 function nutRenderHisto(){
   var tbl=$('nutHistoTbl');var stats=$('nutHistoStats');
   var ventes=act(db.factures).filter(function(f){return f.activityType==='nutrica'});
@@ -10582,23 +10621,32 @@ function facExpressFromTr(id){
   proposeMailPro('facture',inv.id);
 }
 
+// V80.111 : jours de garde (pour le supplément croquettes)
+function grdJours(g){try{var s=new Date(g.start),e=new Date(g.end);var d=Math.ceil((e-s)/864e5);return d>0?d:1}catch(x){return 1}}
 function facExpressFromGrd(id){
   var g=db.gardes.find(function(x){return x.id===id});
   if(!g){alert('Garde introuvable');return}
   var existing=act(db.factures).find(function(f){return f.gardeId===id});
   if(existing){alert('Déjà facturé : '+existing.ref);return}
-  if(!confirm('Facturer express '+g.ref+' — '+euro(g.price)+' pour '+cN(g.clientId)+' ?'))return;
+  if(!confirm('Facturer express '+g.ref+' — '+euro(g.price)+(g.croquettes?' + croquettes '+euro(grdJours(g)*((g.animalIds||[]).length||1)*E(db.settings.croqPrix||5)):'')+' pour '+cN(g.clientId)+' ?'))return;
   var tva=(db.settings.tvaRate!==undefined&&db.settings.tvaRate!==''&&db.settings.tvaRate!==null?E(db.settings.tvaRate):20);
   var debut=g.start?new Date(g.start).toLocaleDateString('fr-FR'):'?';
   var fin=g.end?new Date(g.end).toLocaleDateString('fr-FR'):'?';
   var lignes=[{desc:'Garde animalière '+g.ref+' — '+aNs(g)+' — du '+debut+' au '+fin,qty:1,pu:E(g.price),montant:E(g.price)}];
+  var totalFac=E(g.price);
+  if(g.croquettes){
+    var nj=grdJours(g),pj=E(db.settings.croqPrix||5),na=(g.animalIds||[]).length||1;
+    var mt=nj*na*pj;
+    lignes.push({desc:'Alimentation fournie par Cathy Pets (croquettes) — '+nj+' j × '+na+' animal(aux) — CGV art. 5',qty:nj*na,pu:pj,montant:mt,croquettes:true});
+    totalFac+=mt;
+  }
   var yr=g.start?new Date(g.start).getFullYear():_Y;
   var inv={
     id:uid('f'),ref:nextFacRef(),
     clientId:g.clientId,animalIds:g.animalIds||[],animalId:g.animalId||'',
     gardeId:g.id,quoteId:null,
     objet:'Garde animalière — '+g.ref+' — '+aNs(g),
-    lignes:lignes,total:E(g.price),tva:tva,remise:0,
+    lignes:lignes,total:totalFac,tva:tva,remise:0,
     acompte:0,paiement:'virement',paiementAcompte:'',notes:'',
     date:g.start?(g.start.slice(0,10)):tdy(),echeance:'',activityType:'garde',mode:'express-garde',status:'emise'
   };
@@ -11309,10 +11357,10 @@ function eGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)retu
   _editModalCliId=g.clientId;
   var aniPickerHtml=renderMultiAniPicker('egd',g.clientId);
   var accBlockHtml=renderAccBlock('egd');
-  oMo('✏️ '+g.ref,aniPickerHtml+accBlockHtml+'<div class="row"><div class="c6 fd"><label>Entrée</label><input id="eg_s" type="datetime-local" value="'+esc(g.start)+'"></div><div class="c6 fd"><label>Sortie</label><input id="eg_e" type="datetime-local" value="'+esc(g.end)+'"></div><div class="c4 fd"><label>Vente €</label><input id="eg_p" type="number" step="0.01" value="'+(g.price||0)+'"></div><div class="c4 fd"><label>Coût €</label><input id="eg_c" type="number" step="0.01" value="'+(g.cost||0)+'"></div><div class="c4 fd"><label>Extra €</label><input id="eg_x" type="number" step="0.01" value="'+(g.extra||0)+'"></div></div><div class="fd"><label>Notes</label><textarea id="eg_no">'+esc(g.notes)+'</textarea></div>','<button class="btn rd" onclick="delRec(\'gardes\',\''+id+'\',\''+esc(g.ref)+'\')">🗑️</button> <button class="btn" onclick="addRecurrence(\''+id+'\')" style="background:#1a2a3a;border-color:#7c3aed;color:#a78bfa">🔄 Récurrence</button> <button class="btn og" onclick="printContratGarde(\''+id+'\')">📄 Contrat</button> <button class="btn gn" onclick="sGrd(\''+id+'\')">💾</button>');
+  oMo('✏️ '+g.ref,aniPickerHtml+accBlockHtml+'<div class="row"><div class="c6 fd"><label>Entrée</label><input id="eg_s" type="datetime-local" value="'+esc(g.start)+'"></div><div class="c6 fd"><label>Sortie</label><input id="eg_e" type="datetime-local" value="'+esc(g.end)+'"></div><div class="c4 fd"><label>Vente €</label><input id="eg_p" type="number" step="0.01" value="'+(g.price||0)+'"></div><div class="c4 fd"><label>Coût €</label><input id="eg_c" type="number" step="0.01" value="'+(g.cost||0)+'"></div><div class="c4 fd"><label>Extra €</label><input id="eg_x" type="number" step="0.01" value="'+(g.extra||0)+'"></div></div><div class="fd"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="eg_croq" style="width:auto"'+(g.croquettes?' checked':'')+'> 🦴 Croquettes fournies par Cathy Pets ('+E(db.settings.croqPrix||5).toFixed(2)+' €/jour)</label></div><div class="fd"><label>Notes</label><textarea id="eg_no">'+esc(g.notes)+'</textarea></div>','<button class="btn rd" onclick="delRec(\'gardes\',\''+id+'\',\''+esc(g.ref)+'\')">🗑️</button> <button class="btn" onclick="addRecurrence(\''+id+'\')" style="background:#1a2a3a;border-color:#7c3aed;color:#a78bfa">🔄 Récurrence</button> <button class="btn og" onclick="printContratGarde(\''+id+'\')">📄 Contrat</button> <button class="btn gn" onclick="sGrd(\''+id+'\')">💾</button>');
   setTimeout(function(){setPickerAniIds('egd',getAniIds(g));setAccList('egd',g.accompagnants||[])},50);
 }
-function sGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)return;stamp(g);g.start=V('eg_s');g.end=V('eg_e');g.price=E(V('eg_p'));g.cost=E(V('eg_c'));g.extra=E(V('eg_x'));g.notes=V('eg_no');
+function sGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)return;stamp(g);g.start=V('eg_s');g.end=V('eg_e');g.price=E(V('eg_p'));g.cost=E(V('eg_c'));g.extra=E(V('eg_x'));g.notes=V('eg_no');g.croquettes=!!($('eg_croq')&&$('eg_croq').checked);
   g.animalIds=getPickerAniIds('egd');g.animalId=g.animalIds[0]||'';g.accompagnants=getAccList('egd');
   lH('edit','Garde: '+g.ref);sav();cMo()}
 var _eqLigneCount=0;
@@ -12365,7 +12413,7 @@ function rCli(filterQuery){
 function filterCliTable(val){rCli(val);}
 function rAni(){rTbl('anTbl',['Animal','Client','Espèce','Race','CITES',''],act(db.animaux).map(function(a){return '<tr><td>'+a.nom+'</td><td>'+cN(a.clientId)+'</td><td>'+a.espece+'</td><td>'+(a.race||'')+'</td><td>'+(a.cites||'')+'</td><td><button class="btn sm bu" onclick="eAni(\''+a.id+'\')">✏️</button></td></tr>'}))}
 function rTrp(){try{rRentaHist()}catch(e){}rTbl('trTbl',['Réf','Date','Client','Trajet','Km','Coût','TTC','HT','Brute','Nette','Extras','GPS',''],act(db.transports).map(function(t){var l=tLegs(t);var tr=l.length<=3?l.join(' → '):(l[0]+' → ... → '+l[l.length-1]);var co=totalCostTr(t);var m=fmtMarg(t.price,co);var gmUrl=l.length>1?'https://www.google.com/maps/dir/?api=1&origin='+l.map(encodeURIComponent)[0]+'&destination='+l.map(encodeURIComponent)[l.length-1]+(l.length>2?'&waypoints='+l.slice(1,l.length-1).map(encodeURIComponent).join('|'):'')+'&travelmode=driving':'';var gmNoToll=gmUrl?gmUrl+'&avoid=tolls':'';var hasFac=act(db.factures).find(function(f){return f.transportId===t.id});return '<tr><td>'+t.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+'</td><td>'+t.date+'</td><td>'+cN(t.clientId)+'</td><td style="font-size:11px">'+tr+'</td><td>'+(t.kmManual||0)+'</td><td>'+euro(co)+'</td><td>'+euro(t.price)+'</td><td>'+euro(m.priceHT)+'</td><td style="color:'+(m.brute>=0?'var(--a2)':'var(--rd)')+'">'+euro(m.brute)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="font-size:10px">'+extraHtml(t)+'</td><td style="white-space:nowrap">'+(gmUrl?'<a class="btn sm bu" href="'+gmUrl+'" target="_blank" title="Rapide">🚀</a> <a class="btn sm" style="background:#16332015;border-color:#22a69340;color:#22a693" href="'+gmNoToll+'" target="_blank" title="Sans péage">🌿</a>':'')+'</td><td style="display:flex;gap:3px;flex-wrap:wrap"><button class="btn sm bu" onclick="eTr(\''+t.id+'\')">✏️</button><button class="btn sm og" onclick="dupTr(\''+t.id+'\')" title="Dupliquer">📋</button>'+(t.livraison?'<span class="pill gt" style="font-size:8px" title="Livré le '+t.livraison.date+' à '+t.livraison.heure+'">📦✓</span>':'<button class="btn sm" style="background:#2a1a05;border-color:#8a5a1a;color:#f0a060" onclick="livraisonModal(\''+t.id+'\')" title="Compte-rendu de livraison (photo + email bien arrivé)">📦</button>')+((t.date||'')>=tdy()?(t.placesDispo>0?'<button class="btn sm" style="background:#0a2c3d;border-color:#2a5a8d;color:#7ab7fc" onclick="publierPlaces(\''+t.id+'\')" title="Places publiées : '+t.placesDispo+' — modifier">📢'+t.placesDispo+'</button>':'<button class="btn sm" style="background:#0a1a2d;border-color:#2a4a6d;color:#6a9acc" onclick="publierPlaces(\''+t.id+'\')" title="Publier les places libres sur la plateforme (co-voiturage animaux)">📢</button>'):'')+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromTr(\''+t.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
-function rGrd2(){var typeIcons={garde_domicile:'🏡',garde_famille:'👨‍👩‍👧',pension:'🏠',promenade:'🐕',veterinaire:'🩺',combine:'🚗🏡'};rTbl('grTbl',['Réf','Type','Animal','Trajet','Entrée','Sortie','Coût','TTC','Nette HT',''],act(db.gardes).map(function(g){var m=fmtMarg(g.price,E(g.cost));var hasFac=act(db.factures).find(function(f){return f.gardeId===g.id});var ico=typeIcons[g.type||'garde_domicile']||'🏡';var trajet='';if(g.villeDepart)trajet+=g.villeDepart;if(g.villePEC)trajet+=(trajet?' → ':'')+g.villePEC;if(g.villeArrivee)trajet+=(trajet?' → ':'')+g.villeArrivee;return '<tr><td>'+g.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+'</td><td title="'+(g.type||'garde_domicile')+'">'+ico+'</td><td>'+aNs(g)+'</td><td style="font-size:11px">'+esc(trajet)+'</td><td>'+fD(g.start)+'</td><td>'+fD(g.end)+'</td><td>'+euro(g.cost||0)+'</td><td>'+euro(g.price)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="display:flex;gap:3px"><button class="btn sm bu" onclick="eGrd(\''+g.id+'\')">✏️</button>'+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromGrd(\''+g.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
+function rGrd2(){var typeIcons={garde_domicile:'🏡',garde_famille:'👨‍👩‍👧',pension:'🏠',promenade:'🐕',veterinaire:'🩺',combine:'🚗🏡'};rTbl('grTbl',['Réf','Type','Animal','Trajet','Entrée','Sortie','Coût','TTC','Nette HT',''],act(db.gardes).map(function(g){var m=fmtMarg(g.price,E(g.cost));var hasFac=act(db.factures).find(function(f){return f.gardeId===g.id});var ico=typeIcons[g.type||'garde_domicile']||'🏡';var trajet='';if(g.villeDepart)trajet+=g.villeDepart;if(g.villePEC)trajet+=(trajet?' → ':'')+g.villePEC;if(g.villeArrivee)trajet+=(trajet?' → ':'')+g.villeArrivee;return '<tr><td>'+g.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+(g.croquettes?' <span title="Croquettes fournies" style="font-size:11px">🦴</span>':'')+'</td><td title="'+(g.type||'garde_domicile')+'">'+ico+'</td><td>'+aNs(g)+'</td><td style="font-size:11px">'+esc(trajet)+'</td><td>'+fD(g.start)+'</td><td>'+fD(g.end)+'</td><td>'+euro(g.cost||0)+'</td><td>'+euro(g.price)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="display:flex;gap:3px"><button class="btn sm bu" onclick="eGrd(\''+g.id+'\')">✏️</button>'+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromGrd(\''+g.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
 function rDev2(){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'){
     // V80.95 : vue comptable — pas de statut, pas de validation, lecture + PDF seulement
@@ -14456,6 +14504,7 @@ function rSet(){
   sv('s_gd', s.guardDog||28);
   sv('s_gc', s.guardCat||15);
   sv('s_gn', s.guardNac||25);
+  sv('s_croq', s.croqPrix||5);sv('s_croqCout', s.croqCout||1.5);
   sv('s_sumup', s.sumupUrl||'');
   sv('s_avisUrl', s.avisUrl||'');
   sv('s_objCA', s.objCA||'');
@@ -14522,6 +14571,7 @@ function savSet(){
   sv2('guardDog','s_gd',28);
   sv2('guardCat','s_gc',15);
   sv2('guardNac','s_gn',25);
+  sv2('croqPrix','s_croq',5);sv2('croqCout','s_croqCout',1.5);
   s.autoSaveLocal=V('s_asl')==='1'?1:0;
   s.autoSaveCloud=V('s_asc')==='1'?1:0;
   var obj=parseFloat(V('s_objmois')||'0');
