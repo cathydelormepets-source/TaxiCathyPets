@@ -621,7 +621,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V81.6</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V81.7</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -7702,18 +7702,49 @@ function waOpen(cur,cl,optsHtml,genCall){
 // Lien de téléchargement du PDF via Google Drive, avec diagnostic précis quand Drive refuse
 function waDocTry(c){
   if(_waCur!==c||!c.blob)return;
-  var cfg=false;try{cfg=!!_gcToken||!!(db.settings&&db.settings.gcClientId)}catch(e){}
-  if(!cfg||typeof driveUpload!=='function'){waDocNoLink(c,'');return}
   waSt(c,'⏳ PDF prêt — création du lien de téléchargement pour le client…');
-  waDocProbe(function(state){
+  // V81.7 : 1) lien hébergé par Cathy Pets (aucun réglage, marche partout)  2) à défaut, Google Drive
+  waDocHost(c,function(url){
     if(_waCur!==c)return;
-    if(state!=='ok'){waDocNoLink(c,state);return}
-    waDocLink(c,function(url){
+    if(url){c.link=url;waBuild(c);waSt(c,'✅ Prêt. Le lien du PDF est dans le message (valable 90 jours) : appuie sur le bouton vert, WhatsApp s\'ouvre sur la conversation, il ne reste qu\'à envoyer.');return}
+    var cfg=false;try{cfg=!!_gcToken||!!(db.settings&&db.settings.gcClientId)}catch(e){}
+    if(!cfg||typeof driveUpload!=='function'){waDocNoLink(c,c.hostErr||'');return}
+    waDocProbe(function(state){
       if(_waCur!==c)return;
-      if(url){c.link=url;waBuild(c);waSt(c,'✅ Prêt. Le lien du PDF est dans le message : appuie sur le bouton vert, WhatsApp s\'ouvre sur la conversation, il ne reste qu\'à envoyer.')}
-      else waDocNoLink(c,'err');
+      if(state!=='ok'){waDocNoLink(c,state);return}
+      waDocLink(c,function(u2){
+        if(_waCur!==c)return;
+        if(u2){c.link=u2;waBuild(c);waSt(c,'✅ Prêt. Le lien du PDF est dans le message : appuie sur le bouton vert, WhatsApp s\'ouvre sur la conversation, il ne reste qu\'à envoyer.')}
+        else waDocNoLink(c,'err');
+      });
     });
   });
+}
+var _waPageOk=null;
+function waDocHost(c,cb){
+  var done=false;function end(u,err){if(done)return;done=true;if(err)c.hostErr=err;cb(u||'')}
+  setTimeout(function(){end('','err')},45000);
+  var BASE='https://cathydelormepets-source.github.io/TaxiCathyPets/doc.html';
+  function page(next){
+    if(_waPageOk===true){next();return}
+    // la page doc.html doit être en ligne, sinon le client tomberait sur une erreur
+    fetch(BASE+'?t='+Date.now(),{method:'GET',cache:'no-store'}).then(function(r){_waPageOk=!!r.ok;if(r.ok)next();else end('','page')}).catch(function(){end('','page')});
+  }
+  try{
+    if(!c.b64||c.b64.length>4500000||typeof SUPABASE_URL==='undefined'||!(window.crypto&&crypto.getRandomValues)){end('','err');return}
+    page(function(){
+      var a=new Uint8Array(15);crypto.getRandomValues(a);
+      var id='';for(var i=0;i<a.length;i++)id+=('0'+a[i].toString(16)).slice(-2);
+      var H={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'};
+      var now=new Date(),exp=new Date(now.getTime()+90*864e5);
+      fetch(SUPABASE_URL+'/rest/v1/app_data',{method:'POST',headers:H,body:JSON.stringify({key:'cathy-pets-v4:doc:'+id,value:{n:c.fn,t:c.nom+' '+c.ref,b:c.b64,at:now.toISOString(),exp:exp.toISOString()},updated_at:now.toISOString()})})
+        .then(function(r){
+          if(!r.ok){end('','err');return}
+          end(BASE+'?i='+id);
+          try{fetch(SUPABASE_URL+'/rest/v1/app_data?key=like.'+encodeURIComponent('cathy-pets-v4:doc:*')+'&updated_at=lt.'+encodeURIComponent(new Date(Date.now()-90*864e5).toISOString()),{method:'DELETE',headers:H}).catch(function(){})}catch(e){}
+        }).catch(function(){end('','err')});
+    });
+  }catch(e){end('','err')}
 }
 function waDocProbe(cb){
   var renewed=false,fin=false;function end(s){if(!fin){fin=true;cb(s)}}
@@ -7758,7 +7789,7 @@ function waBuild(c){
     if(q&&c.optP){if(!c.up){try{c.up=genPecUrl(q)}catch(e){c.up=q.contratPecUrl||''}}var up=c.up;if(up)m+='\n\n📋 Contrat de prise en charge à remplir et signer :\n'+up}
   }
   if(c.kind==='grd'&&c.optG){if(!c.ug){try{var g=(db.gardes||[]).find(function(r){return r.id===c.id});c.ug=g?genGardeContratUrl(g):''}catch(e){c.ug=''}}if(c.ug)m+='\n\n✍️ À remplir et signer en ligne (2 minutes, depuis votre téléphone) :\n'+c.ug+'\n\nPensez à indiquer votre personne de confiance et votre assureur.'}
-  if(c.link)m+='\n\n📄 Votre '+c.nom+' en PDF :\n'+c.link;
+  if(c.link)m+='\n\n📄 Votre '+c.nom+' en PDF'+(c.link.indexOf('doc.html')>0?' (lien valable 90 jours)':'')+' :\n'+c.link;
   t.value=m+c.tail;
 }
 function waOpt(){var c=_waCur;if(!c)return;var a=$('wa_oA'),p=$('wa_oP'),g=$('wa_oG');c.optA=!!(a&&a.checked);c.optP=!!(p&&p.checked);c.optG=!!(g&&g.checked);waBuild(c)}
@@ -7767,7 +7798,8 @@ function waDocNoLink(c,state){
   var h='✅ PDF prêt, mais <b style="color:var(--or)">il ne partira pas tout seul</b>.<br>';
   if(state==='consent')h+='🔑 Google Drive n\'est pas autorisé pour l\'appli sur cet appareil.<br><button style="'+bt+'" onclick="waDocAuth()">🔑 Autoriser Google Drive (une seule fois)</button><br>';
   else if(state==='api')h+='⚙️ L\'API Google Drive n\'est pas activée dans ton projet Google Cloud.<br><a style="'+bt+'" target="_blank" rel="noopener" href="'+waDocApiUrl()+'">1. Activer l\'API Drive</a><button style="'+bt+'" onclick="waDocTry(_waCur)">2. Réessayer</button><br>';
-  else if(state==='err')h+='Le lien Google Drive n\'a pas pu être créé. <button style="'+bt+'" onclick="waDocTry(_waCur)">Réessayer</button><br>';
+  else if(state==='page')h+='📄 Il manque le fichier <b>doc.html</b> sur GitHub : uploade-le à côté de index.html, puis <button style="'+bt+'" onclick="_waPageOk=null;waDocTry(_waCur)">Réessayer</button><br>';
+  else if(state==='err')h+='Le lien de téléchargement n\'a pas pu être créé (connexion ?). <button style="'+bt+'" onclick="waDocTry(_waCur)">Réessayer</button><br>';
   h+='<span style="color:var(--mt)">En attendant : '+(c.mob?'« 📎 Joindre le PDF » envoie le fichier (tu choisis WhatsApp puis le contact).':'le bouton vert télécharge le PDF et ouvre la conversation ; glisse le fichier dedans, ou clique 📎 puis Document.')+'</span>';
   waSt(c,h);
 }
