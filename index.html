@@ -609,7 +609,7 @@ body.nuit .card{border-color:#0a1520}
 <button class="nb" data-t="retour" data-role="admin" style="border-left:3px solid #3b82f6">🔄 Retour client</button>
 <button class="nb" data-t="vitrine" data-role="admin" style="border-left:3px solid var(--pu)">🔗 Vitrine client</button>
 <button class="nb" data-t="plateforme" data-role="admin" style="border-left:3px solid #06b6d4">🌐 Plateforme Vercel</button>
-<button class="nb" data-t="pecrecus" data-role="admin" style="border-left:3px solid #ef4444">📋 PEC reçus</button>
+<button class="nb" data-t="pecrecus" data-role="admin" style="border-left:3px solid #ef4444">📋 Contrats signés reçus</button>
 <button class="nb" data-t="apercu" data-role="admin" style="border-left:3px solid #E8650A">👁️ Aperçu Plateforme</button>
 <button class="nb" data-t="avis" data-role="admin" style="border-left:3px solid var(--or)">⭐ Avis clients</button>
 <button class="nb" data-t="qrcode" style="border-left:3px solid #06b6d4">🔲 QR Code animal</button>
@@ -621,7 +621,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V81.3</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V81.5</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -631,6 +631,7 @@ body.nuit .card{border-color:#0a1520}
   <input id="globalSearchInput" type="text" placeholder="🔍 Recherche rapide — client, animal, devis, facture..." oninput="globalSearch(this.value)" style="width:100%;padding:12px 16px 12px 40px;font-size:14px;background:#0a1520;border:2px solid var(--ln);color:var(--tx);border-radius:12px;outline:none" onfocus="this.style.borderColor='var(--ac)'" onblur="this.style.borderColor='var(--ln)';setTimeout(function(){$('globalSearchResults').style.display='none'},200)">
   <div id="globalSearchResults" style="display:none;position:absolute;top:48px;left:0;right:0;background:#0d1a2a;border:1px solid var(--ac);border-radius:10px;max-height:350px;overflow-y:auto;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.4)"></div>
 </div>
+<div id="gs_dash"></div>
 <div id="rs_dash"></div>
 <!-- ACTIONS RAPIDES -->
 <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
@@ -4482,12 +4483,12 @@ document.getElementById('q_contrat_pec').addEventListener('change',function(){
 
 <!-- 📋 PEC REÇUS — Contrats signés par les clients sur la plateforme -->
 <section class="tab" id="pecrecus"><div class="sp">
-<div class="card"><div class="hd"><h3>📋 Contrats PEC reçus — Signés par tes clients sur la plateforme</h3></div><div class="bd">
+<div class="card"><div class="hd"><h3>📋 Contrats signés reçus — PEC de transport et contrats de garde</h3></div><div class="bd">
 
 <div style="padding:14px;background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(232,101,10,.05));border:1px solid rgba(239,68,68,.4);border-radius:8px;margin-bottom:14px">
   <div style="font-size:13px;font-weight:700;color:#ef4444;margin-bottom:6px">📋 Récupération automatique des contrats PEC</div>
   <div style="font-size:12px;color:var(--mt);line-height:1.6">
-    Quand un client signe un contrat PEC sur <code style="background:#1a1a1a;padding:2px 6px;border-radius:3px">contrat-transport.html</code>, il est automatiquement <b>sauvegardé ici</b>.<br>
+    Quand un client signe en ligne un contrat PEC de transport ou un contrat de garde, il est automatiquement <b>sauvegardé ici</b>, avec tout ce qu'il a rempli et sa signature.<br>
     Tu n'as plus à fouiller dans tes emails ! ✨
   </div>
 </div>
@@ -7630,7 +7631,7 @@ function rsPjDel(id,i){
 }
 function rsPjView(id,i){var f=rsFiche(id);if(!f||!f.pj||!f.pj[i])return;var w=window.open('','_blank');if(w){w.document.write('<title>'+esc(f.pj[i].n||'')+'</title><img src="'+f.pj[i].d+'" style="max-width:100%">');w.document.close()}}
 
-// ═══ V81.3 : ENVOI DEVIS / FACTURE PAR WHATSAPP — ouverture directe de la conversation du client ═══
+// ═══ V81.4 : ENVOI DEVIS / FACTURE / CONTRAT DE GARDE PAR WHATSAPP — ouverture directe de la conversation du client ═══
 var _waCur=null;
 function waIsMobile(){try{var u=navigator.userAgent||'';return /Android|iPhone|iPad|iPod/i.test(u)||(/Macintosh/i.test(u)&&navigator.maxTouchPoints>1)}catch(e){return false}}
 function waSt(c,m){var e=$('wa_st');if(e&&_waCur===c)e.innerHTML=m}
@@ -7649,16 +7650,45 @@ function waDoc(kind,id){
   }
   var isTr=isDev&&(!!x.contratPecUrl||((x.waypoints||[]).length>=2));
   var fn=(isDev?'Devis_':'Facture_')+String(x.ref||'').replace(/[^A-Za-z0-9_-]/g,'-')+'_CathyPets.pdf';
-  var mob=waIsMobile(),cur={kind:kind,id:id,ref:x.ref||'',tel:(typeof _waNum==='function'?_waNum(cl.tel):''),file:null,fn:fn,b64:null,link:'',mob:mob,isDev:isDev,nom:(isDev?'devis':((x.status==='avoir'||x.mode==='avoir'||E(x.total)<0)?'avoir':'facture')),head:head,tail:'\n\nCathy Pets — '+ENT('entTel1'),optA:isDev,optP:isTr};
+  var cur={kind:kind,id:id,ref:x.ref||'',fn:fn,isDev:isDev,nom:(isDev?'devis':((x.status==='avoir'||x.mode==='avoir'||E(x.total)<0)?'avoir':'facture')),head:head,optA:isDev,optP:isTr};
+  var opts=isDev?waChk('wa_oA',true,'Lien pour voir et signer le devis en ligne')+waChk('wa_oP',isTr,'Lien du contrat de prise en charge (PEC) à remplir et signer'):'';
+  var gen=isDev?(typeof printDevisPro==='function'?printDevisPro:null):(typeof printFacturePro==='function'?printFacturePro:null);
+  waOpen(cur,cl,opts,function(){if(gen)gen(id)});
+}
+function waChk(id,on,label){return '<label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+' onchange="waOpt()" style="width:18px;height:18px;accent-color:#25d366"> '+label+'</label>'}
+// Contrat de garde à envoyer au client (lien de signature en ligne + PDF du contrat)
+function waGarde(id){
+  var g=(db.gardes||[]).find(function(r){return r.id===id});if(!g)return;
+  var cl=db.clients.find(function(c){return c.id===g.clientId})||{};
+  var ids=g.animalIds&&g.animalIds.length?g.animalIds:(g.animalId?[g.animalId]:[]);
+  var noms=ids.map(function(aid){var a=db.animaux.find(function(y){return y.id===aid});return a?a.nom:''}).filter(Boolean).join(', ');
+  function d(v){var t=new Date(v);return isNaN(t)?'':t.toLocaleDateString('fr-FR')}
+  var head='Bonjour'+(cl.prenom?' '+cl.prenom:'')+',\n\nVoici votre contrat de garde '+(g.ref||'')+(noms?' pour '+noms:'')+(d(g.start)&&d(g.end)?', du '+d(g.start)+' au '+d(g.end):'')+'.';
+  var cur={kind:'grd',id:id,ref:g.ref||'',fn:'Contrat_garde_'+String(g.ref||'').replace(/[^A-Za-z0-9_-]/g,'-')+'_CathyPets.pdf',isDev:false,nom:'contrat de garde',head:head,optG:true};
+  waOpen(cur,cl,waChk('wa_oG',true,'Lien pour remplir et signer le contrat en ligne'),function(){if(typeof printContratGarde==='function')printContratGarde(id)});
+}
+// Exemplaire du contrat de garde signé, renvoyé au client
+function waGardeSigne(pecId){
+  var c=(typeof _pecCache!=='undefined'&&_pecCache||[]).find(function(x){return x.id===pecId});if(!c){showToast('Contrat introuvable');return}
+  var gd=c.garde||{},k=c.client||{};
+  var head='Bonjour'+(k.prenom?' '+k.prenom:'')+',\n\nVoici votre exemplaire du contrat de garde '+(gd.ref||'')+', signé en ligne le '+String(c.dateSignature||'').split(' ')[0]+'.\nMerci de votre confiance.';
+  var cur={kind:'gsig',id:pecId,ref:gd.ref||'',fn:'Contrat_garde_signe_'+String(gd.ref||'').replace(/[^A-Za-z0-9_-]/g,'-')+'_CathyPets.pdf',isDev:false,nom:'contrat de garde signé',head:head};
+  waOpen(cur,{prenom:k.prenom||'',nom:k.nom||c.signataire||'',tel:k.tel||''},'',function(){printGardeSigne(pecId)});
+}
+// Fenêtre commune : message, PDF, lien Drive, ouverture de la conversation
+function waOpen(cur,cl,optsHtml,genCall){
+  var mob=waIsMobile(),fn=cur.fn;
+  cur.tel=(typeof _waNum==='function'?_waNum(cl.tel):'');cur.file=null;cur.b64=null;cur.link='';cur.mob=mob;cur.tail='\n\nCathy Pets — '+ENT('entTel1');
   _waCur=cur;
-  var bd='<div id="wa_st" style="padding:10px 12px;border-radius:10px;background:#0a1520;border:1px solid var(--ln);font-size:13px;line-height:1.5;margin-bottom:10px">⏳ Préparation du PDF…</div>'+(isDev?'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:13px"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="wa_oA" checked onchange="waOpt()" style="width:18px;height:18px;accent-color:#25d366"> Lien pour voir et signer le devis en ligne</label><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="wa_oP"'+(isTr?' checked':'')+' onchange="waOpt()" style="width:18px;height:18px;accent-color:#25d366"> Lien du contrat de prise en charge (PEC) à remplir et signer</label></div>':'')+'<div class="fd"><label>Message (modifiable)</label><textarea id="wa_txt" style="min-height:190px"></textarea></div><div style="font-size:11.5px;color:var(--mt)">'+(cur.tel?'Conversation : '+esc(cN(x.clientId))+' — '+esc(cl.tel):'⚠️ Pas de numéro sur la fiche client : WhatsApp te demandera de choisir le contact.')+'</div>';
+  var who=((cl.prenom||'')+' '+(cl.nom||'')).trim();
+  var bd='<div id="wa_st" style="padding:10px 12px;border-radius:10px;background:#0a1520;border:1px solid var(--ln);font-size:13px;line-height:1.5;margin-bottom:10px">⏳ Préparation du PDF…</div>'+(optsHtml?'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:13px">'+optsHtml+'</div>':'')+'<div class="fd"><label>Message (modifiable)</label><textarea id="wa_txt" style="min-height:190px"></textarea></div><div style="font-size:11.5px;color:var(--mt)">'+(cur.tel?'Conversation : '+esc(who)+' — '+esc(cl.tel):'⚠️ Pas de numéro de téléphone pour ce client : WhatsApp te demandera de choisir le contact.')+'</div>';
   var ft='<button class="btn" id="wa_go" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0" onclick="waDocGo()">🟢 Ouvrir WhatsApp'+(cur.tel?' — '+esc(cl.prenom||cl.nom||'client'):'')+'</button> '
     +(mob?'<button class="btn" id="wa_share" disabled style="opacity:.5" onclick="waDocShare()">📎 Joindre le PDF</button> ':'')
     +'<button class="btn" id="wa_dl" disabled style="opacity:.5" onclick="waDocDl()">⬇️ PDF</button> <button class="btn" onclick="cMo()">Fermer</button>';
-  oMo('🟢 WhatsApp — '+(isDev?'devis ':'facture ')+(x.ref||''),bd,ft);
+  oMo('🟢 WhatsApp — '+cur.nom+' '+cur.ref,bd,ft);
   waBuild(cur);
-  var gen=isDev?(typeof printDevisPro==='function'?printDevisPro:null):(typeof printFacturePro==='function'?printFacturePro:null),cap=null;
-  try{window._pdfCaptureHTML=null;window._pdfCapture=true;if(gen)gen(id);cap=window._pdfCaptureHTML}catch(e){}finally{window._pdfCapture=false}
+  var cap=null;
+  try{window._pdfCaptureHTML=null;window._pdfCapture=true;genCall();cap=window._pdfCaptureHTML}catch(e){console.error('waOpen',e)}finally{window._pdfCapture=false}
   if(!cap||!cap.html||typeof _pdfFromHtml!=='function'){waSt(cur,'⚠️ PDF impossible à préparer. Le bouton vert ouvre quand même WhatsApp avec le message.');return}
   _pdfFromHtml(cap.html,function(b64){
     if(_waCur!==cur)return;
@@ -7727,10 +7757,11 @@ function waBuild(c){
     if(q&&c.optA){if(!c.ua){try{c.ua=genDevisAccordUrl(q)}catch(e){c.ua=q.accordUrl||''}}var ua=c.ua;if(ua)m+='\n\n✍️ Voir le devis et le signer en ligne :\n'+ua}
     if(q&&c.optP){if(!c.up){try{c.up=genPecUrl(q)}catch(e){c.up=q.contratPecUrl||''}}var up=c.up;if(up)m+='\n\n📋 Contrat de prise en charge à remplir et signer :\n'+up}
   }
+  if(c.kind==='grd'&&c.optG){if(!c.ug){try{var g=(db.gardes||[]).find(function(r){return r.id===c.id});c.ug=g?genGardeContratUrl(g):''}catch(e){c.ug=''}}if(c.ug)m+='\n\n✍️ À remplir et signer en ligne (2 minutes, depuis votre téléphone) :\n'+c.ug+'\n\nPensez à indiquer votre personne de confiance et votre assureur.'}
   if(c.link)m+='\n\n📄 Votre '+c.nom+' en PDF :\n'+c.link;
   t.value=m+c.tail;
 }
-function waOpt(){var c=_waCur;if(!c)return;var a=$('wa_oA'),p=$('wa_oP');c.optA=!!(a&&a.checked);c.optP=!!(p&&p.checked);waBuild(c)}
+function waOpt(){var c=_waCur;if(!c)return;var a=$('wa_oA'),p=$('wa_oP'),g=$('wa_oG');c.optA=!!(a&&a.checked);c.optP=!!(p&&p.checked);c.optG=!!(g&&g.checked);waBuild(c)}
 function waDocNoLink(c,state){
   var bt='padding:7px 12px;border-radius:9px;font-weight:700;font-size:12px;font-family:inherit;cursor:pointer;border:1px solid #25d366;background:#0b3d2a;color:#7dffb0;text-decoration:none;display:inline-block;margin:6px 6px 0 0';
   var h='✅ PDF prêt, mais <b style="color:var(--or)">il ne partira pas tout seul</b>.<br>';
@@ -7771,14 +7802,14 @@ function waDocGo(){
   var c=_waCur;if(!c)return;
   var txt=V('wa_txt');
   if(!c.link&&c.b64&&!c.mob){waDocDl();showToast('📎 PDF téléchargé : glisse-le dans la conversation WhatsApp')}
-  lH('mail','WhatsApp : '+(c.isDev?'devis ':'facture ')+c.ref+(c.link?' (lien PDF)':''));
+  lH('mail','WhatsApp : '+c.nom+' '+c.ref+(c.link?' (lien PDF)':''));
   window.open('https://wa.me/'+(c.tel||'')+'?text='+encodeURIComponent(txt),'_blank');
 }
 function waDocShare(){
   var c=_waCur;if(!c||!c.file)return;
   var txt=V('wa_txt'),ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files:[c.file]}))}catch(e){}
   if(!ok){waDocDl();showToast('PDF téléchargé : joins-le dans WhatsApp avec 📎');return}
-  lH('mail','WhatsApp (PDF joint) : '+(c.isDev?'devis ':'facture ')+c.ref);
+  lH('mail','WhatsApp (PDF joint) : '+c.nom+' '+c.ref);
   navigator.share({files:[c.file],text:txt,title:c.fn}).catch(function(e){if(e&&e.name==='AbortError')return;waDocDl();showToast('PDF téléchargé : joins-le dans WhatsApp avec 📎')});
 }
 function sTab(t){
@@ -12217,7 +12248,7 @@ function eGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)retu
   _editModalCliId=g.clientId;
   var aniPickerHtml=renderMultiAniPicker('egd',g.clientId);
   var accBlockHtml=renderAccBlock('egd');
-  oMo('✏️ '+g.ref,aniPickerHtml+accBlockHtml+'<div class="row"><div class="c6 fd"><label>Entrée</label><input id="eg_s" type="datetime-local" value="'+esc(g.start)+'"></div><div class="c6 fd"><label>Sortie</label><input id="eg_e" type="datetime-local" value="'+esc(g.end)+'"></div><div class="c4 fd"><label>Vente €</label><input id="eg_p" type="number" step="0.01" value="'+(g.price||0)+'"></div><div class="c4 fd"><label>Coût €</label><input id="eg_c" type="number" step="0.01" value="'+(g.cost||0)+'"></div><div class="c4 fd"><label>Extra €</label><input id="eg_x" type="number" step="0.01" value="'+(g.extra||0)+'"></div></div><div class="fd"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="eg_croq" style="width:auto"'+(g.croquettes?' checked':'')+'> 🦴 Croquettes fournies par Cathy Pets ('+E(db.settings.croqPrix||5).toFixed(2)+' €/jour)</label></div><div class="fd"><label>Notes</label><textarea id="eg_no">'+esc(g.notes)+'</textarea></div>','<button class="btn rd" onclick="delRec(\'gardes\',\''+id+'\',\''+esc(g.ref)+'\')">🗑️</button> <button class="btn" onclick="addRecurrence(\''+id+'\')" style="background:#1a2a3a;border-color:#7c3aed;color:#a78bfa">🔄 Récurrence</button> <button class="btn og" onclick="printContratGarde(\''+id+'\')">📄 Contrat</button> <button class="btn" style="background:#0a2c2a;border-color:#2a6a60;color:#7ad7c0" onclick="grdGenContrat(\''+id+'\')" title="Lien pour que le client valide et signe le contrat de garde sur internet">✍️ Signature en ligne</button> <button class="btn gn" onclick="sGrd(\''+id+'\')">💾</button>');
+  oMo('✏️ '+g.ref,aniPickerHtml+accBlockHtml+'<div class="row"><div class="c6 fd"><label>Entrée</label><input id="eg_s" type="datetime-local" value="'+esc(g.start)+'"></div><div class="c6 fd"><label>Sortie</label><input id="eg_e" type="datetime-local" value="'+esc(g.end)+'"></div><div class="c4 fd"><label>Vente €</label><input id="eg_p" type="number" step="0.01" value="'+(g.price||0)+'"></div><div class="c4 fd"><label>Coût €</label><input id="eg_c" type="number" step="0.01" value="'+(g.cost||0)+'"></div><div class="c4 fd"><label>Extra €</label><input id="eg_x" type="number" step="0.01" value="'+(g.extra||0)+'"></div></div><div class="fd"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="eg_croq" style="width:auto"'+(g.croquettes?' checked':'')+'> 🦴 Croquettes fournies par Cathy Pets ('+E(db.settings.croqPrix||5).toFixed(2)+' €/jour)</label></div><div class="fd"><label>Notes</label><textarea id="eg_no">'+esc(g.notes)+'</textarea></div>','<button class="btn rd" onclick="delRec(\'gardes\',\''+id+'\',\''+esc(g.ref)+'\')">🗑️</button> <button class="btn" onclick="addRecurrence(\''+id+'\')" style="background:#1a2a3a;border-color:#7c3aed;color:#a78bfa">🔄 Récurrence</button> <button class="btn og" onclick="printContratGarde(\''+id+'\')">📄 Contrat</button> '+(function(){var s=gsSigned(g);return s?'<button class="btn" style="background:rgba(212,168,67,.18);border-color:#d4a843;color:#d4a843" onclick="viewGardeSigne(\''+s.id+'\')">✍️ Contrat signé par le client</button> ':''})()+'<button class="btn" style="background:#0a2c2a;border-color:#2a6a60;color:#7ad7c0" onclick="grdGenContrat(\''+id+'\')" title="Lien pour que le client valide et signe le contrat de garde sur internet">✍️ Signature en ligne</button> <button class="btn" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0" onclick="waGarde(\''+id+'\')" title="Envoyer le contrat de garde par WhatsApp">🟢 WhatsApp</button> <button class="btn gn" onclick="sGrd(\''+id+'\')">💾</button>');
   setTimeout(function(){setPickerAniIds('egd',getAniIds(g));setAccList('egd',g.accompagnants||[])},50);
 }
 function sGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)return;stamp(g);g.start=V('eg_s');g.end=V('eg_e');g.price=E(V('eg_p'));g.cost=E(V('eg_c'));g.extra=E(V('eg_x'));g.notes=V('eg_no');g.croquettes=!!($('eg_croq')&&$('eg_croq').checked);
@@ -13273,7 +13304,7 @@ function rCli(filterQuery){
 function filterCliTable(val){rCli(val);}
 function rAni(){rTbl('anTbl',['Animal','Client','Espèce','Race','CITES',''],act(db.animaux).map(function(a){return '<tr><td>'+a.nom+'</td><td>'+cN(a.clientId)+'</td><td>'+a.espece+'</td><td>'+(a.race||'')+'</td><td>'+(a.cites||'')+'</td><td><button class="btn sm bu" onclick="eAni(\''+a.id+'\')">✏️</button></td></tr>'}))}
 function rTrp(){try{rRentaHist()}catch(e){}rTbl('trTbl',['Réf','Date','Client','Trajet','Km','Coût','TTC','HT','Brute','Nette','Extras','GPS',''],act(db.transports).map(function(t){var l=tLegs(t);var tr=l.length<=3?l.join(' → '):(l[0]+' → ... → '+l[l.length-1]);var co=totalCostTr(t);var m=fmtMarg(t.price,co);var gmUrl=l.length>1?'https://www.google.com/maps/dir/?api=1&origin='+l.map(encodeURIComponent)[0]+'&destination='+l.map(encodeURIComponent)[l.length-1]+(l.length>2?'&waypoints='+l.slice(1,l.length-1).map(encodeURIComponent).join('|'):'')+'&travelmode=driving':'';var gmNoToll=gmUrl?gmUrl+'&avoid=tolls':'';var hasFac=act(db.factures).find(function(f){return f.transportId===t.id});return '<tr><td>'+t.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+'</td><td>'+t.date+'</td><td>'+cN(t.clientId)+'</td><td style="font-size:11px">'+tr+'</td><td>'+(t.kmManual||0)+'</td><td>'+euro(co)+'</td><td>'+euro(t.price)+'</td><td>'+euro(m.priceHT)+'</td><td style="color:'+(m.brute>=0?'var(--a2)':'var(--rd)')+'">'+euro(m.brute)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="font-size:10px">'+extraHtml(t)+'</td><td style="white-space:nowrap">'+(gmUrl?'<a class="btn sm bu" href="'+gmUrl+'" target="_blank" title="Rapide">🚀</a> <a class="btn sm" style="background:#16332015;border-color:#22a69340;color:#22a693" href="'+gmNoToll+'" target="_blank" title="Sans péage">🌿</a>':'')+'</td><td style="display:flex;gap:3px;flex-wrap:wrap"><button class="btn sm bu" onclick="eTr(\''+t.id+'\')">✏️</button><button class="btn sm og" onclick="dupTr(\''+t.id+'\')" title="Dupliquer">📋</button>'+(t.livraison?'<span class="pill gt" style="font-size:8px" title="Livré le '+t.livraison.date+' à '+t.livraison.heure+'">📦✓</span>':'<button class="btn sm" style="background:#2a1a05;border-color:#8a5a1a;color:#f0a060" onclick="livraisonModal(\''+t.id+'\')" title="Compte-rendu de livraison (photo + email bien arrivé)">📦</button>')+((t.date||'')>=tdy()?(t.placesDispo>0?'<button class="btn sm" style="background:#0a2c3d;border-color:#2a5a8d;color:#7ab7fc" onclick="publierPlaces(\''+t.id+'\')" title="Places publiées : '+t.placesDispo+' — modifier">📢'+t.placesDispo+'</button>':'<button class="btn sm" style="background:#0a1a2d;border-color:#2a4a6d;color:#6a9acc" onclick="publierPlaces(\''+t.id+'\')" title="Publier les places libres sur la plateforme (co-voiturage animaux)">📢</button>'):'')+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromTr(\''+t.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
-function rGrd2(){var typeIcons={garde_domicile:'🏡',garde_famille:'👨‍👩‍👧',pension:'🏠',promenade:'🐕',veterinaire:'🩺',combine:'🚗🏡'};rTbl('grTbl',['Réf','Type','Animal','Trajet','Entrée','Sortie','Coût','TTC','Nette HT',''],act(db.gardes).map(function(g){var m=fmtMarg(g.price,E(g.cost));var hasFac=act(db.factures).find(function(f){return f.gardeId===g.id});var ico=typeIcons[g.type||'garde_domicile']||'🏡';var trajet='';if(g.villeDepart)trajet+=g.villeDepart;if(g.villePEC)trajet+=(trajet?' → ':'')+g.villePEC;if(g.villeArrivee)trajet+=(trajet?' → ':'')+g.villeArrivee;return '<tr><td>'+g.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+(g.croquettes?' <span title="Croquettes fournies" style="font-size:11px">🦴</span>':'')+'</td><td title="'+(g.type||'garde_domicile')+'">'+ico+'</td><td>'+aNs(g)+'</td><td style="font-size:11px">'+esc(trajet)+'</td><td>'+fD(g.start)+'</td><td>'+fD(g.end)+'</td><td>'+euro(g.cost||0)+'</td><td>'+euro(g.price)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="display:flex;gap:3px"><button class="btn sm bu" onclick="eGrd(\''+g.id+'\')">✏️</button><button class="btn sm" title="Fiche sanitaire" onclick="rsFromGarde(\''+g.id+'\')">🧼</button>'+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromGrd(\''+g.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
+function rGrd2(){var typeIcons={garde_domicile:'🏡',garde_famille:'👨‍👩‍👧',pension:'🏠',promenade:'🐕',veterinaire:'🩺',combine:'🚗🏡'};rTbl('grTbl',['Réf','Type','Animal','Trajet','Entrée','Sortie','Coût','TTC','Nette HT',''],act(db.gardes).map(function(g){var m=fmtMarg(g.price,E(g.cost));var hasFac=act(db.factures).find(function(f){return f.gardeId===g.id});var ico=typeIcons[g.type||'garde_domicile']||'🏡';var trajet='';if(g.villeDepart)trajet+=g.villeDepart;if(g.villePEC)trajet+=(trajet?' → ':'')+g.villePEC;if(g.villeArrivee)trajet+=(trajet?' → ':'')+g.villeArrivee;return '<tr><td>'+g.ref+(function(){var s=gsSigned(g);return s?' <span onclick="viewGardeSigne(\''+s.id+'\')" title="Contrat signé le '+esc(s.dateSignature||'')+' — cliquer pour voir" style="cursor:pointer;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:8px;background:rgba(212,168,67,.18);color:#d4a843;border:1px solid #d4a843">✍️ signé</span>':''})()+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+(g.croquettes?' <span title="Croquettes fournies" style="font-size:11px">🦴</span>':'')+'</td><td title="'+(g.type||'garde_domicile')+'">'+ico+'</td><td>'+aNs(g)+'</td><td style="font-size:11px">'+esc(trajet)+'</td><td>'+fD(g.start)+'</td><td>'+fD(g.end)+'</td><td>'+euro(g.cost||0)+'</td><td>'+euro(g.price)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="display:flex;gap:3px"><button class="btn sm bu" onclick="eGrd(\''+g.id+'\')">✏️</button><button class="btn sm" title="Fiche sanitaire" onclick="rsFromGarde(\''+g.id+'\')">🧼</button><button class="btn sm" title="Envoyer le contrat de garde par WhatsApp" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0" onclick="waGarde(\''+g.id+'\')">🟢</button>'+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromGrd(\''+g.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
 function rDev2(){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'){
     // V80.95 : vue comptable — pas de statut, pas de validation, lecture + PDF seulement
@@ -13873,6 +13904,7 @@ function rNut2(){rTbl('nuTbl',['Produit','Stock','Achat','Vente','Bénéf/u','B�
 // DASHBOARD
 function rDash(){
   try{rsDash()}catch(e){console.error('rsDash',e)}
+  try{gsDash()}catch(e){console.error('gsDash',e)}
   var d=tdy();
   $('k1').textContent=act(db.clients).length;
   $('k2').textContent=act(db.animaux).length;
@@ -17977,6 +18009,7 @@ function loadPecRecus(){
     if(!Array.isArray(contrats))contrats=[];
     _pecCache=contrats;
     renderPecList();
+    try{gsAfterLoad()}catch(e){console.error('gsAfterLoad',e)}
   }).catch(function(err){
     container.innerHTML='<div style="text-align:center;padding:40px;color:#dc2626">❌ Erreur de chargement : '+esc(err.message)+'</div>';
   });
@@ -18091,7 +18124,7 @@ function renderPecList(){
     // Actions
     h+='<div style="display:flex;flex-direction:column;gap:4px;min-width:140px">';
     h+='<button class="btn sm bu" onclick="viewPecDetail(\''+c.id+'\')" style="font-size:11px;font-weight:700">👁️ Voir détails</button>';
-    if(c.type==='garde')h+='<button class="btn sm og" onclick="printGardeSigne(\''+c.id+'\')" style="font-size:11px">📄 PDF signé</button>';
+    if(c.type==='garde')h+='<button class="btn sm og" onclick="printGardeSigne(\''+c.id+'\')" style="font-size:11px">📄 PDF signé</button><button class="btn sm" onclick="waGardeSigne(\''+c.id+'\')" style="font-size:11px;background:#0b3d2a;border-color:#25d366;color:#7dffb0" title="Envoyer son exemplaire signé au client">🟢 WA au client</button>';
     if(status==='nouveau'||status==='lu'){
       h+='<button class="btn sm gn" onclick="markPecStatus(\''+c.id+'\',\'traite\')" style="font-size:11px">✅ Marquer traité</button>';
     }
@@ -18275,6 +18308,30 @@ function _gsSanteRows(c){
   var s=c.sante;if(!s)return [];
   return [['Vétérinaire traitant',s.veto],['Traitement en cours',s.traitement||'Aucun'],['Problèmes de santé, allergies',s.problemes||'Aucun'],['Comportement',s.comportement||'Rien de particulier'],['Hébergement',s.hebergement],['Nourriture',(s.nourriture||'')+(s.ration?' — '+s.ration:'')],['Autres consignes',s.consignes||'—']];
 }
+// V81.5 : contrats de garde signés visibles partout (liste des gardes, fiche garde, Dashboard)
+var _gsSeen='';
+function gsSigned(g){
+  if(!g||!g.ref)return null;
+  var l=(_pecCache||[]).filter(function(c){return c&&c.type==='garde'&&c.garde&&c.garde.ref===g.ref});
+  if(!l.length)return null;
+  l.sort(function(a,b){return String(b.timestamp||b.receivedAt||'').localeCompare(String(a.timestamp||a.receivedAt||''))});
+  return l[0];
+}
+function gsNew(){return (_pecCache||[]).filter(function(c){return c&&c.type==='garde'&&(c.status==='nouveau'||!c.status)})}
+function gsDash(){
+  var e=document.getElementById('gs_dash');if(!e)return;
+  var l=gsNew();
+  if(!l.length){e.innerHTML='';return}
+  e.innerHTML='<div class="card" style="border-top:3px solid #d4a843;margin-bottom:14px"><div class="hd"><h3>🏡 '+l.length+' contrat'+(l.length>1?'s':'')+' de garde signé'+(l.length>1?'s':'')+' à consulter</h3><button class="btn sm" onclick="sTab(\'pecrecus\')">Tous les contrats</button></div><div class="bd">'+l.map(function(c){
+    var gd=c.garde||{},cl=c.client||{};
+    return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--ln);font-size:12.5px"><div><b>'+esc(gd.ref||'?')+'</b> · '+esc(c.signataire||((cl.prenom||'')+' '+(cl.nom||'')).trim())+' · '+(c.animaux||[]).map(function(a){return esc(a.nom||'?')}).join(', ')+' · signé le '+esc(c.dateSignature||'?')+'</div><div style="display:flex;gap:6px"><button class="btn sm bu" onclick="viewGardeSigne(\''+c.id+'\')">👁️ Voir ce que le client a rempli</button><button class="btn sm og" onclick="printGardeSigne(\''+c.id+'\')">📄 PDF signé</button></div></div>';
+  }).join('')+'</div></div>';
+}
+function gsAfterLoad(){
+  var sig=(_pecCache||[]).filter(function(c){return c&&c.type==='garde'}).map(function(c){return c.id+':'+(c.status||'')}).join('|');
+  gsDash();
+  if(sig!==_gsSeen){_gsSeen=sig;try{rGrd2()}catch(e){}}
+}
 function viewGardeSigne(pecId){
   var c=_pecCache.find(function(x){return x.id===pecId});
   if(!c){showToast('Contrat introuvable');return}
@@ -18286,11 +18343,12 @@ function viewGardeSigne(pecId){
   bd+='<h4 style="color:var(--gd);margin-bottom:6px">🏡 Garde</h4><div style="'+box+';margin-bottom:14px"><b>Animal(aux) :</b><br>'+_gsAniLines(c)+'<br><b>Entrée :</b> '+esc(gd.debut||'?')+'<br><b>Sortie :</b> '+esc(gd.fin||'?')+'<br><b>Durée :</b> '+esc(gd.jours||'?')+' jour(s) · <b>Total TTC :</b> '+euro(E(gd.total))+'</div>';
   var _sr=_gsSanteRows(c);if(_sr.length)bd+='<h4 style="color:var(--gd);margin-bottom:6px">🩺 Santé et habitudes</h4><div style="'+box+';margin-bottom:14px">'+_sr.map(function(r){return '<b>'+r[0]+' :</b> '+esc(r[1]||'—')}).join('<br>')+'</div>';
   bd+='<h4 style="color:var(--gd);margin-bottom:6px">🤝 Personne de confiance</h4><div style="'+box+';margin-bottom:14px"><b>'+esc(pc.nom||'?')+'</b> · '+esc(pc.tel||'?')+(pc.lien?' · '+esc(pc.lien):'')+'</div>';
-  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🛡️ Assurance responsabilité civile</h4><div style="'+box+';margin-bottom:14px">'+esc(as.assureur||'?')+(as.police?' · contrat n° '+esc(as.police):'')+'<br>✅ 7 attestations cochées · conditions version '+esc(c.cgvVersion||'?')+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🛡️ Assurance responsabilité civile</h4><div style="'+box+';margin-bottom:14px">'+esc(as.assureur||'?')+(as.police?' · contrat n° '+esc(as.police):'')+'<br>Conditions générales version '+esc(c.cgvVersion||'?')+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">✅ Ce que le client a coché</h4><div style="'+box+';margin-bottom:14px">'+((c.attestations&&c.attestations.length)?c.attestations.map(function(t){return '☑ '+esc(t)}).join('<br>'):'Les 7 attestations du contrat (vaccins dont toux du chenil, antiparasitaires, santé déclarée, assurance, urgences vétérinaires, conditions générales, personne de confiance).')+'</div>';
   if(sig)bd+='<h4 style="color:var(--gd);margin-bottom:6px">✍️ Signature du client</h4><div style="padding:10px;background:white;border-radius:6px;text-align:center;margin-bottom:14px"><img src="'+sig+'" style="max-width:100%;max-height:200px;border:1px solid #ddd;border-radius:4px"></div>';
   bd+='</div>';
   var ft='<button class="btn" onclick="cMo()" style="background:#1a2a3a;border-color:#2a4a6f;color:#8ec8ff">✕ Fermer</button> ';
-  ft+='<button class="btn og" onclick="printGardeSigne(\''+pecId+'\')">📄 PDF du contrat signé</button> ';
+  ft+='<button class="btn og" onclick="printGardeSigne(\''+pecId+'\')">📄 PDF du contrat signé</button> <button class="btn" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0" onclick="waGardeSigne(\''+pecId+'\')">🟢 WA au client</button> ';
   if(g)ft+='<button class="btn" onclick="gardeSigneToFiche(\''+pecId+'\')" style="background:#0a2c2a;border-color:#2a6a60;color:#7ad7c0">⬇️ Reporter dans la fiche garde</button> ';
   if(c.status!=='traite')ft+='<button class="btn gn" onclick="markPecStatus(\''+pecId+'\',\'traite\');cMo()">✅ Marquer traité</button>';
   oMo('🏡 Contrat de garde signé — '+esc(gd.ref||''),bd,ft);
