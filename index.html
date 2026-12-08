@@ -582,6 +582,7 @@ body.nuit .card{border-color:#0a1520}
 <button class="nb" data-t="cli" data-role="admin">👥 Clients</button>
 <button class="nb" data-t="ani">🐶 Animaux</button>
 <button class="nb" data-t="grd" data-role="admin">🏡 Gardes</button>
+<button class="nb" data-t="regsan" style="border-left:3px solid #22a693">🧼 Registre sanitaire</button>
 <button class="nb" data-t="col" data-role="admin">📦 Colis</button>
 <button class="nb" data-t="nut" data-role="admin">🦴 Nutrica</button>
 <button class="nb" data-t="contrats" data-role="admin" style="border-left:3px solid var(--pu)">📜 Contrats</button>
@@ -620,7 +621,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.128</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.129</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -3254,6 +3255,46 @@ document.getElementById('q_contrat_pec').addEventListener('change',function(){
 <div class="card"><div class="hd"><h3>Historique pleins</h3></div><div class="bd"><div id="cbTbl"></div></div></div>
 </div>
 </div>
+</section>
+
+<!-- REGISTRE SANITAIRE (V80.129) -->
+<section class="tab" id="regsan">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+<button class="btn" id="rs_b_jour" onclick="rsView('jour')">📅 Journal du mois</button>
+<button class="btn" id="rs_b_fiches" onclick="rsView('fiches')">🐶 Fiches par chien</button>
+<button class="btn" id="rs_b_plan" onclick="rsView('plan')">🧴 Règlement, vétérinaire, archives</button>
+</div>
+
+<div id="rs_v_jour">
+<div class="card" style="border-top:3px solid var(--a2);margin-bottom:14px"><div class="hd" style="flex-wrap:wrap;gap:8px"><h3>🧼 Journal sanitaire — par date</h3>
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+<button class="btn sm" onclick="rsMove(-1)">◀</button>
+<input type="month" id="rs_mois" onchange="rsGo(this.value)" style="padding:5px 8px;font-size:12px;background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:8px">
+<button class="btn sm" onclick="rsMove(1)">▶</button>
+<button class="btn sm" onclick="rsGo('')">Aujourd'hui</button>
+<button class="btn sm gn" onclick="rsToday()">✅ Entretien du jour fait</button>
+<button class="btn sm" onclick="rsPrint()">🖨️ PDF du mois</button>
+<span id="rs_lock"></span>
+</div></div>
+<div class="bd">
+<div id="rs_ban"></div>
+<div id="rs_kpi" style="font-size:12px;color:var(--mt);margin-bottom:10px"></div>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><div id="rs_tbl"></div></div>
+<div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.5">Une ligne par date, enregistrée dès qu'une case est cochée. « Observations » : anomalies des locaux, mesures correctives, événements du jour. Tout ce qui concerne la santé d'un chien (soin, traitement, isolement) se note dans sa fiche, onglet « Fiches par chien ». Une fois le mois terminé, clôture-le : il devient non modifiable.</div>
+</div></div>
+<div class="card"><div class="hd"><h3>📋 Process sanitaire — rappel</h3></div><div class="bd" style="font-size:12.5px;line-height:1.65">
+<b>À l'arrivée</b> : documents (identification, vaccins dont toux du chenil, vermifuge, antiparasitaire), examen complet du chien à l'écart des autres, contrôle des premières selles → fiche du chien.<br>
+<b>Chaque jour</b> : observation (entrain, appétit, selles) · sorties et exercice · sols et murs lavés matin, midi et soir avec le produit adapté · gamelles lavées et désinfectées après chaque repas · points d'eau changés 3 fois · contrôle des installations.<br>
+<b>Tous les 2 à 3 jours</b> : yeux, oreilles, brossage · plaids lavés tous les 2 jours.<br>
+<b>À chaque retour de promenade</b> : épillets, tiques, coussinets, séchage.<br>
+<b>Selon le besoin</b> : lavage si le chien est trop sale et si la température le permet · piscines en été.<br>
+<b>Anomalie</b> : noter dans la fiche, isoler, prévenir le propriétaire, vétérinaire, désinfecter.<br>
+<b>Au départ</b> : mise en beauté, examen de sortie → fiche du chien · puis désinfection complète de l'espace, du couchage et des gamelles.
+</div></div>
+</div>
+
+<div id="rs_v_fiches" style="display:none"><div id="rs_fiches"></div></div>
+<div id="rs_v_plan" style="display:none"><div id="rs_plan"></div></div>
 </section>
 
 <!-- FRAIS & RENTABILITÉ -->
@@ -6388,7 +6429,7 @@ function showStorageInfo(){
 function sav(manual){
   clearTimeout(_asTmr);
   var now=new Date().toISOString();
-  var cols=['clients','animaux','transports','gardes','devis','factures','colis','nutrica','tresorerie','carburant','depenses','contrats','vehicules','carnet','tournees','depots','articlesCatalogue','missionsEnCours'];
+  var cols=['clients','animaux','transports','gardes','devis','factures','colis','nutrica','tresorerie','carburant','depenses','contrats','vehicules','carnet','tournees','depots','articlesCatalogue','missionsEnCours','registreSanitaire','rsFiches','rsDocs'];
   cols.forEach(function(col){
     if(!db[col]||!Array.isArray(db[col]))return;
     db[col].forEach(function(r){
@@ -6886,7 +6927,7 @@ function mergeData(local,remote){
   if(!remote||typeof remote!=='object')return local;
   if(!local||typeof local!=='object')return remote;
   var m=Object.assign({},JSON.parse(JSON.stringify(DD)),JSON.parse(JSON.stringify(local)));
-  var cols=['clients','animaux','transports','gardes','devis','factures','colis','nutrica','tresorerie','history','carburant','depenses','contrats','vehicules','gcEvents','carnet','tournees','partners','vehicles','multiSegments','recurrents','gpsHistory','smsHistory','sosHistory','pauseHistory','gcalSyncLog','voiceNotes','clientDocs','emailTemplates','missionsEnCours','depots','articlesCatalogue'];
+  var cols=['clients','animaux','transports','gardes','devis','factures','colis','nutrica','tresorerie','history','carburant','depenses','contrats','vehicules','gcEvents','carnet','tournees','partners','vehicles','multiSegments','recurrents','gpsHistory','smsHistory','sosHistory','pauseHistory','gcalSyncLog','voiceNotes','clientDocs','emailTemplates','missionsEnCours','depots','articlesCatalogue','registreSanitaire','rsFiches','rsDocs'];
   cols.forEach(function(col){
     try{
       var lArr=_toArr(local[col]),rArr=_toArr(remote[col]);
@@ -7082,6 +7123,377 @@ function applyMode(){
 // Appliquer au chargement
 setTimeout(function(){applyMode();try{var e=$('g_croqTarif');if(e)e.textContent=E(db.settings.croqPrix||5).toFixed(0)}catch(x){}},200);
 document.querySelectorAll('.nb').forEach(function(b){b.addEventListener('click',function(){sTab(b.dataset.t)})});
+// ═══ V80.129 : REGISTRE SANITAIRE — journal par date, fiches par chien, règlement, visites, clôtures (arrêté du 19 juin 2025) ═══
+var _rsM='',_rsTmr=null,_rsV='jour';
+var RS_COLS=[
+  {g:'Chiens',c:[['sel','Selles OK'],['so','Sorties']]},
+  {g:'Sols',c:[['s1','Matin'],['s2','Midi'],['s3','Soir']]},
+  {g:'Murs',c:[['m1','Matin'],['m2','Midi'],['m3','Soir']]},
+  {g:'Gamelles',c:[['gam','Désinf.']]},
+  {g:'Eau changée',c:[['e1','1'],['e2','2'],['e3','3']]},
+  {g:'Linge',c:[['pl','Plaids'],['co','Couch.']]},
+  {g:'Soins',c:[['yob','Yeux oreilles brossage'],['pr','Retour balade'],['lav','Lavage']]},
+  {g:'Locaux',c:[['ins','Install. OK'],['pi','Piscines']]}
+];
+var RS_ENT=['s1','s2','s3','m1','m2','m3','gam','e1','e2','e3'];
+var RS_PTS=[['eg','État général, entrain'],['ye','Yeux'],['or','Oreilles'],['tr','Truffe, respiration'],['gu','Gueule, dents'],['pe','Peau, pelage, parasites externes'],['pa','Pattes, coussinets, locomotion'],['ar','Zone arrière'],['se','Selles']];
+var RS_DOCS=[['ci','Carte d\'identification'],['pp','Passeport / carnet de santé'],['vx','Vaccins à jour'],['tc','Toux du chenil'],['ct','Contrat de garde signé'],['od','Ordonnances des traitements en cours']];
+var RS_EVT=['Soin','Traitement administré','Diagnostic','Ordonnance','Vaccination','Isolement / hébergement individuel (justifié)','Contrôle visuel mensuel','Incident / anomalie','Consultation vétérinaire','Autre'];
+var RS_MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],RS_JN=['dim','lun','mar','mer','jeu','ven','sam'];
+var RS_PLAN=[
+  ['Sols','Matin, midi et soir','Ramassage des déjections, lavage avec le produit, séchage avant le retour des chiens'],
+  ['Murs','Matin, midi et soir','Lavage avec le produit'],
+  ['Gamelles','Après chaque repas','Lavage, désinfection, rinçage'],
+  ['Points d\'eau (plusieurs)','3 fois par jour, davantage selon la saison','Eau potable renouvelée, récipient rincé'],
+  ['Plaids','Tous les 2 jours, et dès qu\'ils sont souillés','Lavage en machine, séchage complet'],
+  ['Couchages','Contrôle quotidien','Nettoyage ; désinfection entre deux pensionnaires'],
+  ['Espace du chien','À chaque départ','Nettoyage et désinfection complets avant le pensionnaire suivant'],
+  ['Déjections extérieures','À chaque sortie','Ramassage immédiat'],
+  ['Piscines (été)','Par temps chaud','Eau propre renouvelée']
+];
+function rsP2(n){return(n<10?'0':'')+n}
+function rsNow(){var d=new Date();return d.getFullYear()+'-'+rsP2(d.getMonth()+1)+'-'+rsP2(d.getDate())}
+function rsFr(d){d=String(d||'').slice(0,10);return d.length===10?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''}
+function rsStamp(){return new Date().toLocaleString('fr-FR')}
+function rsGet(date){return(db.registreSanitaire||[]).find(function(r){return r.date===date&&!r._deleted})}
+function rsDaysOf(m){var p=m.split('-'),n=new Date(+p[0],+p[1],0).getDate(),a=[];for(var i=1;i<=n;i++)a.push(m+'-'+rsP2(i));return a}
+function rsDays(){return rsDaysOf(_rsM)}
+function rsDocs(t){return act(db.rsDocs||[]).filter(function(d){return !t||d.type===t})}
+function rsDoc(id){return(db.rsDocs||[]).find(function(d){return d.id===id&&!d._deleted})}
+function rsClo(m){var d=rsDoc('clo_'+m);return d&&d.closed?d:null}
+function rsSave(){clearTimeout(_rsTmr);_rsTmr=setTimeout(function(){try{sav(false)}catch(e){console.error('rsSave',e)}},700)}
+function rsOpen(h){var w=window.open('','_blank');if(!w){showToast('⚠️ Autorise les fenêtres pop-up pour imprimer');return}w.document.write(h);w.document.close();setTimeout(function(){try{w.print()}catch(e){}},500)}
+function rsCss(land){return '<style>@page{size:A4 '+(land?'landscape':'portrait')+';margin:9mm}body{font-family:Arial,Helvetica,sans-serif;font-size:9.5px;color:#111;margin:0}h1{font-size:15px;margin:0;color:#1F6F6B}h2{font-size:11.5px;margin:10px 0 3px;color:#1F6F6B;border-bottom:1px solid #1F6F6B;padding-bottom:2px}table{border-collapse:collapse;width:100%;margin-top:4px}th,td{border:1px solid #8aa;padding:2px 4px;text-align:center;vertical-align:top}th{background:#1F6F6B;color:#fff;font-size:8.5px}th.s{background:#E8F3F2;color:#1F6F6B}td.o,td.l{text-align:left}td.d{text-align:left;white-space:nowrap;font-weight:700}td.k{text-align:left;background:#E8F3F2;font-weight:700;width:30%}.we td{background:#f3f6f6}.ft{margin-top:8px;font-size:8.5px;color:#444}.pb{page-break-before:always}.x{text-decoration:line-through;color:#888}.sg{display:flex;justify-content:space-between;gap:30px;margin-top:22px}.sg div{flex:1;border-top:1px solid #333;padding-top:3px}</style>'}
+function rsHead(t){return '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4px"><div><h1>'+t+'</h1><div>'+esc(ENT('entNom'))+' · '+esc(ENT('entAdresse'))+' · SIREN '+esc(ENT('entSiret'))+' · '+esc(ENT('entEmail'))+'</div></div><div style="text-align:right;white-space:nowrap">Édité le '+rsStamp()+'</div></div>'}
+
+// ---- vues ----
+function rRegSan(){if(!_rsM)_rsM=rsNow().slice(0,7);rsView(_rsV)}
+function rsView(v){
+  _rsV=v;
+  ['jour','fiches','plan'].forEach(function(k){
+    var e=$('rs_v_'+k);if(e)e.style.display=(k===v?'':'none');
+    var b=$('rs_b_'+k);if(b){b.style.background=(k===v?'var(--ac)':'');b.style.borderColor=(k===v?'var(--a2)':'')}
+  });
+  if(v==='jour')rsJour();else if(v==='fiches')rsFichesView();else rsPlanView();
+}
+function rsGo(m){_rsM=m||rsNow().slice(0,7);rsJour()}
+function rsMove(k){var p=(_rsM||rsNow().slice(0,7)).split('-'),d=new Date(+p[0],+p[1]-1+k,1);_rsM=d.getFullYear()+'-'+rsP2(d.getMonth()+1);rsJour()}
+
+// ---- journal par date ----
+function rsSet(date,key,val){
+  if(rsClo(date.slice(0,7))){showToast('🔒 Mois clôturé — non modifiable');rsJour();return}
+  if(!db.registreSanitaire)db.registreSanitaire=[];
+  var r=rsGet(date);
+  if(!r){
+    if(val===false||val===''||val==null)return;
+    var id='rs_'+date,old=db.registreSanitaire.find(function(x){return x.id===id});
+    if(old){for(var k in old){if(k!=='id')delete old[k]}r=old;r.date=date}
+    else{r={id:id,date:date};db.registreSanitaire.push(r)}
+  }
+  if(val===false||val===''||val==null)delete r[key];else r[key]=(val===true?1:val);
+  stamp(r);rsSave();rsKpi();
+}
+function rsFull(r){return !!r&&RS_ENT.every(function(k){return r[k]})}
+function rsKpi(){
+  var days=rsDays(),nb=0,full=0;
+  days.forEach(function(d){var r=rsGet(d);if(r){nb++;if(rsFull(r))full++}});
+  var e=$('rs_kpi');if(e)e.innerHTML='Jours renseignés : <b style="color:var(--tx)">'+nb+' / '+days.length+'</b> · Entretien complet (sols, murs, gamelles, eau) : <b style="color:var(--a2)">'+full+' jour'+(full>1?'s':'')+'</b>';
+}
+function rsToday(){
+  var d=rsNow();
+  if(rsClo(d.slice(0,7))){showToast('🔒 Mois clôturé — non modifiable');return}
+  RS_ENT.forEach(function(k){rsSet(d,k,true)});
+  _rsM=d.slice(0,7);rsJour();showToast('✅ Entretien du jour enregistré');
+}
+function rsJour(){
+  if(!_rsM)_rsM=rsNow().slice(0,7);
+  var mi=$('rs_mois');if(mi)mi.value=_rsM;
+  var clo=rsClo(_rsM),dis=clo?' disabled':'',today=rsNow();
+  var lk=$('rs_lock');if(lk)lk.innerHTML=clo?'<button class="btn sm" onclick="rsReopen()">🔓 Rouvrir</button>':'<button class="btn sm" style="border-color:var(--or);color:var(--or)" onclick="rsClose()">🔒 Clôturer le mois</button>';
+  var bn=$('rs_ban');if(bn)bn.innerHTML=clo?'<div style="padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid var(--or);font-size:12px">🔒 Mois clôturé le '+esc(clo.at)+' — registre n° '+esc(clo.num)+'. Les lignes ne sont plus modifiables.</div>':'';
+  var th='padding:5px 4px;border:1px solid var(--ln);font-size:10px;font-weight:700;text-align:center;background:#0a1520;white-space:nowrap;text-transform:none;letter-spacing:0;line-height:1.2';
+  var td='padding:3px 4px;border:1px solid var(--ln);text-align:center';
+  var h='<table style="border-collapse:collapse;width:100%;min-width:1060px;font-size:12px"><thead><tr><th rowspan="2" style="'+th+';position:sticky;left:0;z-index:2">Date</th><th rowspan="2" style="'+th+'">Chiens<br>présents</th>';
+  RS_COLS.forEach(function(g){h+='<th colspan="'+g.c.length+'" style="'+th+';color:var(--a2)">'+g.g+'</th>'});
+  h+='<th rowspan="2" style="'+th+';min-width:220px">Observations · mesures correctives</th><th rowspan="2" style="'+th+'">Visa</th></tr><tr>';
+  RS_COLS.forEach(function(g){g.c.forEach(function(c){h+='<th style="'+th+';font-weight:600;color:var(--mt);white-space:normal;width:50px;min-width:44px">'+c[1]+'</th>'})});
+  h+='</tr></thead><tbody>';
+  var inp='background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:4px 5px;font-size:12px;font-family:inherit';
+  rsDays().forEach(function(d){
+    var r=rsGet(d)||{},dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)),isT=d===today,fut=d>today;
+    var bg=isT?'background:rgba(34,166,147,.14)':(dt.getDay()===0||dt.getDay()===6?'background:rgba(255,255,255,.025)':'');
+    h+='<tr style="'+bg+(fut?';opacity:.55':'')+'"><td style="'+td+';position:sticky;left:0;z-index:1;background:'+(isT?'#0f3a36':'#0c1926')+';font-weight:'+(isT?'800':'600')+';white-space:nowrap;text-align:left">'+RS_JN[dt.getDay()]+' '+d.slice(8,10)+(rsFull(r)?' <span style="color:var(--a2)">✓</span>':'')+'</td>';
+    h+='<td style="'+td+'"><input type="number" min="0" max="9" inputmode="numeric"'+dis+' value="'+(r.nb!=null?esc(r.nb):'')+'" onchange="rsSet(\''+d+'\',\'nb\',this.value)" style="'+inp+';width:46px;text-align:center"></td>';
+    RS_COLS.forEach(function(g){g.c.forEach(function(c){
+      h+='<td style="'+td+'"><input type="checkbox"'+dis+' '+(r[c[0]]?'checked':'')+' onchange="rsSet(\''+d+'\',\''+c[0]+'\',this.checked)" style="width:19px;height:19px;accent-color:#22a693;cursor:pointer"></td>';
+    })});
+    h+='<td style="'+td+'"><input type="text"'+dis+' value="'+esc(r.obs||'')+'" onchange="rsSet(\''+d+'\',\'obs\',this.value.trim())" placeholder="RAS" style="'+inp+';width:100%;min-width:210px"></td>';
+    h+='<td style="'+td+'"><input type="text"'+dis+' maxlength="6" value="'+esc(r.visa||'')+'" onchange="rsSet(\''+d+'\',\'visa\',this.value.trim())" style="'+inp+';width:52px;text-align:center"></td></tr>';
+  });
+  h+='</tbody></table>';
+  var t=$('rs_tbl');if(t)t.innerHTML=h;
+  rsKpi();
+}
+function rsClose(){
+  var today=rsNow().slice(0,7);
+  if(_rsM>=today&&!confirm('Le mois '+_rsM+' n\'est pas terminé. Le clôturer quand même ?'))return;
+  if(!confirm('Clôturer '+RS_MN[+_rsM.slice(5,7)-1]+' '+_rsM.slice(0,4)+' ?\nLes lignes du mois ne seront plus modifiables.'))return;
+  clearTimeout(_rsTmr);
+  if(!db.rsDocs)db.rsDocs=[];
+  var d=(db.rsDocs||[]).find(function(x){return x.id==='clo_'+_rsM});
+  if(!d||d._deleted){
+    var num=0;rsDocs('cloture').forEach(function(x){num=Math.max(num,E(x.num))});
+    if(d){delete d._deleted;delete d._deletedAt}else{d={id:'clo_'+_rsM,type:'cloture',mois:_rsM,log:[]};db.rsDocs.push(d)}
+    d.num=num+1;d.type='cloture';d.mois=_rsM;if(!d.log)d.log=[];
+  }
+  d.closed=1;d.at=rsStamp();d.log.push({a:'Clôture',at:d.at});
+  stamp(d);lH('edit','Registre sanitaire : clôture '+_rsM+' (n° '+d.num+')');sav(false);rsJour();
+  showToast('🔒 Mois clôturé — pense au PDF du mois');
+}
+function rsReopen(){
+  var d=rsClo(_rsM);if(!d)return;
+  var motif=prompt('Motif de la réouverture (obligatoire, il sera conservé dans le registre) :','');
+  if(!motif||!motif.trim())return;
+  d.closed=0;d.log.push({a:'Réouverture',at:rsStamp(),motif:motif.trim()});
+  stamp(d);lH('edit','Registre sanitaire : réouverture '+_rsM+' — '+motif.trim());sav(false);rsJour();
+}
+function rsMonthHtml(m){
+  var p=m.split('-'),clo=rsClo(m),dc=rsDoc('clo_'+m);
+  var h='<table><thead><tr><th rowspan="2">Date</th><th rowspan="2">Chiens</th>';
+  RS_COLS.forEach(function(g){h+='<th colspan="'+g.c.length+'">'+g.g+'</th>'});
+  h+='<th rowspan="2" style="width:26%">Observations · mesures correctives</th><th rowspan="2">Visa</th></tr><tr>';
+  RS_COLS.forEach(function(g){g.c.forEach(function(c){h+='<th class="s">'+c[1]+'</th>'})});
+  h+='</tr></thead><tbody>';
+  rsDaysOf(m).forEach(function(d){
+    var r=rsGet(d)||{},dt=new Date(+p[0],+p[1]-1,+d.slice(8,10)),we=dt.getDay()===0||dt.getDay()===6;
+    h+='<tr'+(we?' class="we"':'')+'><td class="d">'+RS_JN[dt.getDay()]+' '+d.slice(8,10)+'</td><td>'+(r.nb!=null?esc(r.nb):'')+'</td>';
+    RS_COLS.forEach(function(g){g.c.forEach(function(c){h+='<td>'+(r[c[0]]?'✓':'')+'</td>'})});
+    h+='<td class="o">'+esc(r.obs||'')+'</td><td>'+esc(r.visa||'')+'</td></tr>';
+  });
+  h+='</tbody></table><div class="ft">'+(clo?'Mois clôturé le '+esc(clo.at)+' — registre n° '+esc(clo.num)+'. ':'Mois non clôturé. ');
+  if(dc&&dc.log&&dc.log.length>1)h+='Historique : '+dc.log.map(function(l){return esc(l.a)+' le '+esc(l.at)+(l.motif?' ('+esc(l.motif)+')':'')}).join(' ; ')+'. ';
+  h+='Registre tenu en application de l\'arrêté du 19 juin 2025 (art. 5, 9 et 11) — conservation 3 ans.</div>';
+  return h;
+}
+function rsPrint(){
+  if(!_rsM)_rsM=rsNow().slice(0,7);
+  var t=RS_MN[+_rsM.slice(5,7)-1]+' '+_rsM.slice(0,4);
+  rsOpen('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Journal sanitaire - '+t+'</title>'+rsCss(true)+'</head><body>'+rsHead('Journal sanitaire — '+t)+rsMonthHtml(_rsM)+'<div class="sg"><div>Signature du responsable</div><div></div></div></body></html>');
+}
+
+// ---- fiches par chien ----
+function rsFiches(){return act(db.rsFiches||[])}
+function rsFiche(id){return(db.rsFiches||[]).find(function(f){return f.id===id&&!f._deleted})}
+function rsAni(id){return(db.animaux||[]).find(function(a){return a.id===id})||{}}
+function rsFicheSt(f){return f.lock?'🔒 Clôturée':(f.s&&f.s.d?'Sortie faite':(f.e&&f.e.d?'En séjour':'À examiner'))}
+function rsFichesView(){
+  var today=rsNow(),lim=new Date();lim.setDate(lim.getDate()-45);var limS=lim.getFullYear()+'-'+rsP2(lim.getMonth()+1)+'-'+rsP2(lim.getDate());
+  var fs=rsFiches(),todo=[];
+  act(db.gardes||[]).forEach(function(g){
+    if(g.type==='promenade'||g.type==='veterinaire')return;
+    var en=String(g.end||g.start||'').slice(0,10);if(en&&en<limS)return;
+    (g.animalIds&&g.animalIds.length?g.animalIds:(g.animalId?[g.animalId]:[])).forEach(function(aid){
+      if(!fs.some(function(f){return f.gardeId===g.id&&f.animalId===aid}))todo.push({g:g,a:rsAni(aid),aid:aid});
+    });
+  });
+  var card='<div class="card" style="margin-bottom:14px">',h='';
+  h+=card+'<div class="hd" style="flex-wrap:wrap;gap:8px"><h3>🐶 Fiches sanitaires individuelles</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><select id="rs_newAni" style="padding:6px 8px;font-size:12px;background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:8px;max-width:260px"><option value="">— Choisir un animal —</option>'+act(db.animaux||[]).slice().sort(function(a,b){return String(a.nom||'').localeCompare(String(b.nom||''))}).map(function(a){return '<option value="'+a.id+'">'+esc(a.nom)+' · '+esc(a.espece||'')+' · '+esc(cN(a.clientId))+'</option>'}).join('')+'</select><button class="btn sm gn" onclick="var v=$(\'rs_newAni\').value;if(v)rsFicheNew(v,\'\');else showToast(\'Choisis un animal\')">➕ Nouvelle fiche</button></div></div><div class="bd" style="font-size:12px;color:var(--mt)">Une fiche par chien et par séjour : identité, documents, examen d\'entrée, suivi (soins, traitements, isolements), examen de sortie. C\'est le registre de suivi sanitaire individuel exigé par l\'article 9 de l\'arrêté du 19 juin 2025.</div></div>';
+  if(todo.length){
+    h+=card+'<div class="hd"><h3 style="color:var(--or)">⚠️ Séjours sans fiche ('+todo.length+')</h3></div><div class="bd">';
+    todo.forEach(function(x){h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:12.5px"><div><b>'+esc(x.a.nom||'Animal ?')+'</b> · '+esc(cN(x.g.clientId))+' · '+esc(x.g.ref||'')+' · '+rsFr(x.g.start)+' → '+rsFr(x.g.end)+'</div><button class="btn sm gn" onclick="rsFicheNew(\''+x.aid+'\',\''+x.g.id+'\')">Créer la fiche</button></div>'});
+    h+='</div></div>';
+  }
+  h+=card+'<div class="hd"><h3>📂 Fiches ('+fs.length+')</h3></div><div class="bd">';
+  if(!fs.length)h+='<div style="color:var(--mt);font-size:12.5px">Aucune fiche pour le moment.</div>';
+  fs.slice().sort(function(a,b){return String(b.din||'').localeCompare(String(a.din||''))}).forEach(function(f){
+    var I=f.idt||{};
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:12.5px;flex-wrap:wrap"><div><b>'+esc(I.nom||'?')+'</b> · '+esc(I.race||I.esp||'')+' · '+esc(cN(f.clientId))+' · '+rsFr(f.din)+' → '+rsFr(f.dout)+' · <span style="color:'+(f.lock?'var(--mt)':'var(--a2)')+'">'+rsFicheSt(f)+'</span>'+((f.ev||[]).length?' · '+f.ev.length+' évén.':'')+'</div><div style="display:flex;gap:6px"><button class="btn sm" onclick="rsFicheEdit(\''+f.id+'\')">'+(f.lock?'👁️ Voir':'✏️ Ouvrir')+'</button><button class="btn sm" onclick="rsFichePrint(\''+f.id+'\')">🖨️ PDF</button></div></div>';
+  });
+  h+='</div></div>';
+  var e=$('rs_fiches');if(e)e.innerHTML=h;
+}
+function rsFicheNew(aid,gid){
+  var a=rsAni(aid);if(!a.id){showToast('Animal introuvable');return}
+  var g=gid?(db.gardes||[]).find(function(x){return x.id===gid}):null;
+  if(!db.rsFiches)db.rsFiches=[];
+  var f={id:uid('fs'),animalId:aid,gardeId:gid||'',clientId:a.clientId||(g?g.clientId:''),
+    idt:{nom:a.nom||'',esp:a.espece||'',race:a.race||'',sexe:a.sexe||'',ident:a.ident||'',desc:a.couleur||'',dn:a.naissance||'',ster:''},
+    din:g?String(g.start||'').slice(0,10):rsNow(),dout:g?String(g.end||'').slice(0,10):'',
+    docs:{},vac:{rage:a.vaccin1||'',aut:a.vaccin2||'',tc:a.touxChenil||'',verm:'',apar:''},trt:a.traitement||'',alim:'',heb:'',part:a.allergie||'',veto:a.veto||'',
+    e:{d:'',by:'',po:'',pts:{}},s:{d:'',by:'',po:'',pts:{},cr:''},ev:[],createdAt:new Date().toISOString()};
+  stamp(f);db.rsFiches.push(f);lH('edit','Fiche sanitaire créée : '+f.idt.nom);sav(false);rsFichesView();rsFicheEdit(f.id);
+}
+function rsExamForm(f,k,ti){
+  var x=f[k]||{},P=x.pts||{},dis=f.lock?' disabled':'';
+  var h='<div class="nt" style="margin:12px 0 6px;border-top:1px solid var(--ln);padding-top:10px;font-weight:800;color:var(--a2)">'+ti+'</div><div class="row"><div class="c4 fd"><label>Date et heure</label><input id="fs_'+k+'_d" type="datetime-local"'+dis+' value="'+esc(x.d||'')+'"></div><div class="c4 fd"><label>Poids (kg)</label><input id="fs_'+k+'_po"'+dis+' value="'+esc(x.po||'')+'"></div><div class="c4 fd"><label>Examiné par (visa)</label><input id="fs_'+k+'_by"'+dis+' value="'+esc(x.by||'')+'"></div></div>';
+  RS_PTS.forEach(function(p){var v=P[p[0]]||{};
+    h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><label style="display:flex;align-items:center;gap:5px;width:46%;font-size:12px;cursor:pointer"><input type="checkbox" id="fs_'+k+'_r_'+p[0]+'"'+dis+' '+(v.r?'checked':'')+' style="width:18px;height:18px;accent-color:#22a693"> '+p[1]+' — RAS</label><input id="fs_'+k+'_o_'+p[0]+'"'+dis+' value="'+esc(v.o||'')+'" placeholder="Observation si anomalie" style="flex:1;background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:6px 8px;font-size:12px;font-family:inherit"></div>';
+  });
+  return h;
+}
+function rsFicheEdit(id){
+  var f=rsFiche(id);if(!f)return;
+  var I=f.idt||{},V2=f.vac||{},D=f.docs||{},dis=f.lock?' disabled':'';
+  function fd(c,l,i,v,t){return '<div class="c'+c+' fd"><label>'+l+'</label><input id="'+i+'"'+(t?' type="'+t+'"':'')+dis+' value="'+esc(v||'')+'"></div>'}
+  var h='';
+  if(f.lock)h+='<div style="padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid var(--or);font-size:12px">🔒 Fiche clôturée le '+esc(f.lock)+' — non modifiable.</div>';
+  h+='<div class="nt" style="font-weight:800;color:var(--a2);margin-bottom:6px">Identité de l\'animal — propriétaire : '+esc(cN(f.clientId))+'</div><div class="row">'+fd(4,'Nom','fs_nom',I.nom)+fd(4,'Espèce','fs_esp',I.esp)+fd(4,'Race ou apparence raciale','fs_race',I.race)+fd(3,'Sexe','fs_sexe',I.sexe)+fd(3,'Date de naissance','fs_dn',I.dn,'date')+fd(3,'N° d\'identification','fs_ident',I.ident)+'<div class="c3 fd"><label>Stérilisé</label><select id="fs_ster"'+dis+'><option value=""'+(!I.ster?' selected':'')+'>—</option><option'+(I.ster==='Oui'?' selected':'')+'>Oui</option><option'+(I.ster==='Non'?' selected':'')+'>Non</option></select></div>'+fd(12,'Description (robe, signes particuliers)','fs_desc',I.desc)+'</div>';
+  h+='<div class="nt" style="margin:8px 0 6px;border-top:1px solid var(--ln);padding-top:10px;font-weight:800;color:var(--a2)">Séjour et documents vérifiés à l\'arrivée</div><div class="row">'+fd(3,'Entrée','fs_din',f.din,'date')+fd(3,'Sortie prévue / réelle','fs_dout',f.dout,'date')+'<div class="c3 fd"><label>Hébergement</label><select id="fs_heb"'+dis+'><option value="">—</option>'+['En groupe','Seul','Seul puis en groupe'].map(function(o){return '<option'+(f.heb===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+fd(3,'Vétérinaire traitant','fs_veto',f.veto)+'</div>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px">'+RS_DOCS.map(function(d){return '<label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer"><input type="checkbox" id="fs_doc_'+d[0]+'"'+dis+' '+(D[d[0]]?'checked':'')+' style="width:18px;height:18px;accent-color:#22a693"> '+d[1]+'</label>'}).join('')+'</div>';
+  h+='<div class="row">'+fd(4,'Rappel vaccin antirabique','fs_vrage',V2.rage)+fd(4,'Rappel autres vaccins (CHPPiL)','fs_vaut',V2.aut)+fd(4,'Toux du chenil','fs_vtc',V2.tc)+fd(6,'Dernier vermifuge','fs_verm',V2.verm)+fd(6,'Dernier antiparasitaire','fs_apar',V2.apar)+fd(12,'Traitement en cours et posologie (ordonnance)','fs_trt',f.trt)+fd(6,'Alimentation convenue','fs_alim',f.alim)+fd(6,'Particularités, allergies','fs_part',f.part)+'</div>';
+  h+=rsExamForm(f,'e','Examen d\'entrée (à l\'écart des autres chiens)');
+  h+='<div class="nt" style="margin:12px 0 6px;border-top:1px solid var(--ln);padding-top:10px;font-weight:800;color:var(--a2)">Suivi pendant le séjour — soins, traitements, diagnostics, isolements</div>';
+  if(!(f.ev||[]).length)h+='<div style="font-size:12px;color:var(--mt);margin-bottom:6px">Aucun événement.</div>';
+  (f.ev||[]).forEach(function(ev,i){h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--ln);font-size:12px'+(ev.x?';text-decoration:line-through;opacity:.55':'')+'"><div><b>'+rsFr(ev.d)+'</b> · '+esc(ev.t)+' — '+esc(ev.tx||'')+(ev.by?' <span style="color:var(--mt)">('+esc(ev.by)+')</span>':'')+(ev.x?' <span style="color:var(--mt)">annulé le '+esc(ev.x)+'</span>':'')+'</div>'+((ev.x||f.lock)?'':'<button class="btn sm" onclick="rsEvCancel(\''+f.id+'\','+i+')">Annuler</button>')+'</div>'});
+  if(!f.lock)h+='<div class="row" style="margin-top:8px"><div class="c3 fd"><label>Date</label><input id="fs_ev_d" type="date" value="'+rsNow()+'"></div><div class="c6 fd"><label>Type</label><select id="fs_ev_t">'+RS_EVT.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></div><div class="c3 fd"><label>Visa</label><input id="fs_ev_by"></div><div class="c12 fd"><label>Détail (produit, dose, motif, prescripteur…)</label><input id="fs_ev_tx"></div></div><button class="btn sm gn" onclick="rsEvAdd(\''+f.id+'\')">➕ Ajouter au suivi</button><div style="font-size:11px;color:var(--mt);margin-top:4px">Un événement enregistré ne se modifie plus : en cas d\'erreur, on l\'annule (il reste visible, barré) et on en saisit un nouveau.</div>';
+  h+=rsExamForm(f,'s','Examen de sortie');
+  h+='<div class="row"><div class="c12 fd"><label>Compte rendu du séjour remis au propriétaire</label><textarea id="fs_s_cr"'+dis+'>'+esc((f.s||{}).cr||'')+'</textarea></div></div>';
+  var ft='<button class="btn" onclick="rsFichePrint(\''+f.id+'\')">🖨️ PDF</button>';
+  if(!f.lock)ft+='<button class="btn" style="border-color:var(--or);color:var(--or)" onclick="rsFicheLock(\''+f.id+'\')">🔒 Clôturer la fiche</button><button class="btn gn" onclick="rsFicheSave(\''+f.id+'\');cMo()">💾 Enregistrer</button>';
+  oMo('🐶 Fiche sanitaire — '+(I.nom||''),h,ft);
+}
+function rsFicheRead(f){
+  if(f.lock||!$('fs_nom'))return;
+  f.idt={nom:V('fs_nom'),esp:V('fs_esp'),race:V('fs_race'),sexe:V('fs_sexe'),ident:V('fs_ident'),desc:V('fs_desc'),dn:V('fs_dn'),ster:V('fs_ster')};
+  f.din=V('fs_din');f.dout=V('fs_dout');f.heb=V('fs_heb');f.veto=V('fs_veto');
+  f.docs={};RS_DOCS.forEach(function(d){var e=$('fs_doc_'+d[0]);if(e&&e.checked)f.docs[d[0]]=1});
+  f.vac={rage:V('fs_vrage'),aut:V('fs_vaut'),tc:V('fs_vtc'),verm:V('fs_verm'),apar:V('fs_apar')};
+  f.trt=V('fs_trt');f.alim=V('fs_alim');f.part=V('fs_part');
+  ['e','s'].forEach(function(k){
+    var x={d:V('fs_'+k+'_d'),po:V('fs_'+k+'_po'),by:V('fs_'+k+'_by'),pts:{}};
+    RS_PTS.forEach(function(p){var r=$('fs_'+k+'_r_'+p[0]),o=V('fs_'+k+'_o_'+p[0]);if((r&&r.checked)||o){x.pts[p[0]]={};if(r&&r.checked)x.pts[p[0]].r=1;if(o)x.pts[p[0]].o=o}});
+    if(k==='s')x.cr=V('fs_s_cr');
+    f[k]=x;
+  });
+  var a=rsAni(f.animalId);if(a.id&&f.idt.dn&&!a.naissance){a.naissance=f.idt.dn;stamp(a)}
+}
+function rsFicheSave(id,quiet){
+  var f=rsFiche(id);if(!f||f.lock)return;
+  rsFicheRead(f);stamp(f);sav(false);
+  if(!quiet){showToast('💾 Fiche enregistrée');if(_rsV==='fiches')rsFichesView()}
+}
+function rsEvAdd(id){
+  var f=rsFiche(id);if(!f||f.lock)return;
+  var tx=V('fs_ev_tx');if(!tx){showToast('Écris le détail de l\'événement');return}
+  var ev={d:V('fs_ev_d')||rsNow(),t:V('fs_ev_t'),tx:tx,by:V('fs_ev_by'),at:rsStamp()};
+  rsFicheRead(f);if(!f.ev)f.ev=[];f.ev.push(ev);
+  f.ev.sort(function(a,b){return String(a.d).localeCompare(String(b.d))});
+  stamp(f);sav(false);rsFicheEdit(id);showToast('✅ Ajouté au suivi');
+}
+function rsEvCancel(id,i){
+  var f=rsFiche(id);if(!f||f.lock||!f.ev||!f.ev[i])return;
+  if(!confirm('Annuler cet événement ? Il restera visible, barré.'))return;
+  rsFicheRead(f);f.ev[i].x=rsStamp();stamp(f);sav(false);rsFicheEdit(id);
+}
+function rsFicheLock(id){
+  var f=rsFiche(id);if(!f||f.lock)return;
+  rsFicheRead(f);
+  if(!(f.s&&f.s.d)&&!confirm('L\'examen de sortie n\'est pas daté. Clôturer quand même ?'))return;
+  if(!confirm('Clôturer la fiche de '+(f.idt.nom||'')+' ? Elle ne sera plus modifiable.'))return;
+  f.lock=rsStamp();stamp(f);lH('edit','Fiche sanitaire clôturée : '+f.idt.nom);sav(false);cMo();if(_rsV==='fiches')rsFichesView();showToast('🔒 Fiche clôturée');
+}
+function rsExamHtml(f){
+  var e=f.e||{},s=f.s||{},pe=e.pts||{},ps=s.pts||{};
+  function c(v){return v?((v.r?'RAS':'')+(v.o?(v.r?' — ':'')+esc(v.o):'')):''}
+  var h='<table><thead><tr><th style="width:26%">Point contrôlé</th><th>Entrée — '+esc(String(e.d||'').replace('T',' ')||'non daté')+'</th><th>Sortie — '+esc(String(s.d||'').replace('T',' ')||'non daté')+'</th></tr></thead><tbody>';
+  RS_PTS.forEach(function(p){h+='<tr><td class="k">'+p[1]+'</td><td class="l">'+c(pe[p[0]])+'</td><td class="l">'+c(ps[p[0]])+'</td></tr>'});
+  h+='<tr><td class="k">Poids (kg)</td><td class="l">'+esc(e.po||'')+'</td><td class="l">'+esc(s.po||'')+'</td></tr><tr><td class="k">Examiné par</td><td class="l">'+esc(e.by||'')+'</td><td class="l">'+esc(s.by||'')+'</td></tr></tbody></table>';
+  return h;
+}
+function rsFicheHtml(f){
+  var I=f.idt||{},V2=f.vac||{},D=f.docs||{};
+  function r2(a,b,c,d){return '<tr><td class="k" style="width:20%">'+a+'</td><td class="l" style="width:30%">'+esc(b||'')+'</td><td class="k" style="width:20%">'+c+'</td><td class="l">'+esc(d||'')+'</td></tr>'}
+  var h='<h2>Fiche sanitaire individuelle — '+esc(I.nom||'')+'</h2><table><tbody>'+r2('Nom',I.nom,'Propriétaire',cN(f.clientId))+r2('Espèce',I.esp,'Race ou apparence',I.race)+r2('Sexe',I.sexe,'Date de naissance',rsFr(I.dn))+r2('N° d\'identification',I.ident,'Stérilisé',I.ster)+r2('Description',I.desc,'Vétérinaire traitant',f.veto)+r2('Entrée',rsFr(f.din),'Sortie',rsFr(f.dout))+r2('Hébergement',f.heb,'Alimentation convenue',f.alim)+r2('Rappel antirabique',V2.rage,'Rappel autres vaccins',V2.aut)+r2('Toux du chenil',V2.tc,'Vermifuge / antiparasitaire',(V2.verm||'')+(V2.apar?' / '+V2.apar:''))+r2('Traitement en cours',f.trt,'Particularités',f.part)+'</tbody></table>';
+  h+='<div class="ft">Documents vérifiés à l\'arrivée : '+RS_DOCS.map(function(d){return (D[d[0]]?'☑ ':'☐ ')+d[1]}).join(' · ')+'</div>';
+  h+='<h2>Examens d\'entrée et de sortie</h2>'+rsExamHtml(f);
+  h+='<h2>Suivi — soins, traitements, diagnostics, isolements</h2>';
+  if(!(f.ev||[]).length)h+='<div>Aucun événement pendant le séjour.</div>';
+  else{h+='<table><thead><tr><th style="width:11%">Date</th><th style="width:24%">Type</th><th>Détail</th><th style="width:10%">Visa</th></tr></thead><tbody>';f.ev.forEach(function(ev){h+='<tr'+(ev.x?' class="x"':'')+'><td>'+rsFr(ev.d)+'</td><td class="l">'+esc(ev.t)+'</td><td class="l">'+esc(ev.tx||'')+(ev.x?' (annulé le '+esc(ev.x)+')':'')+'</td><td>'+esc(ev.by||'')+'</td></tr>'});h+='</tbody></table>'}
+  if(f.s&&f.s.cr)h+='<h2>Compte rendu du séjour</h2><div>'+esc(f.s.cr)+'</div>';
+  h+='<div class="ft">'+(f.lock?'Fiche clôturée le '+esc(f.lock)+'.':'Fiche non clôturée.')+' Registre de suivi sanitaire et de santé — arrêté du 19 juin 2025, art. 9 — conservation 3 ans.</div>';
+  return h;
+}
+function rsFichePrint(id){
+  var f=rsFiche(id);if(!f)return;
+  if(!f.lock&&$('fs_nom')){rsFicheRead(f);stamp(f);sav(false)}
+  rsOpen('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche sanitaire - '+esc((f.idt||{}).nom||'')+'</title>'+rsCss(false)+'</head><body>'+rsHead('Registre sanitaire')+rsFicheHtml(f)+'<div class="sg"><div>Visa Cathy Pets</div><div>Signature du propriétaire (entrée / sortie)</div></div></body></html>');
+}
+
+// ---- règlement sanitaire, vétérinaire, archives ----
+var RS_PF=[['vs','Vétérinaire sanitaire désigné (nom)',6],['vsCli','Clinique et adresse',6],['vsTel','Téléphone',4],['vu','Vétérinaire d\'urgence (nuit, week-end)',4],['vuTel','Téléphone urgence',4],['resp','Responsable du nettoyage',4],['prod','Produit nettoyant / désinfectant',4],['dil','Dilution',4],['temp','Température de l\'eau',3],['contact','Temps d\'application',3],['rinc','Rinçage',3],['quar','Observation à l\'arrivée (durée)',3],['nuis','Lutte contre les nuisibles',6],['hyg','Hygiène du personnel et des visiteurs',6]];
+function rsPlanGet(){return rsDoc('plan')||{}}
+function rsPlanSet(k,v){
+  if(!db.rsDocs)db.rsDocs=[];
+  var d=(db.rsDocs||[]).find(function(x){return x.id==='plan'});
+  if(!d){d={id:'plan',type:'plan'};db.rsDocs.push(d)}
+  delete d._deleted;delete d._deletedAt;d.type='plan';
+  if(v==='')delete d[k];else d[k]=v;
+  d.maj=rsStamp();stamp(d);rsSave();
+}
+function rsPlanView(){
+  var P=rsPlanGet(),card='<div class="card" style="margin-bottom:14px">',h='';
+  h+=card+'<div class="hd" style="flex-wrap:wrap;gap:8px"><h3>🧴 Règlement sanitaire et plan de nettoyage</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="rsReglPrint()">🖨️ Règlement sanitaire (PDF)</button><button class="btn sm" onclick="rsArchive()">📦 Archive semestrielle</button></div></div><div class="bd"><div style="font-size:12px;color:var(--mt);margin-bottom:10px">Le règlement sanitaire s\'établit avec le vétérinaire sanitaire désigné (arrêté du 19 juin 2025, art. 5). Renseigne les champs, imprime-le et fais-le signer par le vétérinaire.</div><div class="row">';
+  RS_PF.forEach(function(f){h+='<div class="c'+f[2]+' fd"><label>'+f[1]+'</label><input value="'+esc(P[f[0]]||'')+'" onchange="rsPlanSet(\''+f[0]+'\',this.value.trim())"></div>'});
+  h+='</div><table style="border-collapse:collapse;width:100%;font-size:12px;margin-top:6px"><thead><tr>'+['Zone ou matériel','Fréquence','Mode opératoire'].map(function(t){return '<th style="padding:6px;border:1px solid var(--ln);background:#0a1520;text-align:left;text-transform:none;letter-spacing:0">'+t+'</th>'}).join('')+'</tr></thead><tbody>'+RS_PLAN.map(function(r){return '<tr>'+r.map(function(c){return '<td style="padding:5px 6px;border:1px solid var(--ln)">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>';
+  var vv=rsDocs('visite').sort(function(a,b){return String(b.date).localeCompare(String(a.date))}),last=vv.filter(function(v){return !v.x})[0],warn='';
+  if(!last)warn='Aucune visite enregistrée — au moins une visite par an.';
+  else{var lim=new Date();lim.setFullYear(lim.getFullYear()-1);if(new Date(last.date)<lim)warn='Dernière visite le '+rsFr(last.date)+' : plus d\'un an, à reprogrammer.'}
+  h+=card+'<div class="hd"><h3>🩺 Visites du vétérinaire sanitaire</h3></div><div class="bd">'+(warn?'<div style="padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(239,68,68,.1);border:1px solid var(--rd);font-size:12px">⚠️ '+warn+'</div>':'');
+  vv.forEach(function(v){h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:12.5px'+(v.x?';text-decoration:line-through;opacity:.55':'')+'"><div><b>'+rsFr(v.date)+'</b> · '+esc(v.veto||'')+(v.cr?' · compte rendu signé reçu':' · <span style="color:var(--or)">compte rendu à obtenir</span>')+'<br><span style="color:var(--mt)">'+esc(v.obs||'')+(v.act?' → '+esc(v.act):'')+'</span></div>'+(v.x?'':'<button class="btn sm" onclick="rsVisCancel(\''+v.id+'\')">Annuler</button>')+'</div>'});
+  h+='<div class="row" style="margin-top:10px"><div class="c4 fd"><label>Date de la visite</label><input id="rs_vv_d" type="date" value="'+rsNow()+'"></div><div class="c4 fd"><label>Vétérinaire</label><input id="rs_vv_v" value="'+esc(P.vs||'')+'"></div><div class="c4 fd"><label>Compte rendu signé reçu</label><select id="rs_vv_cr"><option value="1">Oui</option><option value="">Pas encore</option></select></div><div class="c6 fd"><label>Observations et recommandations</label><input id="rs_vv_o"></div><div class="c6 fd"><label>Actions correctives et date</label><input id="rs_vv_a"></div></div><button class="btn sm gn" onclick="rsVisAdd()">➕ Enregistrer la visite</button></div></div>';
+  var hs=rsDocs('cloture').concat(rsDocs('archive')).sort(function(a,b){return String(b._updatedAt||'').localeCompare(String(a._updatedAt||''))});
+  h+=card+'<div class="hd"><h3>🗄️ Clôtures et archives</h3></div><div class="bd" style="font-size:12.5px">';
+  if(!hs.length)h+='<div style="color:var(--mt)">Aucune clôture ni archive. Clôture chaque mois terminé, et sors une archive numérotée tous les six mois (obligatoire pour un registre numérique).</div>';
+  hs.forEach(function(d){h+='<div style="padding:5px 0;border-bottom:1px solid var(--ln)">'+(d.type==='archive'?'📦 Archive n° '+esc(d.num)+' — '+esc(d.per)+' — éditée le '+esc(d.at):(d.closed?'🔒':'🔓')+' '+esc(d.mois)+' — registre n° '+esc(d.num)+' — '+(d.log||[]).map(function(l){return esc(l.a)+' le '+esc(l.at)+(l.motif?' ('+esc(l.motif)+')':'')}).join(' ; '))+'</div>'});
+  h+='</div></div>';
+  var e=$('rs_plan');if(e)e.innerHTML=h;
+}
+function rsVisAdd(){
+  if(!db.rsDocs)db.rsDocs=[];
+  var d=V('rs_vv_d');if(!d){showToast('Date requise');return}
+  var v={id:uid('vv'),type:'visite',date:d,veto:V('rs_vv_v'),obs:V('rs_vv_o'),act:V('rs_vv_a'),cr:V('rs_vv_cr')?1:0,at:rsStamp()};
+  stamp(v);db.rsDocs.push(v);lH('edit','Visite vétérinaire sanitaire : '+rsFr(d));sav(false);rsPlanView();showToast('✅ Visite enregistrée');
+}
+function rsVisCancel(id){
+  var v=rsDoc(id);if(!v||!confirm('Annuler cette visite ? Elle restera visible, barrée.'))return;
+  v.x=rsStamp();stamp(v);sav(false);rsPlanView();
+}
+function rsReglHtml(){
+  var P=rsPlanGet();
+  function ln(a,b){return '<tr><td class="k">'+a+'</td><td class="l">'+esc(b||'')+'</td></tr>'}
+  var h='<h2>1. Établissement et vétérinaire sanitaire</h2><table><tbody>'+ln('Établissement',ENT('entNom')+' — '+ENT('entAdresse'))+ln('Activité','Pension et garde de chiens — 9 chiens au maximum')+ln('Vétérinaire sanitaire désigné',(P.vs||'')+(P.vsCli?' — '+P.vsCli:'')+(P.vsTel?' — '+P.vsTel:''))+ln('Vétérinaire d\'urgence',(P.vu||'')+(P.vuTel?' — '+P.vuTel:''))+'</tbody></table>';
+  h+='<h2>2. Plan de nettoyage et de désinfection</h2><table><tbody>'+ln('Produit',P.prod)+ln('Dilution',P.dil)+ln('Température de l\'eau',P.temp)+ln('Temps d\'application',P.contact)+ln('Rinçage',P.rinc)+ln('Responsable',P.resp)+'</tbody></table><table><thead><tr><th style="width:22%">Zone ou matériel</th><th style="width:28%">Fréquence</th><th>Mode opératoire</th></tr></thead><tbody>'+RS_PLAN.map(function(r){return '<tr>'+r.map(function(c){return '<td class="l">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><div class="ft">Le matériel propre et le matériel sale ne se croisent pas : le linge souillé et les déchets sortent sans repasser par les espaces propres. Chaque opération est tracée dans le journal sanitaire par date.</div>';
+  h+='<h2>3. Hygiène du personnel et des visiteurs</h2><div>'+esc(P.hyg||'Lavage des mains avant et après chaque manipulation et chaque nettoyage ; tenue propre réservée à la pension ; les visiteurs n\'entrent pas dans les espaces des chiens sans accompagnement.')+'</div>';
+  h+='<h2>4. Arrivée des chiens et observation</h2><div>Chaque chien est examiné à son arrivée, à l\'écart des autres pensionnaires : documents (identification, vaccins, traitements), examen physique complet, contrôle des premières selles. Le résultat est porté sur sa fiche sanitaire individuelle. '+(P.quar?'Durée d\'observation avant mise en groupe : '+esc(P.quar)+'. ':'')+'Un chien présentant des signes de maladie contagieuse n\'est pas mélangé au groupe.</div>';
+  h+='<h2>5. Soins, surveillance et prophylaxie</h2><div>Chaque jour : observation de chaque chien (entrain, appétit, selles), eau propre et potable en permanence, repas adapté, sorties et exercice, contrôle des installations. Tous les 2 à 3 jours : yeux, oreilles, brossage. À chaque retour de promenade : recherche d\'épillets et de tiques, contrôle des pattes. Une fois par mois pour les longs séjours : contrôle visuel complet (parasites externes, locomotion, état général), noté dans la fiche. Lavage du chien si nécessaire et si la température le permet.</div>';
+  h+='<h2>6. Animal malade ou blessé</h2><div>Isolement dans un espace séparé, information du propriétaire, consultation du vétérinaire si nécessaire, inscription dans la fiche du chien (motif et durée de l\'isolement, diagnostic, traitement, ordonnance), désinfection de l\'espace et du matériel.</div>';
+  h+='<h2>7. Lutte contre les nuisibles</h2><div>'+esc(P.nuis||'À préciser avec le vétérinaire sanitaire.')+'</div>';
+  h+='<div class="sg"><div>Le responsable de l\'établissement — date et signature</div><div>Le vétérinaire sanitaire désigné — date, signature et cachet</div></div>';
+  return h;
+}
+function rsReglPrint(){
+  rsOpen('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Règlement sanitaire - Cathy Pets</title>'+rsCss(false)+'<style>body{font-size:10.5px}</style></head><body>'+rsHead('Règlement sanitaire')+'<div class="ft" style="margin:0 0 4px">Établi en application de l\'article 5 de l\'arrêté du 19 juin 2025, en collaboration avec le vétérinaire sanitaire désigné. Projet à valider et signer avec lui.</div>'+rsReglHtml()+'</body></html>');
+}
+function rsArchive(){
+  var now=rsNow(),y=+now.slice(0,4),s=(+now.slice(5,7)<=6)?1:2,def=(s===1?(y-1)+'-S2':y+'-S1');
+  var per=prompt('Semestre à archiver (format AAAA-S1 ou AAAA-S2) :',def);if(!per)return;
+  var m=/^(\d{4})-S([12])$/.exec(per.trim());if(!m){showToast('Format attendu : 2026-S2');return}
+  var yy=m[1],first=m[2]==='1'?1:7,months=[];for(var i=0;i<6;i++)months.push(yy+'-'+rsP2(first+i));
+  var d0=months[0]+'-01',d1=months[5]+'-31';
+  if(!db.rsDocs)db.rsDocs=[];
+  var num=0;rsDocs('archive').forEach(function(x){num=Math.max(num,E(x.num))});
+  var a={id:uid('arc'),type:'archive',num:num+1,per:per.trim(),at:rsStamp()};
+  stamp(a);db.rsDocs.push(a);lH('edit','Registre sanitaire : archive n° '+a.num+' ('+a.per+')');sav(false);
+  var h='<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Registre sanitaire - archive '+esc(a.per)+' n'+a.num+'</title>'+rsCss(true)+'</head><body>'+rsHead('Registre sanitaire — archive n° '+a.num+' — '+esc(a.per))+'<div class="ft" style="margin:0 0 6px">Version datée et numérotée du registre numérique (arrêté du 19 juin 2025, art. 9). À enregistrer en PDF et à conserver 3 ans.</div>'+rsReglHtml();
+  h+='<h2 class="pb">Visites du vétérinaire sanitaire</h2>';
+  var vv=rsDocs('visite').filter(function(v){return v.date>=d0&&v.date<=d1});
+  if(!vv.length)h+='<div>Aucune visite enregistrée sur la période.</div>';
+  else{h+='<table><thead><tr><th>Date</th><th>Vétérinaire</th><th>Observations</th><th>Actions correctives</th><th>Compte rendu signé</th></tr></thead><tbody>';vv.forEach(function(v){h+='<tr'+(v.x?' class="x"':'')+'><td>'+rsFr(v.date)+'</td><td class="l">'+esc(v.veto||'')+'</td><td class="l">'+esc(v.obs||'')+'</td><td class="l">'+esc(v.act||'')+'</td><td>'+(v.cr?'Oui':'Non')+'</td></tr>'});h+='</tbody></table>'}
+  months.forEach(function(mm){h+='<h2 class="pb">Journal sanitaire — '+RS_MN[+mm.slice(5,7)-1]+' '+mm.slice(0,4)+'</h2>'+rsMonthHtml(mm)});
+  rsFiches().filter(function(f){return (f.din||'')<=d1&&((f.dout||f.din||'')>=d0)}).sort(function(x,z){return String(x.din).localeCompare(String(z.din))}).forEach(function(f){h+='<div class="pb"></div>'+rsFicheHtml(f)});
+  h+='</body></html>';
+  rsOpen(h);if(_rsV==='plan')rsPlanView();
+}
 function sTab(t){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'&&COMPTA_TABS.indexOf(t)<0)t='fac';
   document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
@@ -7117,6 +7529,7 @@ function sTab(t){
   else if(t==='rapport'){try{if(!$('rjDt').value)$('rjDt').value=tdy();rRapport()}catch(e){}}
   else if(t==='compare'){try{loadComparison()}catch(e){}}
   else if(t==='frais'){try{rFrais()}catch(e){}}
+  else if(t==='regsan'){try{rRegSan()}catch(e){console.error('rRegSan',e)}}
   else if(t==='mapE'){setTimeout(initMap,80)}
   else if(t==='terrain'){
     setTimeout(function(){
