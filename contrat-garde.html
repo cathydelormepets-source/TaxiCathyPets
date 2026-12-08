@@ -26,7 +26,14 @@ td:first-child{color:#666;width:38%}
 .chk input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
 .btn{display:block;width:100%;padding:15px;border:none;border-radius:10px;background:var(--or);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
 .btn:disabled{opacity:.45}
-input[type=text],input[type=email],input[type=tel]{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.g2>div{min-width:0}
+.ani input,.ani select{min-width:0;max-width:100%}
+.ani{border:1px solid #e5e0d5;border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fcfbf7}
+.ani h3{margin:0;font-size:14px;color:var(--te)}
+.hint{font-size:11px;color:#888;margin-top:3px}
 label.l{font-size:12px;font-weight:700;color:#555;display:block;margin:10px 0 4px}
 #sig{border:2px dashed #bbb;border-radius:8px;width:100%;height:150px;touch-action:none;background:#fff}
 .ok{display:none}
@@ -57,6 +64,32 @@ label.l{font-size:12px;font-weight:700;color:#555;display:block;margin:10px 0 4p
       <tr class="tot"><td>TOTAL TTC</td><td id="gTotal">—</td></tr>
     </table>
     <div id="gNotes" style="font-size:13px;color:#444;margin-top:8px;white-space:pre-wrap"></div>
+  </div>
+
+  <div class="card">
+    <h2>🐾 Votre animal — identification</h2>
+    <p style="font-size:13px;color:#555;margin:0 0 8px">Ces informations figurent sur le carnet de santé, le passeport ou la carte d'identification (I-CAD). Elles sont obligatoires dans un contrat de garde.</p>
+    <div id="aniZone"></div>
+  </div>
+
+  <div class="card">
+    <h2>🩺 Santé et habitudes</h2>
+    <label class="l">Vétérinaire traitant (nom et ville ou téléphone) *</label>
+    <input type="text" id="fVeto" placeholder="Dr …, clinique, ville ou téléphone">
+    <label class="l">Traitement en cours et posologie</label>
+    <textarea id="fTrt" placeholder="Aucun, ou : nom du médicament, dose, horaires (apportez l'ordonnance)"></textarea>
+    <label class="l">Problèmes de santé, allergies</label>
+    <textarea id="fSante" placeholder="Aucun, ou précisez"></textarea>
+    <label class="l">Comportement (autres chiens, peurs, fugue, garde de la gamelle…)</label>
+    <textarea id="fComp" placeholder="Rien de particulier, ou précisez"></textarea>
+    <label class="l">Hébergement souhaité *</label>
+    <select id="fHeb"><option value="En groupe avec les autres pensionnaires">En groupe avec les autres pensionnaires</option><option value="Seul">Seul, sans contact avec les autres pensionnaires</option></select>
+    <label class="l">Nourriture *</label>
+    <select id="fNour"><option value="Fournie par le client">Je fournis la nourriture habituelle de mon animal</option><option value="Fournie par Cathy Pets (supplément 5 €/jour)">Cathy Pets fournit la nourriture (supplément de 5 € par jour)</option></select>
+    <label class="l">Ration et horaires des repas</label>
+    <input type="text" id="fRation" placeholder="Ex. : 150 g matin et soir">
+    <label class="l">Autres consignes</label>
+    <textarea id="fCons" placeholder="Habitudes, jouets, friandises, ce qu'il aime ou n'aime pas…"></textarea>
   </div>
 
   <div class="card">
@@ -133,6 +166,28 @@ if(g('notes'))document.getElementById('gNotes').textContent='Consignes : '+g('no
 document.getElementById('fNom').value=(g('prenom')+' '+g('nom')).trim();
 document.getElementById('fEmail').value=g('email');
 document.getElementById('fTel').value=g('tel');
+// ---- Animaux (V80.131) ----
+function h(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var ANI=[];
+try{var ja=JSON.parse(g('ani')||'[]');if(Array.isArray(ja))ANI=ja.slice(0,9).map(function(a){return {nom:String(a.n||''),espece:String(a.e||''),race:String(a.r||''),sexe:String(a.s||''),ident:String(a.i||''),naissance:String(a.dn||'')}})}catch(e){ANI=[]}
+if(!ANI.length)ANI=g('animaux').split(',').map(function(x){x=x.trim();var m=/^(.*?)\s*\((.*)\)$/.exec(x);return {nom:m?m[1]:x,espece:m?m[2]:'',race:'',sexe:'',ident:'',naissance:''}}).filter(function(a){return a.nom});
+if(!ANI.length)ANI=[{nom:'',espece:'',race:'',sexe:'',ident:'',naissance:''}];
+(function(){var z='';ANI.forEach(function(a,i){
+  var sx=/^m/i.test(a.sexe)?'Mâle':(/^f/i.test(a.sexe)?'Femelle':'');
+  z+='<div class="ani"><h3>'+(a.nom?h(a.nom):'Animal '+(i+1))+'</h3>'
+   +(a.nom?'':'<label class="l">Nom *</label><input type="text" id="aNom'+i+'">')
+   +'<div class="g2"><div><label class="l">Espèce *</label><input type="text" id="aEsp'+i+'" value="'+h(a.espece)+'" placeholder="Chien, chat…"></div>'
+   +'<div><label class="l">Race ou apparence *</label><input type="text" id="aRace'+i+'" value="'+h(a.race)+'"></div>'
+   +'<div><label class="l">Sexe *</label><select id="aSexe'+i+'"><option value="">—</option><option'+(sx==='Mâle'?' selected':'')+'>Mâle</option><option'+(sx==='Femelle'?' selected':'')+'>Femelle</option></select></div>'
+   +'<div><label class="l">Stérilisé(e)</label><select id="aSter'+i+'"><option value="">—</option><option>Oui</option><option>Non</option></select></div>'
+   +'<div><label class="l">Date de naissance *</label><input type="date" id="aDn'+i+'" value="'+(/^\d{4}-\d{2}-\d{2}$/.test(a.naissance)?a.naissance:'')+'"></div>'
+   +'<div><label class="l">Poids (kg)</label><input type="text" id="aPoids'+i+'" inputmode="decimal"></div></div>'
+   +'<label class="l">N° d\'identification (puce ou tatouage) *</label><input type="text" id="aId'+i+'" value="'+h(a.ident)+'" placeholder="15 chiffres pour une puce">'
+   +'<div class="g2"><div><label class="l">Rappel vaccins</label><input type="date" id="aVac'+i+'"></div>'
+   +'<div><label class="l">Toux du chenil</label><input type="date" id="aTc'+i+'"></div></div></div>';
+});document.getElementById('aniZone').innerHTML=z})();
+function val(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
+function frD(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):d}
 // ---- Signature ----
 var cv=document.getElementById('sig'),ctx=cv.getContext('2d'),drawing=false,hasSig=false;
 function fit(){var r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width;cv.height=150;ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#0B1D3A';hasSig=false}
@@ -156,6 +211,15 @@ function envoyer(){
   if(!pcN||!pcT)return fail('Merci d’indiquer le nom et le téléphone de votre personne de confiance (obligatoire).');
   if(!nom)return fail('Merci d’indiquer votre nom complet.');
   if(!tel)return fail('Merci d’indiquer un téléphone joignable pendant la garde.');
+  var animaux=[],manq='';
+  ANI.forEach(function(a,i){
+    var o={nom:a.nom||val('aNom'+i),espece:val('aEsp'+i),race:val('aRace'+i),sexe:val('aSexe'+i),sterilise:val('aSter'+i),naissance:val('aDn'+i),poids:val('aPoids'+i),puce:val('aId'+i),vaccins:val('aVac'+i),touxChenil:val('aTc'+i)};
+    if(!manq&&(!o.nom||!o.espece||!o.race||!o.sexe||!o.naissance||!o.puce))manq=o.nom||('animal '+(i+1));
+    animaux.push(o);
+  });
+  if(manq)return fail('Merci de compléter l’identification de '+manq+' : espèce, race, sexe, date de naissance et numéro d’identification.');
+  var veto=val('fVeto');if(!veto)return fail('Merci d’indiquer votre vétérinaire traitant.');
+  var sante={veto:veto,traitement:val('fTrt'),problemes:val('fSante'),comportement:val('fComp'),hebergement:val('fHeb'),nourriture:val('fNour'),ration:val('fRation'),consignes:val('fCons')};
   if(!hasSig)return fail('Merci de signer dans le cadre.');
   var btn=document.getElementById('btnGo');btn.disabled=true;btn.textContent='⏳ Envoi en cours…';
   var quand=new Date().toLocaleString('fr-FR');
@@ -163,7 +227,8 @@ function envoyer(){
     +'Signataire: '+nom+(g('nom')?' (fiche: '+(g('prenom')+' '+g('nom')).trim()+')':'')+'\n'
     +'Email: '+(document.getElementById('fEmail').value.trim()||g('email')||'—')+'\n'
     +'Telephone pendant la garde: '+tel+'\n\n'
-    +'Animal(aux): '+g('animaux')+'\n'
+    +'ANIMAL(AUX):\n'+animaux.map(function(a){return '- '+a.nom+' | '+a.espece+' | '+a.race+' | '+a.sexe+(a.sterilise?' | sterilise: '+a.sterilise:'')+' | ne(e) le '+frD(a.naissance)+(a.poids?' | '+a.poids+' kg':'')+' | identification: '+a.puce+(a.vaccins?' | vaccins: '+frD(a.vaccins):'')+(a.touxChenil?' | toux du chenil: '+frD(a.touxChenil):'')}).join('\n')+'\n\n'
+    +'SANTE ET HABITUDES:\n- Veterinaire traitant: '+sante.veto+'\n- Traitement en cours: '+(sante.traitement||'Aucun')+'\n- Problemes de sante, allergies: '+(sante.problemes||'Aucun')+'\n- Comportement: '+(sante.comportement||'Rien de particulier')+'\n- Hebergement: '+sante.hebergement+'\n- Nourriture: '+sante.nourriture+(sante.ration?' — '+sante.ration:'')+'\n- Autres consignes: '+(sante.consignes||'—')+'\n\n'
     +'Entree: '+g('debut')+'\nSortie: '+g('fin')+'\nDuree: '+g('jours')+' jour(s)\n'
     +'TOTAL TTC: '+(parseFloat(g('total'))||0).toFixed(2)+' EUR\n\n'
     +'PERSONNE DE CONFIANCE: '+pcN+' — '+pcT+(document.getElementById('fPcLien').value.trim()?' ('+document.getElementById('fPcLien').value.trim()+')':'')+' — a accepte de reprendre l’animal si necessaire\n\n'
@@ -174,16 +239,54 @@ function envoyer(){
     +'Mention: Lu et approuve\n'
     +'Signe electroniquement le '+quand+'\n'
     +'Code contrat: '+g('code')+'\n';
-  fetch('https://formsubmit.co/ajax/cathydelormepets@gmail.com',{
-    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({_subject:'✅ CONTRAT DE GARDE SIGNÉ — '+g('garde')+' — '+nom,message:body,signature_png:cv.toDataURL('image/png')})
-  }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(){
+  var pcL=val('fPcLien'),sigPng=cv.toDataURL('image/png'),email=val('fEmail')||g('email');
+  var attTxt=[];for(var j=0;j<att.length;j++){var sp=att[j].parentNode.querySelector('span');attTxt.push(sp?sp.textContent.replace(/\s*\*\s*$/,'').trim():'')}
+  var cgvEl=document.querySelector('.cgv');
+  var entry={
+    id:'grd-'+Date.now()+'-'+Math.random().toString(36).substr(2,6),
+    code:g('code'),type:'garde',status:'nouveau',
+    garde:{ref:g('garde'),debut:g('debut'),fin:g('fin'),jours:g('jours'),total:parseFloat(g('total'))||0,notes:g('notes')},
+    client:{nom:g('nom'),prenom:g('prenom'),tel:tel,email:email},
+    signataire:nom,
+    animaux:animaux,
+    sante:sante,
+    confiance:{nom:pcN,tel:pcT,lien:pcL},
+    assurance:{assureur:assur,police:val('fPolice')},
+    attestations:attTxt,
+    cgvVersion:'V80.126',cgvHtml:cgvEl?cgvEl.innerHTML:'',
+    signature:sigPng,
+    dateSignature:quand,timestamp:new Date().toISOString(),receivedAt:new Date().toISOString()
+  };
+  function done(){
     document.getElementById('formZone').style.display='none';
     document.getElementById('okZone').style.display='block';
     document.getElementById('okRef').textContent=g('garde');
     document.getElementById('okDate').textContent='Signé le '+quand+'.';
     window.scrollTo(0,0);
-  }).catch(function(){fail('L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez, ou appelez le 07 81 30 41 10.')});
+  }
+  // 1. enregistrement dans l'application Cathy Pets (onglet « PEC reçus »)  2. copie par mail
+  var okApp=false,okMail=false,n=0;
+  function fin(){n++;if(n<2)return;if(okApp||okMail)done();else fail('L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez, ou appelez le 07 81 30 41 10.')}
+  saveGarde(entry,function(ok){okApp=ok;fin()});
+  fetch('https://formsubmit.co/ajax/cathydelormepets@gmail.com',{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:'✅ CONTRAT DE GARDE SIGNÉ — '+g('garde')+' — '+nom,message:body,signature_png:sigPng})
+  }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(){okMail=true;fin()}).catch(function(){fin()});
+}
+// Enregistrement du contrat complet dans la base lue par l'application (même emplacement que les PEC de transport)
+function saveGarde(entry,cb){
+  var U='https://lwbebblanpnslwdztxzu.supabase.co',K='sb_publishable_POmi_s0QF8lp5a2Kg5GHnA_crn9C2d3',KEY='cathy-pets-v4:contrats-pec';
+  var H={'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},fini=false;
+  function end(ok){if(fini)return;fini=true;cb(!!ok)}
+  setTimeout(function(){end(false)},20000);
+  fetch(U+'/rest/v1/app_data?key=eq.'+encodeURIComponent(KEY)+'&select=value',{headers:H}).then(function(r){if(!r.ok)throw new Error('lecture '+r.status);return r.json()}).then(function(arr){
+    if(!Array.isArray(arr))throw new Error('format');
+    var ex=(arr[0]&&arr[0].value)||[];if(!Array.isArray(ex))ex=[];
+    ex=ex.filter(function(c){return !(c&&c.type==='garde'&&c.code&&c.code===entry.code&&c.garde&&c.garde.ref===entry.garde.ref&&c.status==='nouveau')});
+    ex.unshift(entry);
+    var opt=arr[0]?{method:'PATCH',headers:H,body:JSON.stringify({value:ex,updated_at:new Date().toISOString()})}:{method:'POST',headers:H,body:JSON.stringify({key:KEY,value:ex,updated_at:new Date().toISOString()})};
+    return fetch(U+'/rest/v1/app_data'+(arr[0]?'?key=eq.'+encodeURIComponent(KEY):''),opt);
+  }).then(function(r){end(r&&r.ok)}).catch(function(){end(false)});
 }
 </script>
 </body>

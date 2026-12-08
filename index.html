@@ -621,7 +621,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.130</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.131</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -9135,6 +9135,7 @@ function genGardeContratUrl(g){
   u+='&garde='+encodeURIComponent(g.ref||'');
   u+='&nom='+encodeURIComponent(cl.nom||'')+'&prenom='+encodeURIComponent(cl.prenom||'')+'&email='+encodeURIComponent(cl.email||'')+'&tel='+encodeURIComponent(cl.tel||'');
   u+='&animaux='+encodeURIComponent(anis);
+  try{u+='&ani='+encodeURIComponent(JSON.stringify(ids.map(function(aid){var a=db.animaux.find(function(x){return x.id===aid});return a?{n:a.nom||'',e:a.espece||'',r:a.race||'',s:a.sexe||'',i:a.ident||'',dn:a.naissance||''}:null}).filter(Boolean)))}catch(e){} // V80.131
   u+='&debut='+encodeURIComponent(fmt(d1))+'&fin='+encodeURIComponent(fmt(d2))+'&jours='+jours;
   u+='&total='+encodeURIComponent(E(g.price)+E(g.extra));
   if(g.notes)u+='&notes='+encodeURIComponent(String(g.notes).slice(0,300));
@@ -17953,7 +17954,7 @@ function renderPecList(){
     
     var dateRecu=c.receivedAt?new Date(c.receivedAt).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'?';
     if(!c.client)c.client={};
-    if(c.type==='garde'&&c.animaux&&c.animaux[0])aniInfo=esc(c.animaux[0].nom||''); // V80.127
+    if(c.type==='garde'&&c.animaux&&c.animaux[0])aniInfo=c.animaux.map(function(x){return esc(x.nom||'?')}).join(', '); // V80.131
     
     h+='<div style="background:rgba(255,255,255,.03);border-left:4px solid '+color+';border-radius:8px;padding:14px;margin-bottom:10px">';
     h+='<div style="display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap">';
@@ -18161,6 +18162,21 @@ function _gsSafeHtml(t){
 }
 function _gsSig(c){return (typeof c.signature==='string'&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(c.signature))?c.signature:''}
 function _gsGarde(c){var ref=c.garde&&c.garde.ref;return ref?(db.gardes||[]).find(function(x){return x.ref===ref&&!x._deleted}):null}
+// V80.131 : contrat de garde reçu = tout ce que le client a rempli (animaux, santé, habitudes)
+function _gsFr(d){d=String(d||'');return /^\d{4}-\d{2}-\d{2}$/.test(d)?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):d}
+function _gsAniLines(c){
+  return (c.animaux||[]).map(function(a){
+    var p=[];
+    if(a.espece)p.push(esc(a.espece));if(a.race)p.push(esc(a.race));if(a.sexe)p.push(esc(a.sexe)+(a.sterilise?' (stérilisé : '+esc(a.sterilise)+')':''));
+    if(a.naissance)p.push('né(e) le '+esc(_gsFr(a.naissance)));if(a.poids)p.push(esc(a.poids)+' kg');
+    if(a.puce)p.push('identification '+esc(a.puce));if(a.vaccins)p.push('vaccins '+esc(_gsFr(a.vaccins)));if(a.touxChenil)p.push('toux du chenil '+esc(_gsFr(a.touxChenil)));
+    return '<b>'+esc(a.nom||'?')+'</b>'+(p.length?' — '+p.join(' · '):'');
+  }).join('<br>')||'—';
+}
+function _gsSanteRows(c){
+  var s=c.sante;if(!s)return [];
+  return [['Vétérinaire traitant',s.veto],['Traitement en cours',s.traitement||'Aucun'],['Problèmes de santé, allergies',s.problemes||'Aucun'],['Comportement',s.comportement||'Rien de particulier'],['Hébergement',s.hebergement],['Nourriture',(s.nourriture||'')+(s.ration?' — '+s.ration:'')],['Autres consignes',s.consignes||'—']];
+}
 function viewGardeSigne(pecId){
   var c=_pecCache.find(function(x){return x.id===pecId});
   if(!c){showToast('Contrat introuvable');return}
@@ -18169,7 +18185,8 @@ function viewGardeSigne(pecId){
   var bd='<div style="max-height:75vh;overflow-y:auto">';
   bd+='<div style="padding:10px;background:rgba(6,182,212,.1);border-left:3px solid #06b6d4;border-radius:6px;margin-bottom:14px;font-size:11px;color:var(--mt)">Contrat de garde <b>'+esc(gd.ref||'?')+'</b> · code <code style="background:#1a1a1a;padding:2px 6px;border-radius:3px">'+esc(c.code||'?')+'</code><br>Signé le '+esc(c.dateSignature||'?')+(g?'':'<br><span style="color:#f59e0b">⚠️ Garde introuvable dans l\'app avec cette référence</span>')+'</div>';
   bd+='<h4 style="color:var(--gd);margin-bottom:6px">👤 Client</h4><div style="'+box+';margin-bottom:14px"><b>Signataire :</b> '+esc(c.signataire||((cl.prenom||'')+' '+(cl.nom||'')))+'<br><b>Tél pendant la garde :</b> '+esc(cl.tel||'?')+'<br><b>Email :</b> '+esc(cl.email||'?')+'</div>';
-  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🏡 Garde</h4><div style="'+box+';margin-bottom:14px"><b>Animal(aux) :</b> '+esc((c.animaux&&c.animaux[0]&&c.animaux[0].nom)||'?')+'<br><b>Entrée :</b> '+esc(gd.debut||'?')+'<br><b>Sortie :</b> '+esc(gd.fin||'?')+'<br><b>Durée :</b> '+esc(gd.jours||'?')+' jour(s) · <b>Total TTC :</b> '+euro(E(gd.total))+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🏡 Garde</h4><div style="'+box+';margin-bottom:14px"><b>Animal(aux) :</b><br>'+_gsAniLines(c)+'<br><b>Entrée :</b> '+esc(gd.debut||'?')+'<br><b>Sortie :</b> '+esc(gd.fin||'?')+'<br><b>Durée :</b> '+esc(gd.jours||'?')+' jour(s) · <b>Total TTC :</b> '+euro(E(gd.total))+'</div>';
+  var _sr=_gsSanteRows(c);if(_sr.length)bd+='<h4 style="color:var(--gd);margin-bottom:6px">🩺 Santé et habitudes</h4><div style="'+box+';margin-bottom:14px">'+_sr.map(function(r){return '<b>'+r[0]+' :</b> '+esc(r[1]||'—')}).join('<br>')+'</div>';
   bd+='<h4 style="color:var(--gd);margin-bottom:6px">🤝 Personne de confiance</h4><div style="'+box+';margin-bottom:14px"><b>'+esc(pc.nom||'?')+'</b> · '+esc(pc.tel||'?')+(pc.lien?' · '+esc(pc.lien):'')+'</div>';
   bd+='<h4 style="color:var(--gd);margin-bottom:6px">🛡️ Assurance responsabilité civile</h4><div style="'+box+';margin-bottom:14px">'+esc(as.assureur||'?')+(as.police?' · contrat n° '+esc(as.police):'')+'<br>✅ 7 attestations cochées · conditions version '+esc(c.cgvVersion||'?')+'</div>';
   if(sig)bd+='<h4 style="color:var(--gd);margin-bottom:6px">✍️ Signature du client</h4><div style="padding:10px;background:white;border-radius:6px;text-align:center;margin-bottom:14px"><img src="'+sig+'" style="max-width:100%;max-height:200px;border:1px solid #ddd;border-radius:4px"></div>';
@@ -18187,7 +18204,21 @@ function gardeSigneToFiche(pecId){
   g.confianceNom=pc.nom||'';g.confianceTel=pc.tel||'';g.confianceLien=pc.lien||'';
   g.assureurRC=as.assureur||'';g.assureurRCPolice=as.police||'';
   g.contratSigneLe=c.dateSignature||'';g.contratSigneId=c.id;
+  var _nA=0,_s=c.sante||{};
+  if(_s.hebergement)g.hebergement=_s.hebergement;if(_s.nourriture)g.nourritureContrat=_s.nourriture+(_s.ration?' — '+_s.ration:'');
+  var _gids=g.animalIds&&g.animalIds.length?g.animalIds:(g.animalId?[g.animalId]:[]);
+  (c.animaux||[]).forEach(function(ca){
+    var a=null;_gids.forEach(function(aid){var x=db.animaux.find(function(y){return y.id===aid});if(x&&String(x.nom||'').trim().toLowerCase()===String(ca.nom||'').trim().toLowerCase())a=x});
+    if(!a&&_gids.length===1&&(c.animaux||[]).length===1)a=db.animaux.find(function(y){return y.id===_gids[0]});
+    if(!a)return;
+    var ch=false;function fill(k,v){if(v&&!a[k]){a[k]=v;ch=true}}
+    fill('race',ca.race);fill('sexe',ca.sexe);fill('ident',ca.puce);fill('naissance',ca.naissance);fill('espece',ca.espece);
+    if(ca.poids&&!E(a.poids)){var _p=parseFloat(String(ca.poids).replace(',','.'));if(_p){a.poids=_p;ch=true}}
+    fill('veto',_s.veto);if((c.animaux||[]).length===1){fill('traitement',_s.traitement);fill('allergie',_s.problemes)}fill('touxChenil',ca.touxChenil);fill('vaccin2',ca.vaccins);
+    if(ch){stamp(a);_nA++}
+  });
   stamp(g);sav();
+  if(_nA)showToast('✅ Contrat reporté : garde '+(g.ref||'')+' et '+_nA+' fiche'+(_nA>1?'s':'')+' animal complétée'+(_nA>1?'s':''));
   showToast('✅ Personne de confiance et assurance reportées dans la garde '+(g.ref||''));
 }
 function printGardeSigne(pecId){
@@ -18209,7 +18240,8 @@ function printGardeSigne(pecId){
   h+='<div style="text-align:right"><div style="font-size:19px;font-weight:900;color:#d4a843">CONTRAT DE GARDE</div><div style="font-size:12px;color:#1a7a6e;font-weight:700">'+esc(gd.ref||'')+'</div><div style="font-size:10px;color:#1a7a6e;font-weight:700">✅ SIGNÉ EN LIGNE le '+esc(c.dateSignature||'?')+'</div></div></div>';
   h+='<div class="parties"><div class="partie"><div style="font-size:10px;text-transform:uppercase;color:#666">Le prestataire</div><div style="font-size:13px;font-weight:700;color:#1a7a6e">SAS CATHY PETS</div>6 Chemin du Lavoir<br>02470 Neuilly-Saint-Front<br>SIRET : 928 564 269<br>07.83.43.63.06 · garde-transport@cathypetsitter.com</div>';
   h+='<div class="partie client"><div style="font-size:10px;text-transform:uppercase;color:#666">Le client</div><div style="font-size:13px;font-weight:700;color:#d4a843">'+esc(c.signataire||((cl.prenom||'')+' '+(cl.nom||'')))+'</div>Téléphone pendant la garde : '+esc(cl.tel||'—')+'<br>Email : '+esc(cl.email||'—')+'</div></div>';
-  h+='<div class="section"><h3>🐾 Garde</h3><table><tr><td style="width:30%"><b>Animal(aux) confié(s)</b></td><td>'+esc((c.animaux&&c.animaux[0]&&c.animaux[0].nom)||'—')+'</td></tr><tr><td><b>Entrée</b></td><td>'+esc(gd.debut||'—')+'</td></tr><tr><td><b>Sortie</b></td><td>'+esc(gd.fin||'—')+'</td></tr><tr><td><b>Durée</b></td><td>'+esc(gd.jours||'—')+' jour(s)</td></tr><tr><td><b>Total TTC</b></td><td><b>'+euro(total)+'</b> (HT '+euro(ht)+' · TVA '+tva+' % '+euro(total-ht)+')</td></tr>'+(gd.notes?'<tr><td><b>Consignes</b></td><td>'+esc(gd.notes)+'</td></tr>':'')+'</table></div>';
+  h+='<div class="section"><h3>🐾 Garde</h3><table><tr><td style="width:30%"><b>Animal(aux) confié(s)</b></td><td>'+_gsAniLines(c)+'</td></tr><tr><td><b>Entrée</b></td><td>'+esc(gd.debut||'—')+'</td></tr><tr><td><b>Sortie</b></td><td>'+esc(gd.fin||'—')+'</td></tr><tr><td><b>Durée</b></td><td>'+esc(gd.jours||'—')+' jour(s)</td></tr><tr><td><b>Total TTC</b></td><td><b>'+euro(total)+'</b> (HT '+euro(ht)+' · TVA '+tva+' % '+euro(total-ht)+')</td></tr>'+(gd.notes?'<tr><td><b>Consignes</b></td><td>'+esc(gd.notes)+'</td></tr>':'')+'</table></div>';
+  var _sr=_gsSanteRows(c);if(_sr.length)h+='<div class="section"><h3>🩺 Santé et habitudes — déclarées par le client</h3><table>'+_sr.map(function(r){return '<tr><td style="width:30%"><b>'+r[0]+'</b></td><td>'+esc(r[1]||'—')+'</td></tr>'}).join('')+'</table></div>';
   h+='<div class="section"><h3>👤 Personne de confiance — obligatoire</h3><b>'+esc(pc.nom||'—')+'</b> · Téléphone : '+esc(pc.tel||'—')+(pc.lien?' · Lien : '+esc(pc.lien):'')+'<div style="font-size:10px;color:#666;margin-top:4px">Habilitée à reprendre l\'animal si le client est injoignable ou empêché, ou en cas de retour anticipé.</div></div>';
   h+='<div class="cgv">'+_gsSafeHtml(c.cgvHtml||'')+'</div>';
   h+='<div class="section"><h3>✅ Attestations du client — cochées lors de la signature</h3>';
