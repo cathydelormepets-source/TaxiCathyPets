@@ -302,40 +302,107 @@ document.getElementById('contractDate').textContent=new Date().toLocaleDateStrin
   var tot=(parseFloat(document.getElementById('tar_aller').value)||0)+(parseFloat(document.getElementById('tar_retour').value)||0)+(parseFloat(document.getElementById('tar_attente').value)||0);
   document.getElementById('tar_total').textContent=tot.toFixed(2).replace('.',',')+' €';
 })});
-function submitContrat(){
-  if(!document.getElementById('accept_cgu').checked){alert('Veuillez accepter les conditions');return}
-  var sigData=canvas.toDataURL();
-  var blank=document.createElement('canvas');blank.width=canvas.width;blank.height=canvas.height;
-  if(sigData===blank.toDataURL()){alert('Veuillez signer le contrat');return}
-  var nom=(document.getElementById('cli_nom')||{}).value||'';
-  var tel=(document.getElementById('cli_tel')||{}).value||'';
-  var email=(document.getElementById('cli_email')||{}).value||'';
-  var aniNom=(document.getElementById('ani_nom')||{}).value||'';
-  var aniRace=(document.getElementById('ani_race')||{}).value||'';
-  var vetNom=(document.getElementById('vet_nom')||{}).value||'';
-  var dateRdv=(document.getElementById('rdv_date')||{}).value||'';
-  var heureRdv=(document.getElementById('rdv_heure')||{}).value||'';
-  var tarTotal=(document.getElementById('tar_total')||{}).textContent||'';
-  var body='=== CONTRAT VETERINAIRE SIGNE ===\n\n';
-  body+='CLIENT: '+nom+' | Tel: '+tel+' | Email: '+email+'\n';
-  body+='ANIMAL: '+aniNom+' ('+aniRace+')\n';
-  body+='VETERINAIRE: '+vetNom+'\n';
-  body+='RDV: '+dateRdv+' a '+heureRdv+'\n';
-  body+='TOTAL: '+tarTotal+'\n';
-  body+='\n--- Signe le '+new Date().toLocaleDateString('fr-FR')+' ---\n';
-  var subject='\u2705 Contrat Veterinaire SIGNE - '+nom+' - '+aniNom;
-  // Envoi automatique
-  var btn=document.querySelector('.btn-p,.btn-primary');if(btn){btn.textContent='\u23f3 Envoi...';btn.disabled=true}
-  fetch('https://formsubmit.co/ajax/cathydelormepets@gmail.com',{
-    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({_subject:subject,message:body,_replyto:(document.getElementById('cli_email')||{}).value||'',name:nom,_template:'table'})
-  }).then(function(r){return r.json()}).then(function(data){
-    if(data.success){document.getElementById('contractForm').innerHTML='<div style="text-align:center;padding:60px 20px"><div style="font-size:60px;margin-bottom:20px">\u2705</div><h2 style="color:#1565c0">Contrat sign\u00e9 et envoy\u00e9 !</h2><p style="color:#546e7a">Cathy Pets a re\u00e7u votre contrat. Merci ! \ud83d\udc3e</p></div>'}
-    else{window.location.href='mailto:cathydelormepets@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);alert('Envoyez l\'email')}
-  }).catch(function(){
-    window.location.href='mailto:cathydelormepets@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  });
+window.CPX={type:'veterinaire',titre:'Contrat de transport vétérinaire'};
+// ═══ V82 : le contrat complet, tel que le client l'a rempli, part dans l'application Cathy Pets et par mail ═══
+function cpxTxt(el){return String((el&&el.textContent)||'').replace(/\s+/g,' ').replace(/^[^A-Za-zÀ-ÿ0-9(]+/,'').trim()}
+function cpxLabel(el){
+  var t='';
+  if(el.id){var lf=document.querySelector('label[for="'+el.id+'"]');if(lf)t=cpxTxt(lf)}
+  if(!t&&el.parentNode&&el.parentNode.tagName==='LABEL')t=cpxTxt(el.parentNode);
+  if(!t){var p=el.parentNode,n=0;while(p&&n<3&&!t){var lb=p.querySelector?p.querySelector('label'):null;if(lb&&!lb.contains(el))t=cpxTxt(lb);else if(lb&&lb.contains(el))t=cpxTxt(lb);p=p.parentNode;n++}}
+  if(!t)t=el.getAttribute('placeholder')||el.getAttribute('aria-label')||el.name||el.id||'Champ';
+  return t.replace(/\s*[:*]\s*$/,'').slice(0,90);
 }
+function cpxVal(el){
+  if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];return o?cpxTxt(o):''}
+  if(el.type==='checkbox'||el.type==='radio')return el.checked?'Oui':'Non';
+  var v=String(el.value||'').trim();
+  if(el.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))v=v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4);
+  return v;
+}
+function cpxCollect(){
+  var S=[],cgv='',secs=document.querySelectorAll('.sec,.section');
+  for(var i=0;i<secs.length;i++){
+    var s=secs[i],hd=s.querySelector('.sh,.section-header'),t=cpxTxt(hd)||('Partie '+(i+1));
+    if(/signature/i.test(t))continue;
+    var body=s.querySelector('.sb,.section-body')||s;
+    if(/condition/i.test(t)){cgv=String(body.innerText||body.textContent||'').trim().split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).join('<br>');continue}
+    var rows=[],els=body.querySelectorAll('input,select,textarea'),seenRadio={};
+    for(var j=0;j<els.length;j++){
+      var e=els[j],ty=(e.type||'').toLowerCase();
+      if(ty==='button'||ty==='submit'||ty==='hidden'||ty==='file')continue;
+      if(e.id==='sig_prenom'||e.id==='sig_nom')continue;
+      if(ty==='radio'){if(!e.checked)continue;rows.push([(e.name||'Choix'),cpxLabel(e)]);continue}
+      rows.push([cpxLabel(e),cpxVal(e)]);
+    }
+    if(/tarif|prix|total/i.test(t)||!rows.length){var tx=String(body.innerText||body.textContent||'').split(/\n+/).map(function(l){return l.replace(/\s+/g,' ').trim()}).filter(Boolean).join(' · ');if(tx)rows.push(['Détail affiché au client',tx.slice(0,1500)])}
+    S.push({t:t,rows:rows});
+  }
+  function g(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
+  var animaux=[],an=document.querySelectorAll('[id*="ani"][id*="nom"],.ani_nom,[class*="ani"][class*="nom"]');
+  for(var k=0;k<an.length;k++){var v=String(an[k].value||'').trim();if(v)animaux.push({nom:v,espece:'',race:g('ani_race')})}
+  return {sections:S,cgv:cgv,client:{nom:g('cli_nom'),prenom:'',tel:g('cli_tel'),email:g('cli_email'),adresse:g('cli_adresse')},animaux:animaux};
+}
+function cpxSig(){
+  var cvs=document.getElementById('sig_canvas'),drawn=false;
+  if(cvs){var bl=document.createElement('canvas');bl.width=cvs.width;bl.height=cvs.height;drawn=cvs.toDataURL('image/png')!==bl.toDataURL('image/png')}
+  if(drawn)return {png:cvs.toDataURL('image/png'),mode:'Signature dessinée'};
+  var p=document.getElementById('sig_prenom'),n=document.getElementById('sig_nom');
+  var pv=p?String(p.value||'').trim():'',nv=n?String(n.value||'').trim():'';
+  if(!pv||!nv)return null;
+  var c=document.createElement('canvas');c.width=640;c.height=180;var x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,640,180);x.fillStyle='#222';x.textAlign='center';x.textBaseline='middle';
+  x.font="54px 'Dancing Script','Brush Script MT','Segoe Script',cursive";x.fillText(pv+' '+nv,320,80,600);
+  x.font='16px Arial';x.fillStyle='#666';x.fillText('Signé au clavier le '+new Date().toLocaleDateString('fr-FR'),320,150);
+  return {png:c.toDataURL('image/png'),mode:'Signature au clavier : '+pv+' '+nv};
+}
+function cpxSave(entry,cb){
+  var U='https://lwbebblanpnslwdztxzu.supabase.co',K='sb_publishable_POmi_s0QF8lp5a2Kg5GHnA_crn9C2d3',KEY='cathy-pets-v4:contrats-pec';
+  var H={'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},fini=false;
+  function end(ok){if(fini)return;fini=true;cb(!!ok)}
+  setTimeout(function(){end(false)},20000);
+  fetch(U+'/rest/v1/app_data?key=eq.'+encodeURIComponent(KEY)+'&select=value',{headers:H}).then(function(r){if(!r.ok)throw new Error('lecture');return r.json()}).then(function(arr){
+    if(!Array.isArray(arr))throw new Error('format');
+    var ex=(arr[0]&&arr[0].value)||[];if(!Array.isArray(ex))ex=[];
+    ex.unshift(entry);
+    var opt=arr[0]?{method:'PATCH',headers:H,body:JSON.stringify({value:ex,updated_at:new Date().toISOString()})}:{method:'POST',headers:H,body:JSON.stringify({key:KEY,value:ex,updated_at:new Date().toISOString()})};
+    return fetch(U+'/rest/v1/app_data'+(arr[0]?'?key=eq.'+encodeURIComponent(KEY):''),opt);
+  }).then(function(r){end(r&&r.ok)}).catch(function(){end(false)});
+}
+var _cpxBusy=false;
+function submitContrat(){
+  if(_cpxBusy)return;
+  var CFG=window.CPX||{},acc=document.getElementById('accept_cgu')||document.getElementById('accept');
+  var D=cpxCollect();
+  if(!D.client.nom){alert('Merci d\'indiquer votre nom');return}
+  if(acc&&!acc.checked){alert('Veuillez accepter les conditions');return}
+  var sg=cpxSig();if(!sg){alert('Veuillez signer le contrat (au doigt, ou en tapant votre prénom et votre nom)');return}
+  var quand=new Date().toLocaleString('fr-FR');
+  D.sections.push({t:'Signature',rows:[['Conditions lues et acceptées','Oui'],['Signature',sg.mode],['Signé le',quand]]});
+  var titre=CFG.titre||'Contrat';
+  var body='=== '+titre.toUpperCase()+' SIGNE ===\n';
+  D.sections.forEach(function(s){body+='\n--- '+s.t.toUpperCase()+' ---\n';s.rows.forEach(function(r){body+=r[0]+' : '+(r[1]||'—')+'\n'})});
+  var subject='✅ '+titre+' SIGNE - '+D.client.nom+(D.animaux[0]?' - '+D.animaux.map(function(a){return a.nom}).join(', '):'');
+  var P=new URLSearchParams(window.location.search);
+  var entry={id:(CFG.type||'ctr')+'-'+Date.now()+'-'+Math.random().toString(36).substr(2,6),type:CFG.type||'contrat',titre:titre,status:'nouveau',code:P.get('code')||'',ref:P.get('ref')||'',
+    client:D.client,signataire:D.client.nom,animaux:D.animaux,sections:D.sections,cgvHtml:D.cgv,signature:sg.png,dateSignature:quand,timestamp:new Date().toISOString(),receivedAt:new Date().toISOString()};
+  var btn=document.getElementById('submitBtn')||document.querySelector('.btn-p,.btn-primary'),lab=btn?btn.textContent:'';
+  _cpxBusy=true;if(btn){btn.textContent='⏳ Envoi en cours...';btn.disabled=true}
+  var okApp=false,okMail=false,n=0;
+  function fin(){
+    n++;if(n<2)return;
+    if(okApp||okMail){
+      var f=document.getElementById('contractForm');
+      if(f)f.innerHTML='<div style="text-align:center;padding:60px 20px"><div style="font-size:60px;margin-bottom:20px">✅</div><h2 style="color:#1a7a6e;margin-bottom:10px">Contrat signé et envoyé !</h2><p style="color:#546e7a;font-size:14px">Merci. Cathy Pets a bien reçu votre contrat complet et vous recontactera.</p></div>';
+      window.scrollTo(0,0);
+    }else{_cpxBusy=false;if(btn){btn.textContent=lab;btn.disabled=false}alert('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez, ou appelez le 07 81 30 41 10.')}
+  }
+  cpxSave(entry,function(ok){okApp=ok;fin()});
+  fetch('https://formsubmit.co/ajax/cathydelormepets@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:subject,message:body,_replyto:D.client.email||'',name:D.client.nom,_template:'table'})
+  }).then(function(r){return r.json()}).then(function(d){okMail=!!(d&&d.success);fin()}).catch(function(){fin()});
+}
+
 // Parsing tarif_animaux
 setTimeout(function(){
   var tp2=new URLSearchParams(window.location.search);

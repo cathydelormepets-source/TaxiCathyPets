@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Votre espace — Cathy Pets</title>
+<style>
+:root{--nv:#0B1D3A;--or:#E8650A;--te:#1a7a6e;--cr:#FAF6EE}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--cr);color:#222;font-size:15px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.head{background:var(--nv);color:#fff;border-radius:14px;padding:18px 20px;text-align:center;margin-bottom:14px}
+.head .t{font-size:20px;font-weight:900;letter-spacing:1px}
+.head .s{font-size:12px;opacity:.85;margin-top:4px}
+.card{background:#fff;border:1px solid #e5e0d5;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:center}
+h1{font-size:18px;margin:0 0 6px;color:var(--nv)}
+.btn{display:inline-block;padding:14px 22px;border:none;border-radius:10px;background:var(--or);color:#fff;font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;margin:6px}
+.btn.b2{background:#fff;color:var(--te);border:2px solid var(--te)}
+.mut{font-size:12px;color:#888}
+iframe{width:100%;height:78vh;border:1px solid #e5e0d5;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div class="t">🐾 CATHY PETS</div><div class="s">Votre espace client — 07 81 30 41 10 · cathypetsitter.com</div></div>
+  <div class="card"><h1 id="ti">Chargement de votre espace…</h1><div class="mut" id="sub">Un instant.</div></div>
+  <div id="list"></div>
+  <div class="mut" style="text-align:center;margin:14px 0">Cathy Pets SAS — 6 Chemin du Lavoir, 02470 Neuilly-Saint-Front</div>
+</div>
+<script>
+(function(){
+  var U='https://lwbebblanpnslwdztxzu.supabase.co',K='sb_publishable_POmi_s0QF8lp5a2Kg5GHnA_crn9C2d3';
+  var ti=document.getElementById('ti'),sub=document.getElementById('sub'),list=document.getElementById('list');
+  function ko(m){ti.textContent='Espace indisponible';sub.textContent=m||'Ce lien n’est pas valable. Contactez Cathy Pets au 07 81 30 41 10.'}
+  var id=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
+  if(!/^[a-f0-9]{20,40}$/.test(id)){ko();return}
+  fetch(U+'/rest/v1/app_data?key=eq.'+encodeURIComponent('cathy-pets-v4:espace:'+id)+'&select=value',{headers:{'apikey':K,'Authorization':'Bearer '+K}})
+  .then(function(r){if(!r.ok)throw new Error('http');return r.json()})
+  .then(function(arr){
+    var v=arr&&arr[0]&&arr[0].value;
+    if(!v||!Array.isArray(v.items)){ko();return}
+    ti.textContent='Bonjour '+String(v.nom||'').slice(0,60);
+    sub.textContent=v.items.length?'Vos documents et les nouvelles de votre compagnon, du plus récent au plus ancien.':'Aucun document pour le moment.';
+    v.items.forEach(function(it){
+      var u=String(it.u||'');
+      if(!/^https:\/\/(cathydelormepets-source\.github\.io\/TaxiCathyPets\/|www\.cathypetsitter\.com|cathypetsitter\.com)/.test(u))return;
+      var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.className='card';a.style.cssText='display:block;text-align:left;text-decoration:none;color:#222;padding:14px 16px';
+      var b=document.createElement('div');b.style.cssText='font-weight:800;color:#0B1D3A;font-size:15px';b.textContent=String(it.t||'Document').slice(0,120);
+      var s=document.createElement('div');s.className='mut';var d=new Date(it.d);s.textContent=(isNaN(d)?'':'Ajouté le '+d.toLocaleDateString('fr-FR')+' · ')+'Ouvrir ›';
+      a.appendChild(b);a.appendChild(s);list.appendChild(a);
+    });
+  }).catch(function(){ko('Impossible de charger votre espace. Vérifiez votre connexion et réessayez.')});
+})();
+</script>
+</body>
+</html>
