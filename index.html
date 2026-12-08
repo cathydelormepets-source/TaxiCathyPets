@@ -621,7 +621,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.129</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.130</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -631,6 +631,7 @@ body.nuit .card{border-color:#0a1520}
   <input id="globalSearchInput" type="text" placeholder="🔍 Recherche rapide — client, animal, devis, facture..." oninput="globalSearch(this.value)" style="width:100%;padding:12px 16px 12px 40px;font-size:14px;background:#0a1520;border:2px solid var(--ln);color:var(--tx);border-radius:12px;outline:none" onfocus="this.style.borderColor='var(--ac)'" onblur="this.style.borderColor='var(--ln)';setTimeout(function(){$('globalSearchResults').style.display='none'},200)">
   <div id="globalSearchResults" style="display:none;position:absolute;top:48px;left:0;right:0;background:#0d1a2a;border:1px solid var(--ac);border-radius:10px;max-height:350px;overflow-y:auto;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.4)"></div>
 </div>
+<div id="rs_dash"></div>
 <!-- ACTIONS RAPIDES -->
 <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
   <button class="btn sm" onclick="sTab('dev')" style="flex:1;padding:8px;background:#3d2c0a;border-color:#6d5a2a;color:#fcd77a;font-size:11px">📝+ Devis</button>
@@ -3257,7 +3258,7 @@ document.getElementById('q_contrat_pec').addEventListener('change',function(){
 </div>
 </section>
 
-<!-- REGISTRE SANITAIRE (V80.129) -->
+<!-- REGISTRE SANITAIRE (V80.130) -->
 <section class="tab" id="regsan">
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
 <button class="btn" id="rs_b_jour" onclick="rsView('jour')">📅 Journal du mois</button>
@@ -3278,6 +3279,7 @@ document.getElementById('q_contrat_pec').addEventListener('change',function(){
 </div></div>
 <div class="bd">
 <div id="rs_ban"></div>
+<div id="rs_day"></div>
 <div id="rs_kpi" style="font-size:12px;color:var(--mt);margin-bottom:10px"></div>
 <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><div id="rs_tbl"></div></div>
 <div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.5">Une ligne par date, enregistrée dès qu'une case est cochée. « Observations » : anomalies des locaux, mesures correctives, événements du jour. Tout ce qui concerne la santé d'un chien (soin, traitement, isolement) se note dans sa fiche, onglet « Fiches par chien ». Une fois le mois terminé, clôture-le : il devient non modifiable.</div>
@@ -7123,8 +7125,8 @@ function applyMode(){
 // Appliquer au chargement
 setTimeout(function(){applyMode();try{var e=$('g_croqTarif');if(e)e.textContent=E(db.settings.croqPrix||5).toFixed(0)}catch(x){}},200);
 document.querySelectorAll('.nb').forEach(function(b){b.addEventListener('click',function(){sTab(b.dataset.t)})});
-// ═══ V80.129 : REGISTRE SANITAIRE — journal par date, fiches par chien, règlement, visites, clôtures (arrêté du 19 juin 2025) ═══
-var _rsM='',_rsTmr=null,_rsV='jour';
+// ═══ V80.130 : REGISTRE SANITAIRE — journal par date, fiches par chien, règlement, visites, clôtures (arrêté du 19 juin 2025) ═══
+var _rsM='',_rsD='',_rsTmr=null,_rsPend=false,_rsV='jour',_rsSigD={},_rsSigC={};
 var RS_COLS=[
   {g:'Chiens',c:[['sel','Selles OK'],['so','Sorties']]},
   {g:'Sols',c:[['s1','Matin'],['s2','Midi'],['s3','Soir']]},
@@ -7155,13 +7157,16 @@ function rsP2(n){return(n<10?'0':'')+n}
 function rsNow(){var d=new Date();return d.getFullYear()+'-'+rsP2(d.getMonth()+1)+'-'+rsP2(d.getDate())}
 function rsFr(d){d=String(d||'').slice(0,10);return d.length===10?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''}
 function rsStamp(){return new Date().toLocaleString('fr-FR')}
-function rsGet(date){return(db.registreSanitaire||[]).find(function(r){return r.date===date&&!r._deleted})}
+function rsLive(date){return(db.registreSanitaire||[]).find(function(r){return r.date===date&&!r._deleted})}
+function rsGet(date){var c=rsClo(String(date).slice(0,7));if(c&&c.snap)return c.snap[date]||null;return rsLive(date)}
 function rsDaysOf(m){var p=m.split('-'),n=new Date(+p[0],+p[1],0).getDate(),a=[];for(var i=1;i<=n;i++)a.push(m+'-'+rsP2(i));return a}
 function rsDays(){return rsDaysOf(_rsM)}
 function rsDocs(t){return act(db.rsDocs||[]).filter(function(d){return !t||d.type===t})}
 function rsDoc(id){return(db.rsDocs||[]).find(function(d){return d.id===id&&!d._deleted})}
 function rsClo(m){var d=rsDoc('clo_'+m);return d&&d.closed?d:null}
-function rsSave(){clearTimeout(_rsTmr);_rsTmr=setTimeout(function(){try{sav(false)}catch(e){console.error('rsSave',e)}},700)}
+function rsSave(){clearTimeout(_rsTmr);_rsPend=true;_rsTmr=setTimeout(function(){_rsPend=false;try{sav(false)}catch(e){console.error('rsSave',e)}},700)}
+function rsFlush(){if(_rsPend){clearTimeout(_rsTmr);_rsPend=false;try{sav(false)}catch(e){console.error('rsFlush',e)}}}
+try{document.addEventListener('visibilitychange',function(){if(document.hidden)rsFlush()});window.addEventListener('pagehide',rsFlush)}catch(e){}
 function rsOpen(h){var w=window.open('','_blank');if(!w){showToast('⚠️ Autorise les fenêtres pop-up pour imprimer');return}w.document.write(h);w.document.close();setTimeout(function(){try{w.print()}catch(e){}},500)}
 function rsCss(land){return '<style>@page{size:A4 '+(land?'landscape':'portrait')+';margin:9mm}body{font-family:Arial,Helvetica,sans-serif;font-size:9.5px;color:#111;margin:0}h1{font-size:15px;margin:0;color:#1F6F6B}h2{font-size:11.5px;margin:10px 0 3px;color:#1F6F6B;border-bottom:1px solid #1F6F6B;padding-bottom:2px}table{border-collapse:collapse;width:100%;margin-top:4px}th,td{border:1px solid #8aa;padding:2px 4px;text-align:center;vertical-align:top}th{background:#1F6F6B;color:#fff;font-size:8.5px}th.s{background:#E8F3F2;color:#1F6F6B}td.o,td.l{text-align:left}td.d{text-align:left;white-space:nowrap;font-weight:700}td.k{text-align:left;background:#E8F3F2;font-weight:700;width:30%}.we td{background:#f3f6f6}.ft{margin-top:8px;font-size:8.5px;color:#444}.pb{page-break-before:always}.x{text-decoration:line-through;color:#888}.sg{display:flex;justify-content:space-between;gap:30px;margin-top:22px}.sg div{flex:1;border-top:1px solid #333;padding-top:3px}</style>'}
 function rsHead(t){return '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4px"><div><h1>'+t+'</h1><div>'+esc(ENT('entNom'))+' · '+esc(ENT('entAdresse'))+' · SIREN '+esc(ENT('entSiret'))+' · '+esc(ENT('entEmail'))+'</div></div><div style="text-align:right;white-space:nowrap">Édité le '+rsStamp()+'</div></div>'}
@@ -7192,6 +7197,7 @@ function rsSet(date,key,val){
   }
   if(val===false||val===''||val==null)delete r[key];else r[key]=(val===true?1:val);
   stamp(r);rsSave();rsKpi();
+  if(date===_rsD){var ae=document.activeElement,dc=$('rs_day');if(!(dc&&ae&&ae.tagName==='INPUT'&&dc.contains(ae)))rsDayCard()}
 }
 function rsFull(r){return !!r&&RS_ENT.every(function(k){return r[k]})}
 function rsKpi(){
@@ -7209,6 +7215,8 @@ function rsJour(){
   if(!_rsM)_rsM=rsNow().slice(0,7);
   var mi=$('rs_mois');if(mi)mi.value=_rsM;
   var clo=rsClo(_rsM),dis=clo?' disabled':'',today=rsNow();
+  if(!_rsD||_rsD.slice(0,7)!==_rsM)_rsD=(_rsM===today.slice(0,7)?today:_rsM+'-01');
+  rsDayCard();
   var lk=$('rs_lock');if(lk)lk.innerHTML=clo?'<button class="btn sm" onclick="rsReopen()">🔓 Rouvrir</button>':'<button class="btn sm" style="border-color:var(--or);color:var(--or)" onclick="rsClose()">🔒 Clôturer le mois</button>';
   var bn=$('rs_ban');if(bn)bn.innerHTML=clo?'<div style="padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid var(--or);font-size:12px">🔒 Mois clôturé le '+esc(clo.at)+' — registre n° '+esc(clo.num)+'. Les lignes ne sont plus modifiables.</div>':'';
   var th='padding:5px 4px;border:1px solid var(--ln);font-size:10px;font-weight:700;text-align:center;background:#0a1520;white-space:nowrap;text-transform:none;letter-spacing:0;line-height:1.2';
@@ -7221,7 +7229,7 @@ function rsJour(){
   var inp='background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:4px 5px;font-size:12px;font-family:inherit';
   rsDays().forEach(function(d){
     var r=rsGet(d)||{},dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)),isT=d===today,fut=d>today;
-    var bg=isT?'background:rgba(34,166,147,.14)':(dt.getDay()===0||dt.getDay()===6?'background:rgba(255,255,255,.025)':'');
+    var bg=(d===_rsD&&!isT)?'background:rgba(59,130,246,.12)':isT?'background:rgba(34,166,147,.14)':(dt.getDay()===0||dt.getDay()===6?'background:rgba(255,255,255,.025)':'');
     h+='<tr style="'+bg+(fut?';opacity:.55':'')+'"><td style="'+td+';position:sticky;left:0;z-index:1;background:'+(isT?'#0f3a36':'#0c1926')+';font-weight:'+(isT?'800':'600')+';white-space:nowrap;text-align:left">'+RS_JN[dt.getDay()]+' '+d.slice(8,10)+(rsFull(r)?' <span style="color:var(--a2)">✓</span>':'')+'</td>';
     h+='<td style="'+td+'"><input type="number" min="0" max="9" inputmode="numeric"'+dis+' value="'+(r.nb!=null?esc(r.nb):'')+'" onchange="rsSet(\''+d+'\',\'nb\',this.value)" style="'+inp+';width:46px;text-align:center"></td>';
     RS_COLS.forEach(function(g){g.c.forEach(function(c){
@@ -7246,7 +7254,8 @@ function rsClose(){
     if(d){delete d._deleted;delete d._deletedAt}else{d={id:'clo_'+_rsM,type:'cloture',mois:_rsM,log:[]};db.rsDocs.push(d)}
     d.num=num+1;d.type='cloture';d.mois=_rsM;if(!d.log)d.log=[];
   }
-  d.closed=1;d.at=rsStamp();d.log.push({a:'Clôture',at:d.at});
+  var snap={};rsDaysOf(_rsM).forEach(function(dd){var r=rsLive(dd);if(r){var c={};for(var k in r){if(k!=='id'&&k.charAt(0)!=='_')c[k]=r[k]}snap[dd]=c}});
+  d.snap=snap;d.closed=1;d.at=rsStamp();d.log.push({a:'Clôture',at:d.at});
   stamp(d);lH('edit','Registre sanitaire : clôture '+_rsM+' (n° '+d.num+')');sav(false);rsJour();
   showToast('🔒 Mois clôturé — pense au PDF du mois');
 }
@@ -7254,7 +7263,8 @@ function rsReopen(){
   var d=rsClo(_rsM);if(!d)return;
   var motif=prompt('Motif de la réouverture (obligatoire, il sera conservé dans le registre) :','');
   if(!motif||!motif.trim())return;
-  d.closed=0;d.log.push({a:'Réouverture',at:rsStamp(),motif:motif.trim()});
+  var snap=d.snap;d.closed=0;delete d.snap;d.log.push({a:'Réouverture',at:rsStamp(),motif:motif.trim()});
+  if(snap){if(!db.registreSanitaire)db.registreSanitaire=[];rsDaysOf(_rsM).forEach(function(dd){var id='rs_'+dd,r=db.registreSanitaire.find(function(x){return x.id===id});if(!snap[dd]){if(r&&!r._deleted){for(var k in r){if(k!=='id'&&k!=='date')delete r[k]}stamp(r)}return}if(!r){r={id:id};db.registreSanitaire.push(r)}for(var k2 in r){if(k2!=='id')delete r[k2]}for(var k3 in snap[dd])r[k3]=snap[dd][k3];r.date=dd;stamp(r)})}
   stamp(d);lH('edit','Registre sanitaire : réouverture '+_rsM+' — '+motif.trim());sav(false);rsJour();
 }
 function rsMonthHtml(m){
@@ -7287,15 +7297,7 @@ function rsFiche(id){return(db.rsFiches||[]).find(function(f){return f.id===id&&
 function rsAni(id){return(db.animaux||[]).find(function(a){return a.id===id})||{}}
 function rsFicheSt(f){return f.lock?'🔒 Clôturée':(f.s&&f.s.d?'Sortie faite':(f.e&&f.e.d?'En séjour':'À examiner'))}
 function rsFichesView(){
-  var today=rsNow(),lim=new Date();lim.setDate(lim.getDate()-45);var limS=lim.getFullYear()+'-'+rsP2(lim.getMonth()+1)+'-'+rsP2(lim.getDate());
-  var fs=rsFiches(),todo=[];
-  act(db.gardes||[]).forEach(function(g){
-    if(g.type==='promenade'||g.type==='veterinaire')return;
-    var en=String(g.end||g.start||'').slice(0,10);if(en&&en<limS)return;
-    (g.animalIds&&g.animalIds.length?g.animalIds:(g.animalId?[g.animalId]:[])).forEach(function(aid){
-      if(!fs.some(function(f){return f.gardeId===g.id&&f.animalId===aid}))todo.push({g:g,a:rsAni(aid),aid:aid});
-    });
-  });
+  var fs=rsFiches(),todo=rsTodo();
   var card='<div class="card" style="margin-bottom:14px">',h='';
   h+=card+'<div class="hd" style="flex-wrap:wrap;gap:8px"><h3>🐶 Fiches sanitaires individuelles</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><select id="rs_newAni" style="padding:6px 8px;font-size:12px;background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:8px;max-width:260px"><option value="">— Choisir un animal —</option>'+act(db.animaux||[]).slice().sort(function(a,b){return String(a.nom||'').localeCompare(String(b.nom||''))}).map(function(a){return '<option value="'+a.id+'">'+esc(a.nom)+' · '+esc(a.espece||'')+' · '+esc(cN(a.clientId))+'</option>'}).join('')+'</select><button class="btn sm gn" onclick="var v=$(\'rs_newAni\').value;if(v)rsFicheNew(v,\'\');else showToast(\'Choisis un animal\')">➕ Nouvelle fiche</button></div></div><div class="bd" style="font-size:12px;color:var(--mt)">Une fiche par chien et par séjour : identité, documents, examen d\'entrée, suivi (soins, traitements, isolements), examen de sortie. C\'est le registre de suivi sanitaire individuel exigé par l\'article 9 de l\'arrêté du 19 juin 2025.</div></div>';
   if(todo.length){
@@ -7307,7 +7309,7 @@ function rsFichesView(){
   if(!fs.length)h+='<div style="color:var(--mt);font-size:12.5px">Aucune fiche pour le moment.</div>';
   fs.slice().sort(function(a,b){return String(b.din||'').localeCompare(String(a.din||''))}).forEach(function(f){
     var I=f.idt||{};
-    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:12.5px;flex-wrap:wrap"><div><b>'+esc(I.nom||'?')+'</b> · '+esc(I.race||I.esp||'')+' · '+esc(cN(f.clientId))+' · '+rsFr(f.din)+' → '+rsFr(f.dout)+' · <span style="color:'+(f.lock?'var(--mt)':'var(--a2)')+'">'+rsFicheSt(f)+'</span>'+((f.ev||[]).length?' · '+f.ev.length+' évén.':'')+'</div><div style="display:flex;gap:6px"><button class="btn sm" onclick="rsFicheEdit(\''+f.id+'\')">'+(f.lock?'👁️ Voir':'✏️ Ouvrir')+'</button><button class="btn sm" onclick="rsFichePrint(\''+f.id+'\')">🖨️ PDF</button></div></div>';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:12.5px;flex-wrap:wrap"><div><b>'+esc(I.nom||'?')+'</b> · '+esc(I.race||I.esp||'')+' · '+esc(cN(f.clientId))+' · '+rsFr(f.din)+' → '+rsFr(f.dout)+' · <span style="color:'+(f.lock?'var(--mt)':'var(--a2)')+'">'+rsFicheSt(f)+'</span>'+(rsMonthlyDue(f)?' · <span style="color:var(--or);font-weight:700">⚠️ contrôle mensuel à faire</span>':'')+((f.pj||[]).length?' · 📎'+f.pj.length:'')+((f.ev||[]).length?' · '+f.ev.length+' évén.':'')+'</div><div style="display:flex;gap:6px"><button class="btn sm" onclick="rsFicheEdit(\''+f.id+'\')">'+(f.lock?'👁️ Voir':'✏️ Ouvrir')+'</button><button class="btn sm" onclick="rsFichePrint(\''+f.id+'\')">🖨️ PDF</button></div></div>';
   });
   h+='</div></div>';
   var e=$('rs_fiches');if(e)e.innerHTML=h;
@@ -7316,6 +7318,8 @@ function rsFicheNew(aid,gid){
   var a=rsAni(aid);if(!a.id){showToast('Animal introuvable');return}
   var g=gid?(db.gardes||[]).find(function(x){return x.id===gid}):null;
   if(!db.rsFiches)db.rsFiches=[];
+  var ex=rsFiches().filter(function(x){return x.animalId===aid&&(gid?x.gardeId===gid:(!x.lock&&!x.gardeId))})[0];
+  if(ex){rsFicheEdit(ex.id);showToast(gid?'Fiche déjà créée pour ce séjour':'Une fiche est déjà ouverte pour ce chien');return}
   var f={id:uid('fs'),animalId:aid,gardeId:gid||'',clientId:a.clientId||(g?g.clientId:''),
     idt:{nom:a.nom||'',esp:a.espece||'',race:a.race||'',sexe:a.sexe||'',ident:a.ident||'',desc:a.couleur||'',dn:a.naissance||'',ster:''},
     din:g?String(g.start||'').slice(0,10):rsNow(),dout:g?String(g.end||'').slice(0,10):'',
@@ -7335,22 +7339,23 @@ function rsFicheEdit(id){
   var f=rsFiche(id);if(!f)return;
   var I=f.idt||{},V2=f.vac||{},D=f.docs||{},dis=f.lock?' disabled':'';
   function fd(c,l,i,v,t){return '<div class="c'+c+' fd"><label>'+l+'</label><input id="'+i+'"'+(t?' type="'+t+'"':'')+dis+' value="'+esc(v||'')+'"></div>'}
-  var h='';
+  var h='<div id="fs_wrap" onchange="rsFicheAuto(\''+f.id+'\')">';
   if(f.lock)h+='<div style="padding:8px 12px;margin-bottom:10px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid var(--or);font-size:12px">🔒 Fiche clôturée le '+esc(f.lock)+' — non modifiable.</div>';
   h+='<div class="nt" style="font-weight:800;color:var(--a2);margin-bottom:6px">Identité de l\'animal — propriétaire : '+esc(cN(f.clientId))+'</div><div class="row">'+fd(4,'Nom','fs_nom',I.nom)+fd(4,'Espèce','fs_esp',I.esp)+fd(4,'Race ou apparence raciale','fs_race',I.race)+fd(3,'Sexe','fs_sexe',I.sexe)+fd(3,'Date de naissance','fs_dn',I.dn,'date')+fd(3,'N° d\'identification','fs_ident',I.ident)+'<div class="c3 fd"><label>Stérilisé</label><select id="fs_ster"'+dis+'><option value=""'+(!I.ster?' selected':'')+'>—</option><option'+(I.ster==='Oui'?' selected':'')+'>Oui</option><option'+(I.ster==='Non'?' selected':'')+'>Non</option></select></div>'+fd(12,'Description (robe, signes particuliers)','fs_desc',I.desc)+'</div>';
   h+='<div class="nt" style="margin:8px 0 6px;border-top:1px solid var(--ln);padding-top:10px;font-weight:800;color:var(--a2)">Séjour et documents vérifiés à l\'arrivée</div><div class="row">'+fd(3,'Entrée','fs_din',f.din,'date')+fd(3,'Sortie prévue / réelle','fs_dout',f.dout,'date')+'<div class="c3 fd"><label>Hébergement</label><select id="fs_heb"'+dis+'><option value="">—</option>'+['En groupe','Seul','Seul puis en groupe'].map(function(o){return '<option'+(f.heb===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'+fd(3,'Vétérinaire traitant','fs_veto',f.veto)+'</div>';
   h+='<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px">'+RS_DOCS.map(function(d){return '<label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer"><input type="checkbox" id="fs_doc_'+d[0]+'"'+dis+' '+(D[d[0]]?'checked':'')+' style="width:18px;height:18px;accent-color:#22a693"> '+d[1]+'</label>'}).join('')+'</div>';
   h+='<div class="row">'+fd(4,'Rappel vaccin antirabique','fs_vrage',V2.rage)+fd(4,'Rappel autres vaccins (CHPPiL)','fs_vaut',V2.aut)+fd(4,'Toux du chenil','fs_vtc',V2.tc)+fd(6,'Dernier vermifuge','fs_verm',V2.verm)+fd(6,'Dernier antiparasitaire','fs_apar',V2.apar)+fd(12,'Traitement en cours et posologie (ordonnance)','fs_trt',f.trt)+fd(6,'Alimentation convenue','fs_alim',f.alim)+fd(6,'Particularités, allergies','fs_part',f.part)+'</div>';
-  h+=rsExamForm(f,'e','Examen d\'entrée (à l\'écart des autres chiens)');
+  h+=rsExamForm(f,'e','Examen d\'entrée (à l\'écart des autres chiens)')+rsSigForm(f,'e','Signature du propriétaire à l\'arrivée');
   h+='<div class="nt" style="margin:12px 0 6px;border-top:1px solid var(--ln);padding-top:10px;font-weight:800;color:var(--a2)">Suivi pendant le séjour — soins, traitements, diagnostics, isolements</div>';
   if(!(f.ev||[]).length)h+='<div style="font-size:12px;color:var(--mt);margin-bottom:6px">Aucun événement.</div>';
   (f.ev||[]).forEach(function(ev,i){h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--ln);font-size:12px'+(ev.x?';text-decoration:line-through;opacity:.55':'')+'"><div><b>'+rsFr(ev.d)+'</b> · '+esc(ev.t)+' — '+esc(ev.tx||'')+(ev.by?' <span style="color:var(--mt)">('+esc(ev.by)+')</span>':'')+(ev.x?' <span style="color:var(--mt)">annulé le '+esc(ev.x)+'</span>':'')+'</div>'+((ev.x||f.lock)?'':'<button class="btn sm" onclick="rsEvCancel(\''+f.id+'\','+i+')">Annuler</button>')+'</div>'});
   if(!f.lock)h+='<div class="row" style="margin-top:8px"><div class="c3 fd"><label>Date</label><input id="fs_ev_d" type="date" value="'+rsNow()+'"></div><div class="c6 fd"><label>Type</label><select id="fs_ev_t">'+RS_EVT.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></div><div class="c3 fd"><label>Visa</label><input id="fs_ev_by"></div><div class="c12 fd"><label>Détail (produit, dose, motif, prescripteur…)</label><input id="fs_ev_tx"></div></div><button class="btn sm gn" onclick="rsEvAdd(\''+f.id+'\')">➕ Ajouter au suivi</button><div style="font-size:11px;color:var(--mt);margin-top:4px">Un événement enregistré ne se modifie plus : en cas d\'erreur, on l\'annule (il reste visible, barré) et on en saisit un nouveau.</div>';
   h+=rsExamForm(f,'s','Examen de sortie');
-  h+='<div class="row"><div class="c12 fd"><label>Compte rendu du séjour remis au propriétaire</label><textarea id="fs_s_cr"'+dis+'>'+esc((f.s||{}).cr||'')+'</textarea></div></div>';
+  h+='<div class="row"><div class="c12 fd"><label>Compte rendu du séjour remis au propriétaire</label><textarea id="fs_s_cr"'+dis+'>'+esc((f.s||{}).cr||'')+'</textarea></div></div>'+rsSigForm(f,'s','Signature du propriétaire au départ')+rsPjForm(f)+'</div>';
   var ft='<button class="btn" onclick="rsFichePrint(\''+f.id+'\')">🖨️ PDF</button>';
   if(!f.lock)ft+='<button class="btn" style="border-color:var(--or);color:var(--or)" onclick="rsFicheLock(\''+f.id+'\')">🔒 Clôturer la fiche</button><button class="btn gn" onclick="rsFicheSave(\''+f.id+'\');cMo()">💾 Enregistrer</button>';
   oMo('🐶 Fiche sanitaire — '+(I.nom||''),h,ft);
+  _rsSigD={};_rsSigC={};if(!f.lock){rsSigInit(f,'e');rsSigInit(f,'s')}
 }
 function rsFicheRead(f){
   if(f.lock||!$('fs_nom'))return;
@@ -7364,12 +7369,17 @@ function rsFicheRead(f){
     RS_PTS.forEach(function(p){var r=$('fs_'+k+'_r_'+p[0]),o=V('fs_'+k+'_o_'+p[0]);if((r&&r.checked)||o){x.pts[p[0]]={};if(r&&r.checked)x.pts[p[0]].r=1;if(o)x.pts[p[0]].o=o}});
     if(k==='s')x.cr=V('fs_s_cr');
     f[k]=x;
+    var cv=$('fs_sig_'+k);
+    if(_rsSigC[k]){f['sig'+k]='';f['sigAt'+k]=''}
+    if(cv&&_rsSigD[k]){try{f['sig'+k]=cv.toDataURL('image/png');f['sigAt'+k]=rsStamp()}catch(e){}}
+    _rsSigD[k]=false;_rsSigC[k]=false;
   });
   var a=rsAni(f.animalId);if(a.id&&f.idt.dn&&!a.naissance){a.naissance=f.idt.dn;stamp(a)}
 }
+function rsFicheAuto(id){var f=rsFiche(id);if(!f||f.lock||!$('fs_nom'))return;rsFicheRead(f);stamp(f);rsSave()}
 function rsFicheSave(id,quiet){
   var f=rsFiche(id);if(!f||f.lock)return;
-  rsFicheRead(f);stamp(f);sav(false);
+  rsFicheRead(f);stamp(f);clearTimeout(_rsTmr);_rsPend=false;sav(false);
   if(!quiet){showToast('💾 Fiche enregistrée');if(_rsV==='fiches')rsFichesView()}
 }
 function rsEvAdd(id){
@@ -7410,13 +7420,15 @@ function rsFicheHtml(f){
   if(!(f.ev||[]).length)h+='<div>Aucun événement pendant le séjour.</div>';
   else{h+='<table><thead><tr><th style="width:11%">Date</th><th style="width:24%">Type</th><th>Détail</th><th style="width:10%">Visa</th></tr></thead><tbody>';f.ev.forEach(function(ev){h+='<tr'+(ev.x?' class="x"':'')+'><td>'+rsFr(ev.d)+'</td><td class="l">'+esc(ev.t)+'</td><td class="l">'+esc(ev.tx||'')+(ev.x?' (annulé le '+esc(ev.x)+')':'')+'</td><td>'+esc(ev.by||'')+'</td></tr>'});h+='</tbody></table>'}
   if(f.s&&f.s.cr)h+='<h2>Compte rendu du séjour</h2><div>'+esc(f.s.cr)+'</div>';
+  if((f.pj||[]).length){h+='<h2>Pièces jointes</h2><div>';f.pj.forEach(function(p){h+='<div style="display:inline-block;width:48%;margin:0 1% 6px 0;vertical-align:top"><div style="font-weight:700">'+esc(p.n||'')+' — '+esc(p.at||'')+'</div><img src="'+p.d+'" style="max-width:100%;max-height:330px;border:1px solid #8aa"></div>'});h+='</div>'}
+  h+='<div class="sg"><div style="border:0">'+(f.sige?'<img src="'+f.sige+'" style="height:60px"><br>':'<br><br><br>')+'<div style="border-top:1px solid #333;padding-top:3px">Signature du propriétaire à l\'arrivée'+(f.sigAte?' — '+esc(f.sigAte):'')+'</div></div><div style="border:0">'+(f.sigs?'<img src="'+f.sigs+'" style="height:60px"><br>':'<br><br><br>')+'<div style="border-top:1px solid #333;padding-top:3px">Signature du propriétaire au départ'+(f.sigAts?' — '+esc(f.sigAts):'')+'</div></div></div>';
   h+='<div class="ft">'+(f.lock?'Fiche clôturée le '+esc(f.lock)+'.':'Fiche non clôturée.')+' Registre de suivi sanitaire et de santé — arrêté du 19 juin 2025, art. 9 — conservation 3 ans.</div>';
   return h;
 }
 function rsFichePrint(id){
   var f=rsFiche(id);if(!f)return;
-  if(!f.lock&&$('fs_nom')){rsFicheRead(f);stamp(f);sav(false)}
-  rsOpen('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche sanitaire - '+esc((f.idt||{}).nom||'')+'</title>'+rsCss(false)+'</head><body>'+rsHead('Registre sanitaire')+rsFicheHtml(f)+'<div class="sg"><div>Visa Cathy Pets</div><div>Signature du propriétaire (entrée / sortie)</div></div></body></html>');
+  if(!f.lock&&$('fs_nom')){rsFicheRead(f);stamp(f);clearTimeout(_rsTmr);_rsPend=false;sav(false)}
+  rsOpen('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche sanitaire - '+esc((f.idt||{}).nom||'')+'</title>'+rsCss(false)+'</head><body>'+rsHead('Registre sanitaire')+rsFicheHtml(f)+'</body></html>');
 }
 
 // ---- règlement sanitaire, vétérinaire, archives ----
@@ -7493,6 +7505,183 @@ function rsArchive(){
   rsFiches().filter(function(f){return (f.din||'')<=d1&&((f.dout||f.din||'')>=d0)}).sort(function(x,z){return String(x.din).localeCompare(String(z.din))}).forEach(function(f){h+='<div class="pb"></div>'+rsFicheHtml(f)});
   h+='</body></html>';
   rsOpen(h);if(_rsV==='plan')rsPlanView();
+}
+// ---- V80.130 : séjours, alertes, saisie du jour, signatures, pièces jointes ----
+function rsHosted(g){return g&&g.type!=='promenade'&&g.type!=='veterinaire'}
+function rsGAni(g){return (g.animalIds&&g.animalIds.length?g.animalIds:(g.animalId?[g.animalId]:[]))}
+function rsTodo(){
+  var lim=new Date();lim.setDate(lim.getDate()-45);var limS=lim.getFullYear()+'-'+rsP2(lim.getMonth()+1)+'-'+rsP2(lim.getDate());
+  var fs=rsFiches(),todo=[];
+  act(db.gardes||[]).forEach(function(g){
+    if(!rsHosted(g))return;
+    var st=String(g.start||'').slice(0,10),en=String(g.end||g.start||'').slice(0,10);
+    if(!st||en<limS)return;
+    rsGAni(g).forEach(function(aid){
+      var a=rsAni(aid);if(!a.id||a._deleted)return;
+      if(!fs.some(function(f){return f.gardeId===g.id&&f.animalId===aid}))todo.push({g:g,a:a,aid:aid});
+    });
+  });
+  return todo;
+}
+function rsPresent(date){var n=0;act(db.gardes||[]).forEach(function(g){if(!rsHosted(g))return;var s=String(g.start||'').slice(0,10),e=String(g.end||'').slice(0,10);if(s&&e&&s<=date&&date<=e)n+=rsGAni(g).length});return n}
+function rsDiff(a,b){return Math.round((new Date(String(b).slice(0,10))-new Date(String(a).slice(0,10)))/864e5)}
+function rsMonthlyDue(f){
+  if(!f||f.lock||!(f.e&&f.e.d)||(f.s&&f.s.d))return false;
+  var last=String(f.e.d).slice(0,10);
+  (f.ev||[]).forEach(function(ev){if(!ev.x&&ev.t==='Contrôle visuel mensuel'&&ev.d>last)last=ev.d});
+  return rsDiff(last,rsNow())>30;
+}
+function rsAlerts(){
+  var A=[],today=rsNow(),fs=rsFiches(),jr=act(db.registreSanitaire||[]),activity=fs.length||jr.length;
+  var todo=rsTodo();if(todo.length)A.push({t:todo.length+' séjour'+(todo.length>1?'s':'')+' sans fiche sanitaire',v:'fiches'});
+  var pr=rsPresent(today);if(pr>0&&!rsFull(rsGet(today)))A.push({t:'Journal du jour incomplet ('+pr+' animal'+(pr>1?'aux':'')+' présent'+(pr>1?'s':'')+')',v:'jour'});
+  var due=fs.filter(rsMonthlyDue);if(due.length)A.push({t:'Contrôle visuel mensuel à faire : '+due.map(function(f){return (f.idt||{}).nom||'?'}).join(', '),v:'fiches'});
+  var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);var pm=d.getFullYear()+'-'+rsP2(d.getMonth()+1);
+  if(+today.slice(8,10)>=3&&!rsClo(pm)&&jr.some(function(r){return String(r.date).slice(0,7)===pm}))A.push({t:'Mois de '+RS_MN[+pm.slice(5,7)-1]+' à clôturer',v:'jour',m:pm});
+  if(activity){
+    var vv=rsDocs('visite').filter(function(v){return !v.x}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))})[0];
+    if(!vv)A.push({t:'Aucune visite du vétérinaire sanitaire enregistrée (une par an au minimum)',v:'plan'});
+    else if(rsDiff(vv.date,today)>365)A.push({t:'Dernière visite du vétérinaire sanitaire le '+rsFr(vv.date)+' : plus d\'un an',v:'plan'});
+    var P=rsPlanGet();if(!P.prod||!P.dil)A.push({t:'Plan de nettoyage : produit et dilution à renseigner',v:'plan'});
+    var y=+today.slice(0,4),s1=+today.slice(5,7)<=6,per=s1?(y-1)+'-S2':y+'-S1',a0=s1?(y-1)+'-07':y+'-01',a1=s1?(y-1)+'-12':y+'-06';
+    var has=jr.some(function(r){var m=String(r.date).slice(0,7);return m>=a0&&m<=a1})||fs.some(function(f){var m=String(f.din||'').slice(0,7);return m>=a0&&m<=a1});
+    if(has&&!rsDocs('archive').some(function(x){return x.per===per}))A.push({t:'Archive semestrielle '+per+' à éditer',v:'plan'});
+  }
+  return A;
+}
+function rsDash(){
+  var e=$('rs_dash');if(!e)return;
+  var A=[];try{A=rsAlerts()}catch(x){console.error('rsAlerts',x)}
+  if(!A.length){e.innerHTML='';return}
+  e.innerHTML='<div class="card" style="border-top:3px solid #22a693;margin-bottom:14px"><div class="hd"><h3>🧼 Registre sanitaire — '+A.length+' point'+(A.length>1?'s':'')+' à traiter</h3><button class="btn sm" onclick="sTab(\'regsan\')">Ouvrir</button></div><div class="bd">'+A.map(function(a){return '<div onclick="rsJump(\''+a.v+'\',\''+(a.m||'')+'\')" style="padding:6px 0;border-bottom:1px solid var(--ln);font-size:12.5px;cursor:pointer">⚠️ '+esc(a.t)+' <span style="color:var(--a2)">→</span></div>'}).join('')+'</div></div>';
+}
+function rsJump(v,m){_rsV=v;if(m){_rsM=m;_rsD=''}sTab('regsan')}
+function rsFromGarde(gid){
+  var g=(db.gardes||[]).find(function(x){return x.id===gid});if(!g)return;
+  var ids=rsGAni(g).filter(function(a){return rsAni(a).id});
+  _rsV='fiches';sTab('regsan');
+  if(ids.length===1)rsFicheNew(ids[0],gid);
+  else showToast(ids.length?'Choisis le chien dans la liste':'Aucun animal sur ce séjour');
+}
+// saisie du jour (gros boutons, pensée pour le téléphone)
+function rsDayMove(k){var d=new Date(+_rsD.slice(0,4),+_rsD.slice(5,7)-1,+_rsD.slice(8,10)+k);_rsD=d.getFullYear()+'-'+rsP2(d.getMonth()+1)+'-'+rsP2(d.getDate());_rsM=_rsD.slice(0,7);rsJour()}
+function rsDayGo(d){_rsD=d;_rsM=d.slice(0,7);rsJour()}
+function rsTog(k){var r=rsGet(_rsD)||{};rsSet(_rsD,k,!r[k]);rsJour()}
+function rsDayCard(){
+  var e=$('rs_day');if(!e||!_rsD)return;
+  var r=rsGet(_rsD)||{},clo=rsClo(_rsD.slice(0,7)),dis=clo?' disabled':'',today=rsNow();
+  var dt=new Date(+_rsD.slice(0,4),+_rsD.slice(5,7)-1,+_rsD.slice(8,10)),pr=rsPresent(_rsD);
+  var inp='background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit';
+  var h='<div style="border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:14px;background:rgba(34,166,147,.05)"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn sm" onclick="rsDayMove(-1)">◀</button><b style="font-size:15px">'+RS_JN[dt.getDay()]+' '+rsFr(_rsD)+(_rsD===today?' — aujourd\'hui':'')+'</b><button class="btn sm" onclick="rsDayMove(1)">▶</button>'+(_rsD!==today?'<button class="btn sm" onclick="rsDayGo(rsNow())">Aujourd\'hui</button>':'')+(rsFull(r)?'<span style="color:var(--a2);font-weight:800">✓ entretien complet</span>':'')+'</div>';
+  h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13px">Chiens présents <input type="number" min="0" max="9" inputmode="numeric"'+dis+' value="'+(r.nb!=null?esc(r.nb):'')+'" onchange="rsSet(_rsD,\'nb\',this.value)" style="'+inp+';width:64px;text-align:center">'+(pr?'<span style="color:var(--mt);font-size:12px">'+pr+' d\'après les gardes</span>':'')+'</div>';
+  RS_COLS.forEach(function(g){
+    h+='<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span style="width:92px;font-size:12px;font-weight:700;color:var(--a2)">'+g.g+'</span>';
+    g.c.forEach(function(c){var on=!!r[c[0]];h+='<button'+dis+' onclick="rsTog(\''+c[0]+'\')" style="min-width:64px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;border:1px solid '+(on?'#22a693':'var(--ln)')+';background:'+(on?'#1a7a6e':'#0a1520')+';color:'+(on?'#fff':'var(--mt)')+'">'+(on?'✓ ':'')+c[1]+'</button>'});
+    h+='</div>';
+  });
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input type="text"'+dis+' value="'+esc(r.obs||'')+'" onchange="rsSet(_rsD,\'obs\',this.value.trim())" placeholder="Observations, mesures correctives (RAS si rien)" style="'+inp+';flex:1;min-width:200px"><input type="text"'+dis+' maxlength="6" value="'+esc(r.visa||'')+'" onchange="rsSet(_rsD,\'visa\',this.value.trim())" placeholder="Visa" style="'+inp+';width:80px;text-align:center"></div></div>';
+  e.innerHTML=h;
+}
+// signature du propriétaire à l'écran
+function rsSigForm(f,k,ti){
+  var v=f['sig'+k]||'',h='<div style="margin:6px 0 10px"><div style="font-size:11px;font-weight:700;color:#9db5cf;margin-bottom:4px">'+ti+(f['sigAt'+k]?' — signé le '+esc(f['sigAt'+k]):'')+'</div>';
+  if(f.lock)return h+(v?'<img src="'+v+'" style="background:#fff;border-radius:8px;max-width:320px;width:100%">':'<span style="font-size:12px;color:var(--mt)">Non signée</span>')+'</div>';
+  return h+'<canvas id="fs_sig_'+k+'" width="640" height="220" style="width:100%;max-width:340px;height:auto;background:#fff;border-radius:8px;touch-action:none;display:block"></canvas><button class="btn sm" style="margin-top:4px" onclick="rsSigClear(\''+f.id+'\',\''+k+'\')">Effacer la signature</button></div>';
+}
+function rsSigInit(f,k){
+  var cv=$('fs_sig_'+k);if(!cv)return;
+  var ctx=cv.getContext('2d');ctx.lineWidth=3.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111';
+  if(f['sig'+k]){var im=new Image();im.onload=function(){try{ctx.drawImage(im,0,0,cv.width,cv.height)}catch(e){}};im.src=f['sig'+k]}
+  var on=false;
+  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+  cv.onpointerdown=function(e){on=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();e.preventDefault()};
+  cv.onpointermove=function(e){if(!on)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()};
+  cv.onpointerup=cv.onpointercancel=function(){if(!on)return;on=false;_rsSigD[k]=true;_rsSigC[k]=false;rsFicheAuto(f.id)};
+}
+function rsSigClear(id,k){
+  var cv=$('fs_sig_'+k);if(cv)cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+  _rsSigD[k]=false;_rsSigC[k]=true;rsFicheAuto(id);
+}
+// pièces jointes (photos : ordonnance, carnet, compte rendu)
+function rsPjForm(f){
+  var h='<div class="nt" style="margin:12px 0 6px;border-top:1px solid var(--ln);padding-top:10px;font-weight:800;color:var(--a2)">Pièces jointes — photos (6 au maximum)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">';
+  (f.pj||[]).forEach(function(p,i){h+='<div style="width:108px;font-size:10.5px;text-align:center"><img src="'+p.d+'" onclick="rsPjView(\''+f.id+'\','+i+')" style="width:108px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);cursor:pointer"><div>'+esc(p.n||'')+'</div>'+(f.lock?'':'<a href="#" onclick="rsPjDel(\''+f.id+'\','+i+');return false" style="color:var(--rd)">Retirer</a>')+'</div>'});
+  h+='</div>';
+  if(!f.lock&&(f.pj||[]).length<6)h+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="fs_pj_t" style="padding:7px 8px;font-size:12px;background:#080f1a;border:1px solid var(--ln);color:var(--tx);border-radius:8px">'+['Ordonnance','Carnet de vaccination','Compte rendu vétérinaire','Carte d\'identification','Photo du chien','Autre'].map(function(o){return '<option>'+o+'</option>'}).join('')+'</select><button class="btn sm gn" onclick="var i=$(\'fs_pj_f\');i.value=\'\';i.click()">📎 Ajouter une photo</button><input type="file" accept="image/*" id="fs_pj_f" style="position:fixed;left:-9999px" onchange="rsPjAdd(\''+f.id+'\',this)"></div>';
+  return h;
+}
+function rsPjAdd(id,inp){
+  var f=rsFiche(id),file=inp&&inp.files&&inp.files[0];if(!f||f.lock||!file)return;
+  if(!/^image\//.test(file.type||'')){showToast('Photo uniquement (prends le document en photo)');return}
+  var t=V('fs_pj_t')||'Document';
+  showToast('⏳ Ajout de la photo…');
+  compressPhoto(file,1100,0.6,function(d){
+    if(!d){showToast('❌ Photo illisible');return}
+    if($('fs_nom'))rsFicheRead(f);
+    if(!f.pj)f.pj=[];f.pj.push({n:t,d:d,at:rsStamp()});
+    stamp(f);clearTimeout(_rsTmr);_rsPend=false;sav(false);
+    if($('fs_wrap'))rsFicheEdit(id);showToast('📎 '+t+' ajouté');
+  });
+}
+function rsPjDel(id,i){
+  var f=rsFiche(id);if(!f||f.lock||!f.pj||!f.pj[i])return;
+  if(!confirm('Retirer cette pièce jointe ?'))return;
+  rsFicheRead(f);f.pj.splice(i,1);stamp(f);sav(false);rsFicheEdit(id);
+}
+function rsPjView(id,i){var f=rsFiche(id);if(!f||!f.pj||!f.pj[i])return;var w=window.open('','_blank');if(w){w.document.write('<title>'+esc(f.pj[i].n||'')+'</title><img src="'+f.pj[i].d+'" style="max-width:100%">');w.document.close()}}
+
+// ═══ V80.130 : ENVOI DEVIS / FACTURE PAR WHATSAPP (PDF en pièce jointe via le partage du téléphone) ═══
+var _waCur=null;
+function waDoc(kind,id){
+  var isDev=kind==='dev',x=(isDev?db.devis:db.factures).find(function(r){return r.id===id});if(!x)return;
+  var cl=db.clients.find(function(c){return c.id===x.clientId})||{};
+  var txt='Bonjour'+(cl.prenom?' '+cl.prenom:'')+',\n\n';
+  if(isDev){
+    txt+='Voici votre devis '+(x.ref||'')+' d\'un montant de '+euro(x.total)+' TTC.';
+    if(x.accordUrl)txt+='\n\nVous pouvez l\'accepter et le signer en ligne :\n'+x.accordUrl;
+  }else{
+    txt+='Voici votre facture '+(x.ref||'')+' d\'un montant de '+euro(x.total)+' TTC.';
+    var reste=0;try{reste=E(montantARegler(x))}catch(e){try{reste=E(resteDuFac(x))}catch(e2){}}
+    if(x.status==='payée'||reste<=0.005)txt+='\nElle est réglée, merci.';
+    else{txt+='\nReste à régler : '+euro(reste)+'.';var ib=ENT('entIBAN');if(ib)txt+='\nVirement : IBAN '+ib+(ENT('entBIC')?' — BIC '+ENT('entBIC'):'')+' — référence '+(x.ref||'')}
+  }
+  txt+='\n\nCathy Pets — '+ENT('entTel1');
+  var fn=(isDev?'Devis_':'Facture_')+String(x.ref||'').replace(/[^A-Za-z0-9_-]/g,'-')+'_CathyPets.pdf';
+  _waCur={kind:kind,id:id,ref:x.ref||'',tel:(typeof _waNum==='function'?_waNum(cl.tel):''),file:null,fn:fn,b64:null};
+  var bd='<div id="wa_st" style="padding:10px 12px;border-radius:10px;background:#0a1520;border:1px solid var(--ln);font-size:13px;margin-bottom:10px">⏳ Préparation du PDF…</div><div class="fd"><label>Message (modifiable)</label><textarea id="wa_txt" style="min-height:150px">'+esc(txt)+'</textarea></div><div style="font-size:11.5px;color:var(--mt)">'+(cl.tel?'Client : '+esc(cN(x.clientId))+' — '+esc(cl.tel):'⚠️ Pas de numéro sur la fiche client : tu choisiras le contact dans WhatsApp.')+'</div>';
+  var ft='<button class="btn" id="wa_btn" disabled style="background:#0b3d2a;border-color:#25d366;color:#7dffb0;opacity:.5" onclick="waDocSend()">🟢 Envoyer le PDF</button> <button class="btn" onclick="waDocMsg()">💬 Message seul</button> <button class="btn" onclick="cMo()">Fermer</button>';
+  oMo('🟢 WhatsApp — '+(isDev?'devis ':'facture ')+(x.ref||''),bd,ft);
+  var gen=isDev?(typeof printDevisPro==='function'?printDevisPro:null):(typeof printFacturePro==='function'?printFacturePro:null),cap=null,cur=_waCur;
+  function st(m){var e=$('wa_st');if(e&&_waCur===cur)e.innerHTML=m}
+  try{window._pdfCaptureHTML=null;window._pdfCapture=true;if(gen)gen(id);cap=window._pdfCaptureHTML}catch(e){}finally{window._pdfCapture=false}
+  if(!cap||!cap.html||typeof _pdfFromHtml!=='function'){st('⚠️ PDF impossible à préparer. Tu peux envoyer le message seul.');return}
+  _pdfFromHtml(cap.html,function(b64){
+    if(_waCur!==cur)return;
+    if(!b64){st('⚠️ PDF non généré (connexion internet ?). Tu peux envoyer le message seul, ou réessayer.');return}
+    cur.b64=b64;
+    try{var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);cur.file=new File([u],fn,{type:'application/pdf'})}catch(e){cur.file=null}
+    var can=false;try{can=!!(cur.file&&navigator.canShare&&navigator.canShare({files:[cur.file]}))}catch(e){}
+    cur.can=can;
+    st(can?'✅ PDF prêt. Appuie sur « Envoyer le PDF », choisis WhatsApp puis le contact.':'✅ PDF prêt. Sur cet appareil, le PDF va se télécharger et WhatsApp va s\'ouvrir avec le message : ajoute le fichier dans la conversation (📎).');
+    var b=$('wa_btn');if(b){b.disabled=false;b.style.opacity='1'}
+  });
+}
+function waDocFallback(c,txt){
+  try{var a=document.createElement('a');a.href='data:application/pdf;base64,'+c.b64;a.download=c.fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  setTimeout(function(){window.open('https://wa.me/'+(c.tel||'')+'?text='+encodeURIComponent(txt),'_blank')},600);
+}
+function waDocSend(){
+  var c=_waCur;if(!c||!c.b64)return;
+  var txt=V('wa_txt');
+  lH('mail','WhatsApp : '+(c.kind==='dev'?'devis ':'facture ')+c.ref);
+  if(c.can){
+    navigator.share({files:[c.file],text:txt,title:c.fn}).then(function(){showToast('🟢 Envoyé vers WhatsApp')}).catch(function(e){if(e&&e.name==='AbortError')return;waDocFallback(c,txt)});
+  }else waDocFallback(c,txt);
+}
+function waDocMsg(){
+  var c=_waCur;if(!c)return;
+  lH('mail','WhatsApp (message) : '+(c.kind==='dev'?'devis ':'facture ')+c.ref);
+  window.open('https://wa.me/'+(c.tel||'')+'?text='+encodeURIComponent(V('wa_txt')),'_blank');
 }
 function sTab(t){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'&&COMPTA_TABS.indexOf(t)<0)t='fac';
@@ -12985,7 +13174,7 @@ function rCli(filterQuery){
 function filterCliTable(val){rCli(val);}
 function rAni(){rTbl('anTbl',['Animal','Client','Espèce','Race','CITES',''],act(db.animaux).map(function(a){return '<tr><td>'+a.nom+'</td><td>'+cN(a.clientId)+'</td><td>'+a.espece+'</td><td>'+(a.race||'')+'</td><td>'+(a.cites||'')+'</td><td><button class="btn sm bu" onclick="eAni(\''+a.id+'\')">✏️</button></td></tr>'}))}
 function rTrp(){try{rRentaHist()}catch(e){}rTbl('trTbl',['Réf','Date','Client','Trajet','Km','Coût','TTC','HT','Brute','Nette','Extras','GPS',''],act(db.transports).map(function(t){var l=tLegs(t);var tr=l.length<=3?l.join(' → '):(l[0]+' → ... → '+l[l.length-1]);var co=totalCostTr(t);var m=fmtMarg(t.price,co);var gmUrl=l.length>1?'https://www.google.com/maps/dir/?api=1&origin='+l.map(encodeURIComponent)[0]+'&destination='+l.map(encodeURIComponent)[l.length-1]+(l.length>2?'&waypoints='+l.slice(1,l.length-1).map(encodeURIComponent).join('|'):'')+'&travelmode=driving':'';var gmNoToll=gmUrl?gmUrl+'&avoid=tolls':'';var hasFac=act(db.factures).find(function(f){return f.transportId===t.id});return '<tr><td>'+t.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+'</td><td>'+t.date+'</td><td>'+cN(t.clientId)+'</td><td style="font-size:11px">'+tr+'</td><td>'+(t.kmManual||0)+'</td><td>'+euro(co)+'</td><td>'+euro(t.price)+'</td><td>'+euro(m.priceHT)+'</td><td style="color:'+(m.brute>=0?'var(--a2)':'var(--rd)')+'">'+euro(m.brute)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="font-size:10px">'+extraHtml(t)+'</td><td style="white-space:nowrap">'+(gmUrl?'<a class="btn sm bu" href="'+gmUrl+'" target="_blank" title="Rapide">🚀</a> <a class="btn sm" style="background:#16332015;border-color:#22a69340;color:#22a693" href="'+gmNoToll+'" target="_blank" title="Sans péage">🌿</a>':'')+'</td><td style="display:flex;gap:3px;flex-wrap:wrap"><button class="btn sm bu" onclick="eTr(\''+t.id+'\')">✏️</button><button class="btn sm og" onclick="dupTr(\''+t.id+'\')" title="Dupliquer">📋</button>'+(t.livraison?'<span class="pill gt" style="font-size:8px" title="Livré le '+t.livraison.date+' à '+t.livraison.heure+'">📦✓</span>':'<button class="btn sm" style="background:#2a1a05;border-color:#8a5a1a;color:#f0a060" onclick="livraisonModal(\''+t.id+'\')" title="Compte-rendu de livraison (photo + email bien arrivé)">📦</button>')+((t.date||'')>=tdy()?(t.placesDispo>0?'<button class="btn sm" style="background:#0a2c3d;border-color:#2a5a8d;color:#7ab7fc" onclick="publierPlaces(\''+t.id+'\')" title="Places publiées : '+t.placesDispo+' — modifier">📢'+t.placesDispo+'</button>':'<button class="btn sm" style="background:#0a1a2d;border-color:#2a4a6d;color:#6a9acc" onclick="publierPlaces(\''+t.id+'\')" title="Publier les places libres sur la plateforme (co-voiturage animaux)">📢</button>'):'')+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromTr(\''+t.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
-function rGrd2(){var typeIcons={garde_domicile:'🏡',garde_famille:'👨‍👩‍👧',pension:'🏠',promenade:'🐕',veterinaire:'🩺',combine:'🚗🏡'};rTbl('grTbl',['Réf','Type','Animal','Trajet','Entrée','Sortie','Coût','TTC','Nette HT',''],act(db.gardes).map(function(g){var m=fmtMarg(g.price,E(g.cost));var hasFac=act(db.factures).find(function(f){return f.gardeId===g.id});var ico=typeIcons[g.type||'garde_domicile']||'🏡';var trajet='';if(g.villeDepart)trajet+=g.villeDepart;if(g.villePEC)trajet+=(trajet?' → ':'')+g.villePEC;if(g.villeArrivee)trajet+=(trajet?' → ':'')+g.villeArrivee;return '<tr><td>'+g.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+(g.croquettes?' <span title="Croquettes fournies" style="font-size:11px">🦴</span>':'')+'</td><td title="'+(g.type||'garde_domicile')+'">'+ico+'</td><td>'+aNs(g)+'</td><td style="font-size:11px">'+esc(trajet)+'</td><td>'+fD(g.start)+'</td><td>'+fD(g.end)+'</td><td>'+euro(g.cost||0)+'</td><td>'+euro(g.price)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="display:flex;gap:3px"><button class="btn sm bu" onclick="eGrd(\''+g.id+'\')">✏️</button>'+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromGrd(\''+g.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
+function rGrd2(){var typeIcons={garde_domicile:'🏡',garde_famille:'👨‍👩‍👧',pension:'🏠',promenade:'🐕',veterinaire:'🩺',combine:'🚗🏡'};rTbl('grTbl',['Réf','Type','Animal','Trajet','Entrée','Sortie','Coût','TTC','Nette HT',''],act(db.gardes).map(function(g){var m=fmtMarg(g.price,E(g.cost));var hasFac=act(db.factures).find(function(f){return f.gardeId===g.id});var ico=typeIcons[g.type||'garde_domicile']||'🏡';var trajet='';if(g.villeDepart)trajet+=g.villeDepart;if(g.villePEC)trajet+=(trajet?' → ':'')+g.villePEC;if(g.villeArrivee)trajet+=(trajet?' → ':'')+g.villeArrivee;return '<tr><td>'+g.ref+(hasFac?' <span class="pill gt" style="font-size:8px">FAC</span>':'')+(g.croquettes?' <span title="Croquettes fournies" style="font-size:11px">🦴</span>':'')+'</td><td title="'+(g.type||'garde_domicile')+'">'+ico+'</td><td>'+aNs(g)+'</td><td style="font-size:11px">'+esc(trajet)+'</td><td>'+fD(g.start)+'</td><td>'+fD(g.end)+'</td><td>'+euro(g.cost||0)+'</td><td>'+euro(g.price)+'</td><td style="color:'+(m.nette>=0?'var(--a2)':'var(--rd)')+'"><b>'+euro(m.nette)+'</b></td><td style="display:flex;gap:3px"><button class="btn sm bu" onclick="eGrd(\''+g.id+'\')">✏️</button><button class="btn sm" title="Fiche sanitaire" onclick="rsFromGarde(\''+g.id+'\')">🧼</button>'+(hasFac?'':'<button class="btn sm gn" onclick="facExpressFromGrd(\''+g.id+'\')" title="Facturer express">💶</button>')+'</td></tr>'}))}
 function rDev2(){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'){
     // V80.95 : vue comptable — pas de statut, pas de validation, lecture + PDF seulement
@@ -12997,6 +13186,7 @@ function rDev2(){
   '<button class="btn sm og" onclick="printDevisPro(\''+q.id+'\')" title="Voir PDF">🖨️ PDF</button>'+
   '<button class="btn sm at" onclick="quickMail(\'conf_dev\',\''+q.clientId+'\',\''+q.id+'\')" title="Mail texte rapide">📧</button>'+
   '<button class="btn sm" onclick="openMailPro(\'devis\',\''+q.id+'\')" title="Mail Pro HTML avec logo" style="background:#2a1a05;border-color:#8a5a1a;color:#f0b060;font-size:10px">✉️ Pro</button>'+
+  '<button class="btn sm" onclick="waDoc(\'dev\',\''+q.id+'\')" title="Envoyer le devis en PDF par WhatsApp" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0;font-size:10px">🟢 WA</button>'+
   '<button class="btn sm" style="background:#1a3a2a;border-color:#2a6040;color:#7bf0b0" onclick="genLienAcompte(\''+q.id+'\')" title="Lien acompte en ligne">💳</button>'+
   '<button class="btn sm" style="background:#2a1a05;border-color:#8a5a1a;color:#f0a060;font-size:10px" onclick="devGenPec(\''+q.id+'\')" title="'+(q.contratPecUrl?'Régénérer':'Générer')+' le lien contrat PEC (options au choix incluses)">📋 PEC</button>'+
   '<button class="btn sm" style="background:#0a2c2a;border-color:#2a6a60;color:#7ad7c0;font-size:10px" onclick="devGenAccord(\''+q.id+'\')" title="'+(q.accordUrl?'Régénérer':'Générer')+' le lien Bon pour accord en ligne (signature + option + QR acompte)">✍️ Accord</button>'+
@@ -13398,6 +13588,7 @@ function rFac2(){
         +'<button class="btn sm" onclick="dlFacturX(\''+fid+'\')" title="Factur-X (XML)" style="font-size:10px;background:#0a2c3d;border-color:#2a5a6d;color:#7ad7fc">📑</button>'
         +'<button class="btn sm at" onclick="quickMail(\'envoi_fac\',\''+cid+'\',\''+fid+'\')" title="Mail texte rapide">📧</button>'
         +'<button class="btn sm" onclick="openMailPro(\''+(reste>0&&f.status!=='payée'?'relance':'facture')+'\',\''+fid+'\')" title="Mail Pro HTML avec logo" style="background:#2a1a05;border-color:#8a5a1a;color:#f0b060;font-size:10px">✉️ Pro</button>'
+        +'<button class="btn sm" onclick="waDoc(\'fac\',\''+fid+'\')" title="Envoyer la facture en PDF par WhatsApp" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0;font-size:10px">🟢 WA</button>'
         +(f.status==='emise'?'<button class="btn sm" onclick="quickMail(\'relance_fac\',\''+cid+'\',\''+fid+'\')" title="Relance impayée" style="background:#2a1010;border-color:#6a2020;color:#ff8a8a;font-size:10px">📨</button>':'')
         +'<button class="btn sm" onclick="marquerAcompte(\''+fid+'\')" title="'+(ac>0?'Modifier acompte':'Ajouter acompte')+'" style="font-size:10px;background:#1a2a10;border-color:#3a6a10;color:#9d6">💰 Ac.</button>'+(f.status!=='payée'?'<button class="btn sm gn" onclick="marquerPayeeModal(\''+fid+'\')" title="Marquer payée" style="font-size:10px">✅</button>':'')
         +(f.status==='emise'?'<button class="btn sm" onclick="marquerImpayee(\''+fid+'\')" title="Marquer impayée" style="background:#3a1010;border-color:#6a2020;color:#ff6666;font-size:10px">❌</button>':'')
@@ -13582,6 +13773,7 @@ function rNut2(){rTbl('nuTbl',['Produit','Stock','Achat','Vente','Bénéf/u','B�
 
 // DASHBOARD
 function rDash(){
+  try{rsDash()}catch(e){console.error('rsDash',e)}
   var d=tdy();
   $('k1').textContent=act(db.clients).length;
   $('k2').textContent=act(db.animaux).length;
