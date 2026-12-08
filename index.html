@@ -621,7 +621,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.131</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V81</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -7630,8 +7630,10 @@ function rsPjDel(id,i){
 }
 function rsPjView(id,i){var f=rsFiche(id);if(!f||!f.pj||!f.pj[i])return;var w=window.open('','_blank');if(w){w.document.write('<title>'+esc(f.pj[i].n||'')+'</title><img src="'+f.pj[i].d+'" style="max-width:100%">');w.document.close()}}
 
-// ═══ V80.130 : ENVOI DEVIS / FACTURE PAR WHATSAPP (PDF en pièce jointe via le partage du téléphone) ═══
+// ═══ V81 : ENVOI DEVIS / FACTURE PAR WHATSAPP — ouverture directe de la conversation du client ═══
 var _waCur=null;
+function waIsMobile(){try{var u=navigator.userAgent||'';return /Android|iPhone|iPad|iPod/i.test(u)||(/Macintosh/i.test(u)&&navigator.maxTouchPoints>1)}catch(e){return false}}
+function waSt(c,m){var e=$('wa_st');if(e&&_waCur===c)e.innerHTML=m}
 function waDoc(kind,id){
   var isDev=kind==='dev',x=(isDev?db.devis:db.factures).find(function(r){return r.id===id});if(!x)return;
   var cl=db.clients.find(function(c){return c.id===x.clientId})||{};
@@ -7647,41 +7649,71 @@ function waDoc(kind,id){
   }
   txt+='\n\nCathy Pets — '+ENT('entTel1');
   var fn=(isDev?'Devis_':'Facture_')+String(x.ref||'').replace(/[^A-Za-z0-9_-]/g,'-')+'_CathyPets.pdf';
-  _waCur={kind:kind,id:id,ref:x.ref||'',tel:(typeof _waNum==='function'?_waNum(cl.tel):''),file:null,fn:fn,b64:null};
-  var bd='<div id="wa_st" style="padding:10px 12px;border-radius:10px;background:#0a1520;border:1px solid var(--ln);font-size:13px;margin-bottom:10px">⏳ Préparation du PDF…</div><div class="fd"><label>Message (modifiable)</label><textarea id="wa_txt" style="min-height:150px">'+esc(txt)+'</textarea></div><div style="font-size:11.5px;color:var(--mt)">'+(cl.tel?'Client : '+esc(cN(x.clientId))+' — '+esc(cl.tel):'⚠️ Pas de numéro sur la fiche client : tu choisiras le contact dans WhatsApp.')+'</div>';
-  var ft='<button class="btn" id="wa_btn" disabled style="background:#0b3d2a;border-color:#25d366;color:#7dffb0;opacity:.5" onclick="waDocSend()">🟢 Envoyer le PDF</button> <button class="btn" onclick="waDocMsg()">💬 Message seul</button> <button class="btn" onclick="cMo()">Fermer</button>';
+  var mob=waIsMobile(),cur={kind:kind,id:id,ref:x.ref||'',tel:(typeof _waNum==='function'?_waNum(cl.tel):''),file:null,fn:fn,b64:null,link:'',mob:mob,isDev:isDev};
+  _waCur=cur;
+  var bd='<div id="wa_st" style="padding:10px 12px;border-radius:10px;background:#0a1520;border:1px solid var(--ln);font-size:13px;line-height:1.5;margin-bottom:10px">⏳ Préparation du PDF…</div><div class="fd"><label>Message (modifiable)</label><textarea id="wa_txt" style="min-height:170px">'+esc(txt)+'</textarea></div><div style="font-size:11.5px;color:var(--mt)">'+(cur.tel?'Conversation : '+esc(cN(x.clientId))+' — '+esc(cl.tel):'⚠️ Pas de numéro sur la fiche client : WhatsApp te demandera de choisir le contact.')+'</div>';
+  var ft='<button class="btn" id="wa_go" style="background:#0b3d2a;border-color:#25d366;color:#7dffb0" onclick="waDocGo()">🟢 Ouvrir WhatsApp'+(cur.tel?' — '+esc(cl.prenom||cl.nom||'client'):'')+'</button> '
+    +(mob?'<button class="btn" id="wa_share" disabled style="opacity:.5" onclick="waDocShare()">📎 Joindre le PDF</button> ':'')
+    +'<button class="btn" id="wa_dl" disabled style="opacity:.5" onclick="waDocDl()">⬇️ PDF</button> <button class="btn" onclick="cMo()">Fermer</button>';
   oMo('🟢 WhatsApp — '+(isDev?'devis ':'facture ')+(x.ref||''),bd,ft);
-  var gen=isDev?(typeof printDevisPro==='function'?printDevisPro:null):(typeof printFacturePro==='function'?printFacturePro:null),cap=null,cur=_waCur;
-  function st(m){var e=$('wa_st');if(e&&_waCur===cur)e.innerHTML=m}
+  var gen=isDev?(typeof printDevisPro==='function'?printDevisPro:null):(typeof printFacturePro==='function'?printFacturePro:null),cap=null;
   try{window._pdfCaptureHTML=null;window._pdfCapture=true;if(gen)gen(id);cap=window._pdfCaptureHTML}catch(e){}finally{window._pdfCapture=false}
-  if(!cap||!cap.html||typeof _pdfFromHtml!=='function'){st('⚠️ PDF impossible à préparer. Tu peux envoyer le message seul.');return}
+  if(!cap||!cap.html||typeof _pdfFromHtml!=='function'){waSt(cur,'⚠️ PDF impossible à préparer. Le bouton vert ouvre quand même WhatsApp avec le message.');return}
   _pdfFromHtml(cap.html,function(b64){
     if(_waCur!==cur)return;
-    if(!b64){st('⚠️ PDF non généré (connexion internet ?). Tu peux envoyer le message seul, ou réessayer.');return}
+    if(!b64){waSt(cur,'⚠️ PDF non généré (connexion internet ?). Le bouton vert ouvre quand même WhatsApp avec le message.');return}
     cur.b64=b64;
-    try{var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);cur.file=new File([u],fn,{type:'application/pdf'})}catch(e){cur.file=null}
-    var can=false;try{can=!!(cur.file&&navigator.canShare&&navigator.canShare({files:[cur.file]}))}catch(e){}
-    cur.can=can;
-    st(can?'✅ PDF prêt. Appuie sur « Envoyer le PDF », choisis WhatsApp puis le contact.':'✅ PDF prêt. Sur cet appareil, le PDF va se télécharger et WhatsApp va s\'ouvrir avec le message : ajoute le fichier dans la conversation (📎).');
-    var b=$('wa_btn');if(b){b.disabled=false;b.style.opacity='1'}
+    try{var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);cur.blob=new Blob([u],{type:'application/pdf'});cur.file=new File([u],fn,{type:'application/pdf'})}catch(e){cur.file=null}
+    ['wa_dl','wa_share'].forEach(function(k){var b=$(k);if(b){b.disabled=false;b.style.opacity='1'}});
+    var tok=false;try{tok=!!_gcToken}catch(e){}
+    if(tok&&cur.blob&&typeof driveUpload==='function'){
+      waSt(cur,'⏳ PDF prêt — création du lien de téléchargement pour le client…');
+      waDocLink(cur,function(url){
+        if(_waCur!==cur)return;
+        if(url){
+          cur.link=url;
+          var t=$('wa_txt');if(t&&t.value.indexOf(url)<0){var sig='\n\nCathy Pets — ',p=t.value.lastIndexOf(sig),add='\n\n📄 Votre '+(isDev?'devis':'facture')+' en PDF :\n'+url;t.value=p>=0?t.value.slice(0,p)+add+t.value.slice(p):t.value+add}
+          waSt(cur,'✅ Prêt. Le lien du PDF est dans le message : appuie sur le bouton vert, WhatsApp s\'ouvre sur la conversation, il ne reste qu\'à envoyer.');
+        }else waDocNoLink(cur,'Google Drive n\'a pas répondu (reconnecte Google dans l\'appli).');
+      });
+    }else waDocNoLink(cur,'');
   });
 }
-function waDocFallback(c,txt){
-  try{var a=document.createElement('a');a.href='data:application/pdf;base64,'+c.b64;a.download=c.fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  setTimeout(function(){window.open('https://wa.me/'+(c.tel||'')+'?text='+encodeURIComponent(txt),'_blank')},600);
+function waDocNoLink(c,why){
+  waSt(c,'✅ PDF prêt.'+(why?' '+why:'')+'<br>'+(c.mob?'<b>Bouton vert</b> : ouvre la conversation avec le message. <b>📎 Joindre le PDF</b> : envoie le fichier, en choisissant WhatsApp puis le contact.':'<b>Bouton vert</b> : le PDF se télécharge et WhatsApp s\'ouvre sur la conversation. Glisse le fichier dans la conversation (ou 📎), puis envoie.')+'<br><span style="color:var(--mt)">Pour que le PDF parte tout seul dans le message, connecte Google dans l\'appli : un lien de téléchargement sera ajouté automatiquement.</span>');
 }
-function waDocSend(){
+function waDocLink(c,cb){
+  var done=false;function end(u){if(done)return;done=true;cb(u||'')}
+  setTimeout(function(){end('')},25000);
+  try{
+    drivePath(['CathyPets','Envois WhatsApp',tdy().slice(0,7)],function(fid){
+      if(!fid){end('');return}
+      driveUpload(c.blob,c.fn,fid,function(j){
+        if(!j||!j.id){end('');return}
+        _drvReq('POST','https://www.googleapis.com/drive/v3/files/'+j.id+'/permissions',JSON.stringify({role:'reader',type:'anyone'}),'application/json',function(pj,err){
+          end(err?'':'https://drive.google.com/file/d/'+j.id+'/view');
+        });
+      });
+    });
+  }catch(e){end('')}
+}
+function waDocDl(){
   var c=_waCur;if(!c||!c.b64)return;
-  var txt=V('wa_txt');
-  lH('mail','WhatsApp : '+(c.kind==='dev'?'devis ':'facture ')+c.ref);
-  if(c.can){
-    navigator.share({files:[c.file],text:txt,title:c.fn}).then(function(){showToast('🟢 Envoyé vers WhatsApp')}).catch(function(e){if(e&&e.name==='AbortError')return;waDocFallback(c,txt)});
-  }else waDocFallback(c,txt);
+  try{var a=document.createElement('a');a.href=c.blob?URL.createObjectURL(c.blob):'data:application/pdf;base64,'+c.b64;a.download=c.fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}
 }
-function waDocMsg(){
+function waDocGo(){
   var c=_waCur;if(!c)return;
-  lH('mail','WhatsApp (message) : '+(c.kind==='dev'?'devis ':'facture ')+c.ref);
-  window.open('https://wa.me/'+(c.tel||'')+'?text='+encodeURIComponent(V('wa_txt')),'_blank');
+  var txt=V('wa_txt');
+  if(!c.link&&c.b64&&!c.mob)waDocDl();
+  lH('mail','WhatsApp : '+(c.isDev?'devis ':'facture ')+c.ref+(c.link?' (lien PDF)':''));
+  window.open('https://wa.me/'+(c.tel||'')+'?text='+encodeURIComponent(txt),'_blank');
+}
+function waDocShare(){
+  var c=_waCur;if(!c||!c.file)return;
+  var txt=V('wa_txt'),ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files:[c.file]}))}catch(e){}
+  if(!ok){waDocDl();showToast('PDF téléchargé : joins-le dans WhatsApp avec 📎');return}
+  lH('mail','WhatsApp (PDF joint) : '+(c.isDev?'devis ':'facture ')+c.ref);
+  navigator.share({files:[c.file],text:txt,title:c.fn}).catch(function(e){if(e&&e.name==='AbortError')return;waDocDl();showToast('PDF téléchargé : joins-le dans WhatsApp avec 📎')});
 }
 function sTab(t){
   if(typeof _appMode!=='undefined'&&_appMode==='comptable'&&COMPTA_TABS.indexOf(t)<0)t='fac';
