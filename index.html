@@ -620,7 +620,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.111</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.126</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -5639,7 +5639,10 @@ var LOGO_B64=""
 ;
 var LOGO_GARDE_B64="data:image/jpeg;base64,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";
 var SK='cathypets_v20',DD={settings:{nextQuote:371,nextInvoice:500,routeMarginPct:10,consumption:7.5,fuelPrice:1.80,kmPrice:0.80,minFee:60,tollPerKm:0.105,tollClass:1,useFuelAPI:true,baseLat:49.169,baseLon:3.257,guardDog:28,guardCat:15,guardNac:25,tvaRate:20,gmapsKey:'',autoSaveLocal:1,autoSaveCloud:1,fbApiKey:'',fbProjectId:'',fbDatabaseUrl:'',fbRoom:'cathypets-default'},clients:[],animaux:[],transports:[],gardes:[],devis:[],factures:[],colis:[],nutrica:[],tresorerie:[],history:[],gcEvents:[],carburant:[],depenses:[],contrats:[],vehicules:[],carnet:[],tournees:[],partners:[],vehicles:[],multiSegments:[],recurrents:[],gpsHistory:[],smsHistory:[],sosHistory:[],pauseHistory:[],gcalSyncLog:[],voiceNotes:[],clientDocs:[],emailTemplates:[],missionsEnCours:[],depots:[],articlesCatalogue:[]};
+// V80.113 : variables du stockage images initialisées AVANT le premier appel
+var _CPB='@@cpblob:',_cpIdb=null,_cpIdbFail=false,_cpOpening=null,_cpReady=false,_cpWait=[],_cpKeyOf=(typeof Map!=='undefined'?new Map():null),_cpDur={},_cpQ=[],_cpFlushing=false,_cpN=0;
 var db=ld(),map=null,mlg=null,plOff=0;
+try{_cpHydrate()}catch(e){console.warn('cpHydrate',e)}
 var fbApp=null,fbDb=null,fbRef=null,fbConnected=false,fbListener=null,_skipRemote=false;
 var _asTmr=null,_asTstTmr=null;
 function uid(p){return p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6)}
@@ -6291,12 +6294,15 @@ function safeSave(){
       }
     });
   }catch(e){}
-  var json=JSON.stringify(db);
+  // V80.112 : les images (photos, signatures) partent dans IndexedDB — le localStorage ne garde que les données
+  var json=_cpJson();_cpFlush();
   try{localStorage.setItem(SK,json)}
   catch(e){
+    // V80.112 : transfert des images en cours → la réécriture allégée se fait toute seule à la fin
+    if(_cpFlushing||_cpQ.length)return;
     console.warn('localStorage plein ('+Math.round(json.length/1024)+'Ko), nettoyage...');
-    // 1. Supprimer tous les backups cathypets
-    for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k!==SK&&(k.startsWith('cathypets')||k.startsWith('CP_')))localStorage.removeItem(k)}
+    // 1. Supprimer les backups cathypets (V80.112 : on ne touche plus au PIN, au zoom ni à la mission terrain)
+    for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k!==SK&&(k.startsWith('cathypets_backup_')||k.startsWith('cathypets_pre_')||k.startsWith('CP_')))localStorage.removeItem(k)}
     // 2. Tronquer plus agressivement
     try{
       if(db.history&&db.history.length>30)db.history.length=30;
@@ -6313,7 +6319,7 @@ function safeSave(){
         });
       });
     }catch(e3){}
-    json=JSON.stringify(db);
+    json=_cpJson();
     try{localStorage.setItem(SK,json)}
     catch(e2){
       // 3. Dernier recours — proposer l'export
@@ -6372,6 +6378,7 @@ function showStorageInfo(){
   bd+='<div style="font-size:11px;color:var(--mt)">sur ~'+maxMo+' Mo disponibles ('+pct+'%)</div>';
   bd+='<div style="margin:8px auto;width:200px;height:8px;background:var(--ln);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.min(pct,100)+'%;background:'+(pct>80?'var(--rd)':pct>50?'var(--or)':'var(--a2)')+';border-radius:4px"></div></div>';
   bd+='</div>';
+  try{var _cs=_cpStats();bd+='<div style="text-align:center;font-size:11px;color:var(--a2);margin-bottom:10px">🖼️ '+_cs.n+' image(s) rangée(s) hors quota — '+(_cs.size/1048576).toFixed(2)+' Mo'+(_cpIdbFail?' <span style="color:var(--rd)">(IndexedDB indisponible)</span>':'')+'</div>'}catch(e){}
   bd+='<table style="width:100%;font-size:11px;border-collapse:collapse">';
   bd+='<tr style="color:var(--mt)"><th style="text-align:left;padding:3px">Collection</th><th style="padding:3px">Actifs</th><th style="padding:3px">Supprimés</th><th style="text-align:right;padding:3px">Taille</th></tr>';
   bd+=colDetails;
@@ -6401,6 +6408,118 @@ function sav(manual){
   // Auto-rafraîchir l'UI pour mettre à jour planning, dashboard, etc.
   if(typeof rAll==='function')setTimeout(function(){try{rAll()}catch(e){console.error('rAll after sav',e)}},50);
 }
+// ═══ V80.112 : STOCKAGE DES IMAGES HORS QUOTA (IndexedDB) ═══
+// Le localStorage est plafonné à ~5 Mo. Les photos/signatures (data:...) sont rangées dans IndexedDB
+// (pas de plafond pratique) et remplacées par une référence dans le JSON local.
+// En mémoire et dans le cloud Firebase, rien ne change : db contient toujours les images complètes.
+function _cpOpen(cb){
+  if(_cpIdb){cb(_cpIdb);return}
+  if(_cpIdbFail||!_cpKeyOf||typeof indexedDB==='undefined'||!indexedDB){_cpIdbFail=true;cb(null);return}
+  if(_cpOpening){_cpOpening.push(cb);return}
+  _cpOpening=[cb];
+  function done(v){var l=_cpOpening||[];_cpOpening=null;if(!v)_cpIdbFail=true;else _cpIdb=v;l.forEach(function(f){try{f(v)}catch(e){console.error('cpOpen cb',e)}})}
+  try{
+    var rq=indexedDB.open('cathypets_blobs',1);
+    rq.onupgradeneeded=function(){try{rq.result.createObjectStore('b')}catch(e){}};
+    rq.onsuccess=function(){done(rq.result)};
+    rq.onerror=function(){done(null)};
+    rq.onblocked=function(){done(null)};
+  }catch(e){done(null)}
+}
+function _cpRep(k,v){
+  if(typeof v==='string'&&v.length>1500&&!_cpIdbFail&&_cpKeyOf&&v.lastIndexOf('data:',0)===0){
+    var key=_cpKeyOf.get(v);
+    if(!key){key='b'+Date.now().toString(36)+'_'+(++_cpN)+'_'+Math.random().toString(36).slice(2,8);_cpKeyOf.set(v,key);_cpQ.push([key,v])}
+    if(_cpDur[key])return _CPB+key; // déjà en sécurité dans IndexedDB → simple référence
+  }
+  return v;
+}
+function _cpJson(){return JSON.stringify(db,_cpRep)}
+function _cpFlush(){
+  if(_cpFlushing||!_cpQ.length||_cpIdbFail)return;
+  _cpFlushing=true;
+  _cpOpen(function(idb){
+    if(!idb){_cpFlushing=false;return}
+    var batch=_cpQ;_cpQ=[];
+    try{
+      var tx=idb.transaction('b','readwrite'),st=tx.objectStore('b');
+      batch.forEach(function(p){st.put(p[1],p[0])});
+      tx.oncomplete=function(){
+        batch.forEach(function(p){_cpDur[p[0]]=1});
+        _cpFlushing=false;
+        try{localStorage.setItem(SK,_cpJson())}catch(e){console.warn('cp: réécriture allégée impossible',e)}
+        if(_cpQ.length)_cpFlush();
+      };
+      tx.onabort=function(){_cpFlushing=false;_cpIdbFail=true;console.warn('cp: IndexedDB refusé — retour au stockage classique')};
+    }catch(e){_cpFlushing=false;_cpIdbFail=true;console.warn('cp flush',e)}
+  });
+}
+function _cpWalk(o,fn){
+  if(!o||typeof o!=='object')return;
+  var ks=Object.keys(o);
+  for(var i=0;i<ks.length;i++){
+    var v=o[ks[i]];
+    if(typeof v==='string'){if(v.length<80&&v.lastIndexOf(_CPB,0)===0)o[ks[i]]=fn(v.slice(_CPB.length),v)}
+    else if(v&&typeof v==='object')_cpWalk(v,fn);
+  }
+}
+function _cpCountRefs(){var n=0;_cpWalk(db,function(k,v){n++;return v});return n}
+function _cpHydrate(){
+  _cpReady=false;
+  _cpOpen(function(idb){
+    if(!idb){_cpFinish({},false);return}
+    try{
+      var m={},rq=idb.transaction('b','readonly').objectStore('b').openCursor();
+      rq.onsuccess=function(){var c=rq.result;if(c){m[c.key]=c.value;c.continue()}else _cpFinish(m,true)};
+      rq.onerror=function(){_cpFinish({},false)};
+    }catch(e){_cpFinish({},false)}
+  });
+}
+function _cpFinish(m,ok){
+  if(!ok){
+    // IndexedDB indisponible : si des images y sont rangées, on NE pousse RIEN vers le cloud (sinon on les effacerait)
+    if(_cpCountRefs()>0){setTimeout(function(){try{showToast('⚠️ Images locales indisponibles — synchro cloud en pause. Recharge l\'application.')}catch(e){}},1500);return}
+    _cpReady=true;_cpRunWait();return;
+  }
+  var k,used={},nb=0,lost=0,miss=false;
+  for(k in m){if(typeof m[k]==='string'){_cpKeyOf.set(m[k],k);_cpDur[k]=1}}
+  function fn(key){
+    if(typeof m[key]==='string'){used[key]=1;nb++;return m[key]}
+    miss=true;lost++;return ''; // image absente de cet appareil → on laisse le cloud la rendre
+  }
+  Object.keys(db).forEach(function(col){
+    var a=db[col];
+    if(Array.isArray(a)){
+      for(var i=0;i<a.length;i++){
+        var r=a[i];
+        if(typeof r==='string'){if(r.length<80&&r.lastIndexOf(_CPB,0)===0)a[i]=fn(r.slice(_CPB.length))}
+        else if(r&&typeof r==='object'){miss=false;_cpWalk(r,fn);if(miss&&r.id){r._updatedAt='1970-01-01T00:00:00.000Z';delete r._dirty}}
+      }
+    }else if(a&&typeof a==='object')_cpWalk(a,fn);
+  });
+  // Ménage : images qui ne sont plus référencées nulle part (ni base courante, ni backups locaux)
+  try{
+    for(var i2=0;i2<localStorage.length;i2++){
+      var lk=localStorage.key(i2);if(!lk||lk.lastIndexOf('cathypets',0)!==0)continue;
+      var raw=localStorage.getItem(lk)||'',re=/@@cpblob:([A-Za-z0-9_]+)/g,mm;
+      while((mm=re.exec(raw)))used[mm[1]]=1;
+    }
+    var dead=[];for(k in m){if(!used[k])dead.push(k)}
+    if(dead.length){
+      var st=_cpIdb.transaction('b','readwrite').objectStore('b');
+      dead.forEach(function(dk){st.delete(dk);delete _cpDur[dk];if(typeof m[dk]==='string'&&_cpKeyOf.get(m[dk])===dk)_cpKeyOf.delete(m[dk])});
+    }
+  }catch(e){console.warn('cp gc',e)}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  _cpReady=true;
+  if(lost)console.warn('cp: '+lost+' image(s) absente(s) en local — récupération via le cloud');
+  if(nb||lost){try{if(typeof rAll==='function')rAll()}catch(e){}}
+  // Première fois : sortir immédiatement les images du localStorage
+  try{var j=_cpJson();if(_cpQ.length)_cpFlush();else if(lost)localStorage.setItem(SK,j)}catch(e){}
+  _cpRunWait();
+}
+function _cpRunWait(){var l=_cpWait;_cpWait=[];l.forEach(function(f){try{f()}catch(e){console.error('cpWait',e)}})}
+function _cpStats(){var n=0,sz=0;try{_cpKeyOf.forEach(function(key,str){if(_cpDur[key]){n++;sz+=str.length}})}catch(e){}return {n:n,size:sz}}
 function cleanStorage(){
   try{
     // Supprimer les anciennes versions
@@ -6629,6 +6748,7 @@ var _fbPushTmr=null;
 var _lastPushTime=0;
 function fbPush(silent){
   if(!fbRef){if(!silent)alert('Firebase non connecté');return}
+  if(!_cpReady){_cpWait.push(function(){fbPush(silent)});return} // V80.112
   clearTimeout(_fbPushTmr);
   _fbPushTmr=setTimeout(function(){
     syncUI('syncing','Envoi...');
@@ -6661,7 +6781,7 @@ function fbPush(silent){
         var bkKeys=[];
         for(var bi=0;bi<localStorage.length;bi++){var bk=localStorage.key(bi);if(bk&&bk.startsWith('cathypets_backup_'))bkKeys.push(bk)}
         bkKeys.sort();while(bkKeys.length>=2){localStorage.removeItem(bkKeys.shift())}
-        localStorage.setItem('cathypets_backup_'+new Date().toISOString().slice(0,10),JSON.stringify(db));
+        localStorage.setItem('cathypets_backup_'+new Date().toISOString().slice(0,10),_cpJson()); // V80.112 : backup allégé (images en IndexedDB)
       }catch(e){
         // localStorage plein — nettoyer tous les backups
         try{for(var ci=localStorage.length-1;ci>=0;ci--){var ck=localStorage.key(ci);if(ck&&(ck.startsWith('cathypets_backup_')||ck.startsWith('cathypets_pre_')))localStorage.removeItem(ck)}}catch(e2){}
@@ -6679,6 +6799,7 @@ function fbPush(silent){
 }
 function fbPull(){
   if(!fbRef){alert('Firebase non connecté');return}
+  if(!_cpReady){_cpWait.push(function(){fbPull()});return} // V80.112
   syncUI('syncing','Réception...');
   fbRef.once('value').then(function(snap){
     var remote=snap.val();
@@ -6749,6 +6870,7 @@ function restoreBackup(key){
     db=Object.assign({},JSON.parse(JSON.stringify(DD)),JSON.parse(data));
     safeSave();
     rAll();cMo();
+    try{_cpHydrate()}catch(e){} // V80.112 : remet les images du backup
     showToast('♻️ Backup restauré — '+act(db.devis||[]).length+' devis, '+act(db.factures||[]).length+' factures');
   }catch(e){alert('Erreur restauration: '+e.message)}
 }
@@ -8396,6 +8518,40 @@ function devGenAccord(id){
   try{navigator.clipboard.writeText(url)}catch(e){}
   showToast('✍️ Lien « Bon pour accord » généré et copié — le client signe, choisit son option et voit le QR acompte');
   rAll();
+}
+// V80.116 : contrat de garde à valider et signer en ligne (page publique contrat-garde.html)
+function genGardeContratUrl(g){
+  if(!g)return '';
+  var cl=db.clients.find(function(x){return x.id===g.clientId})||{};
+  var ids=g.animalIds||(g.animalId?[g.animalId]:[]);
+  var anis=ids.map(function(aid){var a=db.animaux.find(function(x){return x.id===aid});return a?(a.nom+(a.espece?' ('+a.espece+')':'')):''}).filter(Boolean).join(', ');
+  var d1=new Date(g.start),d2=new Date(g.end);
+  var fmt=function(d){return isNaN(d)?'':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+  var jours=Math.ceil((d2-d1)/86400000)||1;
+  var code=g.contratCode||(Math.random().toString(36).substr(2,6));
+  var u='https://cathydelormepets-source.github.io/TaxiCathyPets/contrat-garde.html?code='+code;
+  u+='&garde='+encodeURIComponent(g.ref||'');
+  u+='&nom='+encodeURIComponent(cl.nom||'')+'&prenom='+encodeURIComponent(cl.prenom||'')+'&email='+encodeURIComponent(cl.email||'')+'&tel='+encodeURIComponent(cl.tel||'');
+  u+='&animaux='+encodeURIComponent(anis);
+  u+='&debut='+encodeURIComponent(fmt(d1))+'&fin='+encodeURIComponent(fmt(d2))+'&jours='+jours;
+  u+='&total='+encodeURIComponent(E(g.price)+E(g.extra));
+  if(g.notes)u+='&notes='+encodeURIComponent(String(g.notes).slice(0,300));
+  g.contratCode=code;g.contratUrl=u;stamp(g);sav();
+  return u;
+}
+function grdGenContrat(id){
+  var g=db.gardes.find(function(x){return x.id===id});if(!g)return;
+  var cl=db.clients.find(function(x){return x.id===g.clientId})||{};
+  var url=genGardeContratUrl(g);
+  try{navigator.clipboard.writeText(url)}catch(e){}
+  var txt='Bonjour'+(cl.prenom?' '+cl.prenom:'')+',\n\nVoici le contrat de garde '+(g.ref||'')+' à lire et signer en ligne (2 minutes, depuis votre téléphone) :\n'+url+'\n\nPensez à indiquer votre personne de confiance et votre assureur.\n\nCathy Pets SAS — 07 81 30 41 10';
+  var tel=String(cl.tel||'').replace(/[^0-9+]/g,'');
+  var bd='<p style="font-size:13px;margin-bottom:8px">Lien copié. Le client lit le contrat, coche les attestations, indique sa personne de confiance et son assureur, puis signe. Tu reçois le contrat signé par mail.</p>'
+    +'<textarea readonly onclick="this.select()" style="width:100%;height:90px;font-size:11px;background:#080f1a;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px">'+esc(url)+'</textarea>';
+  var ft='<a class="btn gn" style="text-decoration:none" href="mailto:'+encodeURIComponent(cl.email||'')+'?subject='+encodeURIComponent('Votre contrat de garde '+(g.ref||'')+' — Cathy Pets')+'&body='+encodeURIComponent(txt)+'">✉️ Email</a> '
+    +(tel?'<a class="btn at" style="text-decoration:none" href="sms:'+tel+'?&body='+encodeURIComponent(txt)+'">💬 SMS</a> ':'')
+    +'<button class="btn" onclick="cMo()">Fermer</button>';
+  oMo('✍️ Contrat de garde en ligne — '+esc(g.ref||''),bd,ft);
 }
 function devGenPec(id){
   var q=db.devis.find(function(x){return x.id===id});if(!q)return;
@@ -11357,7 +11513,7 @@ function eGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)retu
   _editModalCliId=g.clientId;
   var aniPickerHtml=renderMultiAniPicker('egd',g.clientId);
   var accBlockHtml=renderAccBlock('egd');
-  oMo('✏️ '+g.ref,aniPickerHtml+accBlockHtml+'<div class="row"><div class="c6 fd"><label>Entrée</label><input id="eg_s" type="datetime-local" value="'+esc(g.start)+'"></div><div class="c6 fd"><label>Sortie</label><input id="eg_e" type="datetime-local" value="'+esc(g.end)+'"></div><div class="c4 fd"><label>Vente €</label><input id="eg_p" type="number" step="0.01" value="'+(g.price||0)+'"></div><div class="c4 fd"><label>Coût €</label><input id="eg_c" type="number" step="0.01" value="'+(g.cost||0)+'"></div><div class="c4 fd"><label>Extra €</label><input id="eg_x" type="number" step="0.01" value="'+(g.extra||0)+'"></div></div><div class="fd"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="eg_croq" style="width:auto"'+(g.croquettes?' checked':'')+'> 🦴 Croquettes fournies par Cathy Pets ('+E(db.settings.croqPrix||5).toFixed(2)+' €/jour)</label></div><div class="fd"><label>Notes</label><textarea id="eg_no">'+esc(g.notes)+'</textarea></div>','<button class="btn rd" onclick="delRec(\'gardes\',\''+id+'\',\''+esc(g.ref)+'\')">🗑️</button> <button class="btn" onclick="addRecurrence(\''+id+'\')" style="background:#1a2a3a;border-color:#7c3aed;color:#a78bfa">🔄 Récurrence</button> <button class="btn og" onclick="printContratGarde(\''+id+'\')">📄 Contrat</button> <button class="btn gn" onclick="sGrd(\''+id+'\')">💾</button>');
+  oMo('✏️ '+g.ref,aniPickerHtml+accBlockHtml+'<div class="row"><div class="c6 fd"><label>Entrée</label><input id="eg_s" type="datetime-local" value="'+esc(g.start)+'"></div><div class="c6 fd"><label>Sortie</label><input id="eg_e" type="datetime-local" value="'+esc(g.end)+'"></div><div class="c4 fd"><label>Vente €</label><input id="eg_p" type="number" step="0.01" value="'+(g.price||0)+'"></div><div class="c4 fd"><label>Coût €</label><input id="eg_c" type="number" step="0.01" value="'+(g.cost||0)+'"></div><div class="c4 fd"><label>Extra €</label><input id="eg_x" type="number" step="0.01" value="'+(g.extra||0)+'"></div></div><div class="fd"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="eg_croq" style="width:auto"'+(g.croquettes?' checked':'')+'> 🦴 Croquettes fournies par Cathy Pets ('+E(db.settings.croqPrix||5).toFixed(2)+' €/jour)</label></div><div class="fd"><label>Notes</label><textarea id="eg_no">'+esc(g.notes)+'</textarea></div>','<button class="btn rd" onclick="delRec(\'gardes\',\''+id+'\',\''+esc(g.ref)+'\')">🗑️</button> <button class="btn" onclick="addRecurrence(\''+id+'\')" style="background:#1a2a3a;border-color:#7c3aed;color:#a78bfa">🔄 Récurrence</button> <button class="btn og" onclick="printContratGarde(\''+id+'\')">📄 Contrat</button> <button class="btn" style="background:#0a2c2a;border-color:#2a6a60;color:#7ad7c0" onclick="grdGenContrat(\''+id+'\')" title="Lien pour que le client valide et signe le contrat de garde sur internet">✍️ Signature en ligne</button> <button class="btn gn" onclick="sGrd(\''+id+'\')">💾</button>');
   setTimeout(function(){setPickerAniIds('egd',getAniIds(g));setAccList('egd',g.accompagnants||[])},50);
 }
 function sGrd(id){var g=db.gardes.find(function(x){return x.id===id});if(!g)return;stamp(g);g.start=V('eg_s');g.end=V('eg_e');g.price=E(V('eg_p'));g.cost=E(V('eg_c'));g.extra=E(V('eg_x'));g.notes=V('eg_no');g.croquettes=!!($('eg_croq')&&$('eg_croq').checked);
@@ -16318,9 +16474,9 @@ function printDevisPro(id) {
   html += '<p style="margin:0 0 6px 0"><b>Art. 2 — Paiement du solde (clients particuliers) :</b> Le solde restant est exigible <b>au plus tard à la prise en charge des animaux</b>. À défaut de règlement intégral avant ou au moment de la prise en charge, Cathy Pets SAS se réserve le droit d\'<b>annuler le transport</b>, l\'acompte restant acquis à titre d\'indemnité (art. 1217 du Code civil).</p>';
   html += '<p style="margin:0 0 6px 0"><b>Art. 2 bis — Paiement (clients professionnels) :</b> Cathy Pets SAS se réserve le droit de fixer, pour chaque devis ou facture, l\'échéance de règlement applicable : <b>paiement à réception, à 15 jours ou à 30 jours date de facture</b>. L\'échéance retenue figure sur le devis et la facture. Conformément aux articles L441-10 et D441-5 du Code de commerce, tout retard entraîne de plein droit des pénalités au taux de 7,86% annuel et une indemnité forfaitaire de recouvrement de 40€ par facture, sans mise en demeure préalable. En cas d\'impayé, Cathy Pets SAS peut suspendre ou annuler toute prestation en cours ou à venir (art. 1219 du Code civil).</p>';
   html += '<p style="margin:0 0 6px 0"><b>Art. 3 — Propriété et droit de rétention :</b> Sans paiement intégral, l\'animal transporté reste sous la responsabilité et la garde de Cathy Pets SAS. L\'entreprise se réserve le droit de ne pas procéder à la livraison/dépose tant que le paiement complet n\'a pas été reçu.</p>';
-  html += '<p style="margin:0 0 6px 0"><b>Art. 4 — Engagement ferme et annulation :</b> Tout devis signé vaut engagement contractuel ferme et définitif (art. 1103 C.civ). Hors délai de 5 j. ouvrables après signature : remboursement en avoir valable 6 mois uniquement — aucun remboursement en numéraire. Le solde reste exigible si le créneau n\'a pu être repositionné (art. 1231-1 C.civ). Le droit de rétractation est exclu pour les services de transport à date fixe (art. L221-28 4° C.conso). Pour les transports groupés, l\'annulation d\'un participant ne modifie pas les obligations des autres participants. Ces conditions valent pour l\'ensemble des prestations : transport individuel, groupé, garde et pension d\'animaux.</p>';
-  html += '<p style="margin:0 0 6px 0"><b>Art. 5 bis — Conditions d\'accueil :</b> Animal identifié + vaccinations à jour exigées. <b>Pour les gardes et pensions : toux du chenil (Bordetella) OBLIGATOIRE</b> — animal non vacciné peut être refusé sans remboursement.</p>';
-  html += '<p style="margin:0 0 6px 0"><b>Art. 5 bis — Conditions d\'accueil :</b> Animal identifié + vaccinations à jour exigées à la PEC. <b>Garde/pension : toux du chenil (Bordetella) OBLIGATOIRE</b> — refus possible sans remboursement si non vacciné. <b>Nourriture non fournie par le client : supplément forfaitaire 5 €/jour ajouté à la facture.</b></p>';
+  html += '<p style="margin:0 0 6px 0"><b>Art. 4 — Engagement ferme et annulation :</b> Tout devis signé vaut engagement contractuel ferme et définitif (art. 1103 C.civ). Hors délai de 5 j. ouvrables après signature : remboursement en avoir valable 6 mois uniquement — aucun remboursement en numéraire. Le solde reste exigible si le créneau n\'a pu être repositionné (art. 1231-1 C.civ). Le droit de rétractation est exclu pour les services de transport à date fixe (art. L221-28 12° C.conso). Pour les transports groupés, l\'annulation d\'un participant ne modifie pas les obligations des autres participants. Ces conditions valent pour l\'ensemble des prestations : transport individuel, groupé, garde et pension d\'animaux.</p>';
+  html += '<p style="margin:0 0 6px 0"><b>Art. 5 bis — Conditions d\'accueil :</b> Animal identifié + vaccinations à jour exigées à la prise en charge. <b>Garde/pension : toux du chenil (Bordetella) OBLIGATOIRE et traitement antiparasitaire (puces, tiques, vermifuge) de moins de 30 jours</b> — refus possible sans remboursement si ces règles ne sont pas respectées. <b>Nourriture non fournie par le client : supplément forfaitaire 5 €/jour ajouté à la facture.</b></p>';
+  html += '<p style="margin:0 0 6px 0"><b>Art. 5 ter — Garde et pension uniquement : assurance, personne de confiance et dégâts :</b> Le client déclare être couvert par une assurance responsabilité civile pour son animal (attestation d\'assurance et permis de détention exigés pour les chiens de 1re et 2e catégorie). <b>Il désigne obligatoirement une personne de confiance</b>, joignable, habilitée à reprendre l\'animal s\'il est injoignable ou empêché, ou en cas de retour de l\'animal. Les dégradations de matériel causées par l\'animal, au-delà de l\'usure normale, sont facturées au coût réel, sur justificatif (art. 1947 C.civ). Le contrat de garde précise l\'ensemble des conditions.</p>';
   html += '<p style="margin:0;color:#666"><b>Art. 6 — Validité :</b> Ce devis est valable 30 jours à compter de sa date d\'émission. Passé ce délai, un nouveau devis devra être établi. Paiement par virement bancaire, espèces, ou chèque à l\'ordre de Cathy Pets SAS.</p>';
   html += '</div>';
   html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px">';
@@ -18697,7 +18853,7 @@ function printDevis(id){
   h+='<div class="footer">';
   h+='<strong>'+ENT('entNom')+'</strong> · '+ENT('entAdresse')+' · SIRET '+ENT('entSiret')+' · RCS '+ENT('entRcs')+'<br>';
   h+='Tél Taxi : '+ENT('entTel1')+' · Tél Garde : '+ENT('entTel2')+' · '+ENT('entEmail')+' · '+ENT('entWeb')+'<br>';
-  h+='<div class="cgv">📋 CONDITIONS GÉNÉRALES ESSENTIELLES — Cathy Pets SAS<br><b>Art. 1 — Acompte :</b> 30 % TTC à la signature. Sans acompte, aucune prestation planifiée.<br><b>Art. 2 — Solde :</b> Exigible à la prise en charge. Retard : +10 % + 40 € forfaitaires (art. L441-10 C.com).<br><b>Art. 3 — Rétention :</b> Sans paiement intégral, Cathy Pets peut refuser la restitution de l\'animal.<br><b>Art. 4 — Engagement ferme :</b> Tout devis signé = engagement définitif (art. 1103 C.civ). Hors 5 j. ouvrables : remboursement en avoir 6 mois uniquement — aucun remboursement numéraire. Droit de rétractation exclu — prestation à date fixe (art. L221-28 4° C.conso).<br><b>Art. 5 — Conditions d\'accueil :</b> Animal identifié + vaccinations à jour. <b>Garde/pension : toux du chenil (Bordetella) OBLIGATOIRE.</b> Nourriture non fournie par le client : supplément 5 €/jour facturé. Animaux CITES : documents obligatoires.<br><b>Art. 6 — Urgences :</b> En cas d\'urgence vétérinaire, Cathy Pets peut confier l\'animal à un véto ; frais refacturés au client.<br>Devis valable 30 jours. Agrément FR02146T2 · Licence JME 11 24 02068 · RC Pro Hiscox.</div>';
+  h+='<div class="cgv">📋 CONDITIONS GÉNÉRALES ESSENTIELLES — Cathy Pets SAS<br><b>Art. 1 — Acompte :</b> 30 % TTC à la signature. Sans acompte, aucune prestation planifiée.<br><b>Art. 2 — Solde :</b> Exigible à la prise en charge. Retard : +10 % + 40 € forfaitaires (art. L441-10 C.com).<br><b>Art. 3 — Rétention :</b> Sans paiement intégral, Cathy Pets peut refuser la restitution de l\'animal.<br><b>Art. 4 — Engagement ferme :</b> Tout devis signé = engagement définitif (art. 1103 C.civ). Hors 5 j. ouvrables : remboursement en avoir 6 mois uniquement — aucun remboursement numéraire. Droit de rétractation exclu — prestation à date fixe (art. L221-28 12° C.conso).<br><b>Art. 5 — Conditions d\'accueil :</b> Animal identifié + vaccinations à jour. <b>Garde/pension : toux du chenil (Bordetella) OBLIGATOIRE</b> et antiparasitaires de moins de 30 jours. Nourriture non fournie par le client : supplément 5 €/jour facturé. Animaux CITES : documents obligatoires.<br><b>Art. 6 — Urgences :</b> En cas d\'urgence vétérinaire, Cathy Pets peut confier l\'animal à un véto ; frais refacturés au client.<br><b>Art. 7 — Garde/pension uniquement :</b> assurance responsabilité civile du maître exigée. <b>Personne de confiance obligatoire</b> pour reprendre l\'animal. Dégâts causés par l\'animal facturés au coût réel, sur justificatif.<br>Devis valable 30 jours. Agrément FR02146T2 · Licence JME 11 24 02068 · RC Pro Hiscox.</div>';
   h+='</div></div>';
   h+='<script>window.onload=function(){window.print();}<\/script></body></html>';
   // Blob URL — compatible mobile Samsung Galaxy Fold (window.open blank bloqué)
@@ -20938,7 +21094,7 @@ function gcImport(){
       };
     });
 
-    try{localStorage.setItem(SK, JSON.stringify(db))}catch(e){console.warn('gcImport: stockage plein, événements en mémoire uniquement')}
+    try{localStorage.setItem(SK, _cpJson());_cpFlush()}catch(e){console.warn('gcImport: stockage plein, événements en mémoire uniquement')}
     document.getElementById('gcK2').textContent = items.length;
     document.getElementById('gcK3').textContent = new Date().toLocaleTimeString('fr-FR');
     document.getElementById('gcK1').textContent = '✅ Connecté';
@@ -26475,7 +26631,7 @@ function printContrat(id){
   h+='1. OBJET : Cathy Pets SAS assure le transport et/ou la garde d\'animaux domestiques et exotiques avec tout le soin nécessaire.<br>';
   h+='2. RESPONSABILITÉ : Cathy Pets est assurée en RC Professionnelle (Hiscox HSXIN320028640M). En cas d\'incident sanitaire imprévisible, notre responsabilité est limitée aux dommages couverts par notre assurance.<br>';
   h+='3. ANIMAUX CITES : Toute espèce protégée doit être accompagnée des documents réglementaires (permis CITES, certificats). Le client est responsable de leur conformité.<br>';
-  h+='4. ANNULATION &amp; ENGAGEMENT : Hors 5 j. ouvrables après signature : remboursement en avoir 6 mois uniquement. Solde exigible si créneau non repositionné (art. 1231-1 C.civ). Droit de rétractation exclu — prestation à date fixe (art. L221-28 4° C.conso).<br>';
+  h+='4. ANNULATION &amp; ENGAGEMENT : Hors 5 j. ouvrables après signature : remboursement en avoir 6 mois uniquement. Solde exigible si créneau non repositionné (art. 1231-1 C.civ). Droit de rétractation exclu — prestation à date fixe (art. L221-28 12° C.conso).<br>';
   h+='5. NOURRITURE GARDE/PENSION : Si le client ne fournit pas la nourriture de son animal, Cathy Pets SAS assure son alimentation au tarif de <b>5 € par jour</b>, automatiquement ajouté à la facture finale.<br>';
   h+='5. SOINS D\'URGENCE : En cas d\'urgence vétérinaire, Cathy Pets peut prendre les décisions nécessaires et refacturera les frais au client.<br>';
   h+='6. ACCORD : En signant ce contrat, le client accepte l\'ensemble des présentes conditions.</div>';
@@ -26590,6 +26746,15 @@ function printContratGarde(gardeId) {
   h += '<tr><td><strong>Sortie</strong></td><td>' + dateFin + ' à ' + heureFin + '</td></tr>';
   h += '<tr><td><strong>Durée totale</strong></td><td><b>' + jours + ' jour(s)</b></td></tr></table></div>';
   
+  // V80.116 : personne de confiance (obligatoire)
+  var _pcD='……………………………………………';
+  h += '<div class="section"><h3>👤 Personne de confiance — obligatoire</h3>';
+  h += '<div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;font-size:11px">';
+  h += '<div><span style="color:#888">Nom, prénom :</span> ' + (g.confianceNom || _pcD) + '</div>';
+  h += '<div><span style="color:#888">Téléphone :</span> ' + (g.confianceTel || '…………………………') + '</div>';
+  h += '<div><span style="color:#888">Lien :</span> ' + (g.confianceLien || '…………………………') + '</div>';
+  h += '</div><div style="font-size:10px;color:#666;margin-top:6px">Habilitée à reprendre l\'animal si le client est injoignable ou empêché, ou en cas de retour anticipé.</div></div>';
+
   // Tarification
   h += '<div class="tarif">';
   h += '<div style="display:flex;justify-content:space-between;align-items:center">';
@@ -26605,30 +26770,35 @@ function printContratGarde(gardeId) {
     h += '<div class="section"><h3>📝 Consignes particulières</h3><p style="white-space:pre-wrap;line-height:1.8">' + g.notes + '</p></div>';
   }
   
+  // V80.118 : conditions alignées sur les conditions de pension annotées par Cathy
   // CGV Garde
   h += '<div class="cgv"><h4>CONDITIONS GÉNÉRALES DE GARDE — CATHY PETS SAS</h4>';
-  h += '<strong>1. OBJET</strong> : Le prestataire s\'engage à héberger et prendre soin de(s) l\'animal(aux) confié(s) pendant la période définie ci-dessus.<br><br>';
-  h += '<strong>2. OBLIGATIONS DU CLIENT</strong> :<br>';
-  h += '• Fournir un animal en bonne santé, à jour de ses vaccinations — <b>dont la toux du chenil (Bordetella / Parainfluenza) OBLIGATOIRE pour tout séjour en pension</b><br>';
-  h += '• Communiquer tout problème de santé, allergie ou comportement particulier<br>';
-  h += '• Fournir la nourriture habituelle de l\'animal. <b>À défaut de nourriture fournie par le client, Cathy Pets SAS assurera l\'alimentation de l\'animal au tarif forfaitaire de 5 € par jour, automatiquement ajouté à la facture finale.</b><br>';
-  h += '• Transmettre les documents de l\'animal (carnet de santé, passeport si nécessaire)<br><br>';
-  h += '<strong>3. OBLIGATIONS DU PRESTATAIRE</strong> :<br>';
-  h += '• Assurer l\'hébergement, l\'alimentation et les soins quotidiens de l\'animal<br>';
-  h += '• Surveiller l\'état de santé de l\'animal et prévenir le client en cas de problème<br>';
-  h += '• En cas d\'urgence vétérinaire, prendre les mesures nécessaires et informer le client<br><br>';
-  h += '<strong>4. RESPONSABILITÉ</strong> : Le prestataire est assuré en RC Pro (Hiscox HSXIN320028640M). Sa responsabilité est limitée aux dommages couverts par son assurance. Le prestataire n\'est pas responsable des maladies préexistantes ou des problèmes de santé liés à l\'âge de l\'animal.<br><br>';
-  h += '<strong>5. FRAIS VÉTÉRINAIRES</strong> : En cas de soins vétérinaires d\'urgence, les frais seront avancés par le prestataire et refacturés au client sur présentation des justificatifs.<br><br>';
-  h += '<strong>6. ANNULATION &amp; ENGAGEMENT</strong> : Toute réservation signée constitue un engagement ferme et définitif (art. 1103 C.civ). Hors 5 j. ouvrables après signature : remboursement en avoir 6 mois uniquement, aucun remboursement en numéraire. Le solde reste exigible si le créneau n\'a pu être repositionné (art. 1231-1 C.civ). Le droit de rétractation est exclu pour les prestations à date définie (art. L221-28 4° C.conso).<br><br>';
-  h += '<strong>7. PROLONGATION</strong> : Toute prolongation doit être convenue par écrit et sera facturée au tarif journalier en vigueur.<br><br>';
-  h += '<strong>8. RÉCUPÉRATION</strong> : Le client s\'engage à récupérer l\'animal à la date et heure convenues. En cas de retard supérieur à 24h sans nouvelles, des frais de garde supplémentaires seront appliqués.</div>';
+  h += '<strong>1. OBJET ET SERVICES</strong> : Chez Cathy Pets, votre compagnon est accueilli comme à la maison. Nous hébergeons et prenons soin de(s) l\'animal(aux) confié(s) pendant la période définie ci-dessus. Pour donner à chacun toute l\'attention qu\'il mérite, nous accueillons 9 chiens au maximum, qui vivent en liberté. Le tarif journalier comprend l\'hébergement, les soins, les promenades et les photos de son séjour. <b>La nourriture n\'est pas comprise</b> (voir article 4).<br><br>';
+  h += '<strong>2. PRIX, RÉSERVATION ET PAIEMENT</strong> : Les prix sont exprimés en euros. Cathy Pets SAS peut modifier ses tarifs, mais la prestation est facturée au tarif en vigueur au jour de la réservation. La réservation se fait via cathypetsitter.com. <b>Un acompte de 30 % du montant total est exigé à la réservation ; le solde est à régler au dépôt de l\'animal.</b><br><br>';
+  h += '<strong>3. CONDITIONS D\'ACCUEIL ET RÈGLES SANITAIRES</strong> : L\'animal doit être identifié (puce ou tatouage). Ses vaccins doivent être à jour, réalisés depuis plus de 15 jours et moins d\'un an. <b>Vaccins obligatoires pour les chiens : maladie de Carré, hépatite de Rubarth, leptospirose, parvovirose et toux du chenil.</b> Vermifuge et traitement antiparasitaire (puces, tiques) de moins de 30 jours exigés. L\'animal ne doit présenter aucun signe de maladie contagieuse. <b>Tout animal ne respectant pas ces règles pourra être refusé à l\'arrivée, sans remboursement.</b> Si un mauvais état de santé ou la présence de parasites est constaté, une consultation vétérinaire est réalisée à la charge du client. Des règles sanitaires supplémentaires peuvent s\'ajouter selon les consignes des autorités (art. L.212-10 du Code rural ; arrêté du 3 avril 2014).<br><br>';
+  h += '<strong>4. OBLIGATIONS DU CLIENT</strong> :<br>• Communiquer tout problème de santé, allergie ou comportement particulier (agressivité, fugue, peur, chaleurs) — le client répond des conséquences d\'une information non déclarée<br>• Fournir la nourriture habituelle de l\'animal. <b>À défaut, Cathy Pets SAS assure l\'alimentation au tarif forfaitaire de 5 € par jour, ajouté à la facture finale</b><br>• Remettre les documents de l\'animal (carnet de santé, passeport si nécessaire)<br>• <b>Personne de confiance (obligatoire)</b> : le client désigne une personne majeure, joignable pendant toute la garde, habilitée à reprendre l\'animal en son nom si celui-ci doit être rendu avant la date prévue (maladie, comportement dangereux, non-respect des règles sanitaires) ou si le client est injoignable ou empêché à la date de sortie. La remise de l\'animal à cette personne, sur présentation d\'une pièce d\'identité, vaut restitution au client<br>• <b>Assurance responsabilité civile</b> : le client déclare être couvert par une assurance responsabilité civile garantissant les dommages causés par son animal, et en remet l\'attestation sur simple demande. Pour un chien de 1re ou 2e catégorie, l\'attestation d\'assurance et le permis de détention sont exigés à la prise en charge ; à défaut, l\'animal pourra être refusé<br><br>';
+  h += '<strong>5. HORAIRES</strong> : Ouverture du lundi au vendredi de 9h à 19h, le samedi et le dimanche de 10h à 18h. <b>Entrées et sorties des animaux : de 10h à 12h le matin et de 16h à 18h le soir.</b><br><br>';
+  h += '<strong>6. OBLIGATIONS DU PRESTATAIRE, HYGIÈNE ET ENTRETIEN</strong> :<br>• Nous veillons chaque jour sur votre compagnon : hébergement, soins quotidiens, attention portée à sa santé — et nous vous prévenons au moindre souci<br>• <b>Sorties</b> : en journée, il sort au moins toutes les 2 heures pour se dégourdir les pattes. Quand il fait très chaud ou en plein soleil, nous écourtons les sorties, restons à l\'ombre ou attendons les heures fraîches : sa sécurité passe avant tout<br>• Ses lieux de vie sont nettoyés chaque jour, dans le respect des règles d\'hygiène applicables (arrêté du 3 avril 2014)<br>• <b>Soins et mise en beauté</b> : tout au long de son séjour, votre chien est chouchouté — yeux et oreilles nettoyés avec douceur, brossage. Avant de vous retrouver, il a droit à une mise en beauté réalisée par un membre de notre équipe, comprise dans le séjour. Si vous préférez qu\'elle soit confiée à un toiletteur professionnel, c\'est possible, à votre charge : prévenez-nous simplement à l\'avance, pour que nous puissions réserver<br>• En cas d\'urgence vétérinaire, nous prenons aussitôt les mesures nécessaires et nous vous informons<br><br>';
+  h += '<strong>7. DURÉE, RETARD ET PROLONGATION</strong> : Le client respecte les dates de dépôt et de reprise convenues. Toute prolongation doit être convenue par écrit et est facturée au tarif journalier en vigueur. <b>En cas de retard à la reprise : 30 € par jour de retard.</b> Au-delà de 15 jours sans nouvelles du client, et après mise en demeure restée sans effet, l\'animal pourra être confié à un refuge, tous frais à la charge du client (art. 1915 et suivants et 1344 du Code civil). Le défaut de reprise prolongé et injustifié peut constituer le délit d\'abandon d\'animal (art. 521-1 du Code pénal).<br><br>';
+  h += '<strong>8. ANNULATION ET ENGAGEMENT</strong> : Toute réservation signée constitue un engagement ferme (art. 1103 C.civ). Le client dispose d\'un délai commercial de 5 jours ouvrables à compter de la réservation pour annuler sans motif ; le remboursement est alors effectué sous forme d\'avoir, sous 14 jours. Ce délai est une facilité accordée par Cathy Pets SAS : le droit légal de rétractation est exclu pour les prestations d\'hébergement à date déterminée (art. L.221-28, 12° C.conso). Passé ce délai, les sommes versées ne sont pas remboursables : un avoir valable 6 mois est proposé. Le solde reste exigible si le créneau n\'a pu être repositionné (art. 1231-1 C.civ).<br><br>';
+  h += '<strong>9. RÉSILIATION</strong> : Le contrat ne peut être résilié après le dépôt de l\'animal, sauf manquement grave de l\'une des parties. Si les documents obligatoires ne sont pas présentés, la réservation est annulée sans remboursement et le séjour reste entièrement dû (art. 1224 et suivants C.civ).<br><br>';
+  h += '<strong>10. RESPONSABILITÉ ET TRANSFERT DES RISQUES</strong> : La garde de l\'animal est transférée à Cathy Pets SAS à sa remise et revient au client, ou à sa personne de confiance, à sa restitution. Cathy Pets SAS est assurée en responsabilité civile professionnelle (Hiscox HSXIN320028640M) et répond des dommages causés par sa faute. Elle n\'est pas responsable des maladies préexistantes ou en incubation à l\'arrivée ni de leur aggravation, des problèmes de santé liés à l\'âge de l\'animal, des conséquences d\'un état de santé ou d\'un comportement non déclaré par le client, ni des cas de force majeure (art. 1218 C.civ). <b>Fugue ou vol</b> : l\'animal est accueilli sur un terrain sécurisé ; la responsabilité de Cathy Pets SAS suppose une faute de sa part. <b>État de santé et nutrition</b> : une perte d\'appétit, une variation de poids ou un changement de comportement peuvent résulter du changement d\'environnement, de l\'anxiété, de l\'alimentation antérieure ou de parasites présents à l\'arrivée ; ils ne constituent pas, à eux seuls, un manquement de Cathy Pets SAS.<br><br>';
+  h += '<strong>11. FRAIS VÉTÉRINAIRES, DÉCÈS ET DÉGÂTS</strong> : En cas de soins vétérinaires d\'urgence, les frais sont avancés par le prestataire et refacturés au client sur présentation des justificatifs. En cas de décès de l\'animal, une autopsie est réalisée, sauf pour les chiens de plus de 10 ans (sauf demande du client) ; les frais sont à la charge du client. Les dégradations de matériel ou d\'installations causées par l\'animal, au-delà de l\'usure normale, sont facturées au client au coût réel, sur justificatif (art. 1947 C.civ).<br><br>';
+  h += '<strong>12. DROIT À L\'IMAGE ET PROPRIÉTÉ INTELLECTUELLE</strong> : Le client autorise Cathy Pets SAS à utiliser les images de son animal sur ses supports de communication, sauf opposition écrite de sa part. Toute reproduction des contenus du site ou des documents de réservation est interdite sans autorisation.<br><br>';
+  h += '<strong>13. DONNÉES PERSONNELLES</strong> : Les données du client sont collectées et traitées pour la gestion de la réservation, conformément au RGPD et à la loi du 6 janvier 1978. Le client dispose d\'un droit d\'accès, de rectification, d\'effacement et d\'opposition, à exercer auprès de garde-transport@cathypetsitter.com, et peut saisir la CNIL.<br><br>';
+  h += '<strong>14. IMPAYÉS ET RECOUVREMENT</strong> : En cas de non-paiement à l\'échéance, Cathy Pets SAS adresse au client une mise en demeure par lettre recommandée avec accusé de réception (art. 1344 et suivants C.civ). À défaut de règlement dans le délai fixé, les sommes dues portent intérêt au taux légal (art. 1231-6 C.civ), sans préjudice, entre professionnels, de l\'indemnité forfaitaire de recouvrement de 40 € (art. L.441-10 C.com). Cathy Pets SAS peut confier le recouvrement à un commissaire de justice ou engager une procédure d\'injonction de payer ; les frais sont à la charge du client défaillant dans les limites prévues par la loi et par la décision de justice.<br><br>';
+  h += '<strong>15. RÉCLAMATIONS ET LITIGES</strong> : Toute réclamation est adressée par écrit à Cathy Pets SAS, qui recherche en priorité une solution amiable. Tout dommage susceptible d\'engager sa responsabilité est déclaré par Cathy Pets SAS à son assureur responsabilité civile professionnelle (Hiscox, contrat HSXIN320028640M). Le contrat est soumis au droit français. À défaut d\'accord, le litige est porté devant les juridictions compétentes : pour un consommateur, à son choix, celle du lieu où il demeurait à la conclusion du contrat ou celle du lieu du fait dommageable (art. R.631-3 C.conso) ; pour un professionnel, celle du siège social de Cathy Pets SAS. Chaque partie fait élection de domicile à l\'adresse déclarée lors de la réservation. Si une clause est déclarée nulle, les autres conservent leur validité.<br><br>';
+  h += '<strong>16. ACCEPTATION ET CONDITIONS GÉNÉRALES CATHY PETS</strong> : Le client reconnaît avoir pris connaissance des présentes conditions et les accepter. Le présent contrat est complété par les Conditions Générales de Vente de Cathy Pets SAS, remises avec le devis et disponibles sur simple demande.<br><br><b style="color:#1a7a6e">Merci de votre confiance. Chez Cathy Pets, les animaux restent notre passion. 🐾</b></div>';
   
   // Checklist client
   h += '<div class="section"><h3>✅ Attestations du client</h3>';
   h += '<div class="checkbox"><div class="checkbox-box"></div><div>Je certifie que mon animal est à jour de ses vaccinations, <b>dont la toux du chenil (Bordetella) obligatoire pour la pension</b></div></div>';
-  h += '<div class="checkbox"><div class="checkbox-box"></div><div>J\'ai communiqué tous les problèmes de santé connus de mon animal</div></div>';
+  h += '<div class="checkbox"><div class="checkbox-box"></div><div>Je certifie que mon animal est identifié et traité contre les parasites (puces, tiques, vermifuge) depuis moins de 30 jours</div></div>';
+  h += '<div class="checkbox"><div class="checkbox-box"></div><div>J\'ai communiqué tous les problèmes de santé et de comportement connus de mon animal</div></div>';
+  h += '<div class="checkbox"><div class="checkbox-box"></div><div>Je certifie être couvert par une assurance responsabilité civile pour mon animal — Assureur : ……………………………… N° de contrat : ………………………………</div></div>';
+  h += '<div class="checkbox"><div class="checkbox-box"></div><div>J\'ai désigné ci-dessus une personne de confiance, qui a accepté de reprendre mon animal si nécessaire</div></div>';
   h += '<div class="checkbox"><div class="checkbox-box"></div><div>J\'autorise le prestataire à prendre les décisions vétérinaires d\'urgence si nécessaire</div></div>';
-  h += '<div class="checkbox"><div class="checkbox-box"></div><div>J\'ai pris connaissance et accepte les conditions générales de garde ci-dessus</div></div>';
+  h += '<div class="checkbox"><div class="checkbox-box"></div><div>J\'ai pris connaissance et accepte les conditions générales de garde ci-dessus ainsi que les CGV de Cathy Pets SAS</div></div>';
   h += '</div>';
   
   // Signatures
@@ -27949,7 +28119,7 @@ if(db.settings.useFuelAPI!==false){
     try{var r=localStorage.getItem('cathypets_v20')||localStorage.getItem('cathypets_v19')||localStorage.getItem('cathypets_v18');return r?JSON.parse(r):null;}catch(e){return null;}
   }
   function terrainSaveDB(){
-    try{if(typeof db!=='undefined')localStorage.setItem('cathypets_v20',JSON.stringify(db));}catch(e){}
+    try{if(typeof db!=='undefined'){if(typeof _cpJson==='function'){localStorage.setItem('cathypets_v20',_cpJson());_cpFlush()}else localStorage.setItem('cathypets_v20',JSON.stringify(db))}}catch(e){}
   }
   function terrainLegs(t){
     try{if(typeof tLegs==='function')return tLegs(t)||[];}catch(e){}
@@ -31864,6 +32034,7 @@ function driveUploadJustif(dataUrl,name,cb){
   });
 }
 function backupDrive(force){
+  if(!_cpReady){_cpWait.push(function(){backupDrive(force)});return} // V80.112
   try{
     if(!_gcToken){if(force)showToast('🔑 Connecte Google (bouton Agenda) pour activer la sauvegarde Drive');return}
     var last=(db.settings||{}).lastDriveBackup||'';
