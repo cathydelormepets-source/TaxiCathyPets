@@ -620,7 +620,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.126</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V80.128</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -8539,6 +8539,8 @@ function genGardeContratUrl(g){
   g.contratCode=code;g.contratUrl=u;stamp(g);sav();
   return u;
 }
+// V80.128 : numéro au format WhatsApp (06… → 336…) ; vide = WhatsApp laisse choisir le contact
+function _waNum(t){var n=String(t||'').replace(/[^0-9+]/g,'');if(!n)return '';if(n.charAt(0)==='+')return n.slice(1);if(n.slice(0,2)==='00')return n.slice(2);if(n.charAt(0)==='0')return '33'+n.slice(1);return n}
 function grdGenContrat(id){
   var g=db.gardes.find(function(x){return x.id===id});if(!g)return;
   var cl=db.clients.find(function(x){return x.id===g.clientId})||{};
@@ -8549,6 +8551,7 @@ function grdGenContrat(id){
   var bd='<p style="font-size:13px;margin-bottom:8px">Lien copié. Le client lit le contrat, coche les attestations, indique sa personne de confiance et son assureur, puis signe. Tu reçois le contrat signé par mail.</p>'
     +'<textarea readonly onclick="this.select()" style="width:100%;height:90px;font-size:11px;background:#080f1a;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px">'+esc(url)+'</textarea>';
   var ft='<a class="btn gn" style="text-decoration:none" href="mailto:'+encodeURIComponent(cl.email||'')+'?subject='+encodeURIComponent('Votre contrat de garde '+(g.ref||'')+' — Cathy Pets')+'&body='+encodeURIComponent(txt)+'">✉️ Email</a> '
+    +'<a class="btn" target="_blank" rel="noopener" style="text-decoration:none;background:#0b3d2a;border-color:#25d366;color:#7dffb0" href="https://wa.me/'+_waNum(cl.tel)+'?text='+encodeURIComponent(txt)+'">🟢 WhatsApp</a> '
     +(tel?'<a class="btn at" style="text-decoration:none" href="sms:'+tel+'?&body='+encodeURIComponent(txt)+'">💬 SMS</a> ':'')
     +'<button class="btn" onclick="cMo()">Fermer</button>';
   oMo('✍️ Contrat de garde en ligne — '+esc(g.ref||''),bd,ft);
@@ -17344,6 +17347,8 @@ function renderPecList(){
     }
     
     var dateRecu=c.receivedAt?new Date(c.receivedAt).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'?';
+    if(!c.client)c.client={};
+    if(c.type==='garde'&&c.animaux&&c.animaux[0])aniInfo=esc(c.animaux[0].nom||''); // V80.127
     
     h+='<div style="background:rgba(255,255,255,.03);border-left:4px solid '+color+';border-radius:8px;padding:14px;margin-bottom:10px">';
     h+='<div style="display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap">';
@@ -17368,6 +17373,7 @@ function renderPecList(){
     
     // Animal
     if(aniInfo)h+='<div style="font-size:12px;color:var(--bl);margin-bottom:4px">🐾 '+aniInfo+'</div>';
+    if(c.type==='garde'&&c.garde)h+='<div style="font-size:11px;color:#7ad7c0;margin-bottom:4px">🏡 Contrat de garde '+esc(c.garde.ref||'')+' · '+esc(c.garde.debut||'?')+' → '+esc(c.garde.fin||'?')+'</div>';
     
     // Trajet
     if(c.trajet&&(c.trajet.depart||c.trajet.arrivee)){
@@ -17381,6 +17387,7 @@ function renderPecList(){
     // Actions
     h+='<div style="display:flex;flex-direction:column;gap:4px;min-width:140px">';
     h+='<button class="btn sm bu" onclick="viewPecDetail(\''+c.id+'\')" style="font-size:11px;font-weight:700">👁️ Voir détails</button>';
+    if(c.type==='garde')h+='<button class="btn sm og" onclick="printGardeSigne(\''+c.id+'\')" style="font-size:11px">📄 PDF signé</button>';
     if(status==='nouveau'||status==='lu'){
       h+='<button class="btn sm gn" onclick="markPecStatus(\''+c.id+'\',\'traite\')" style="font-size:11px">✅ Marquer traité</button>';
     }
@@ -17411,6 +17418,7 @@ function viewPecDetail(pecId){
     markPecStatus(pecId,'lu',true);
   }
   
+  if(c.type==='garde'){viewGardeSigne(pecId);return} // V80.127
   var bd='<div style="max-height:75vh;overflow-y:auto">';
   
   // Code + Devis
@@ -17537,6 +17545,76 @@ function printPecDetail(pecId){
   w.document.write(h);
   w.document.close();
   setTimeout(function(){w.print()},500);
+}
+
+// ═══ V80.127 : CONTRATS DE GARDE SIGNÉS EN LIGNE — détail, report dans la fiche, PDF complet ═══
+// Les données viennent d'une page publique : tout est échappé, le texte des conditions est filtré
+// (seules les balises de mise en forme sont conservées) et la signature doit être une image PNG.
+function _gsSafeHtml(t){
+  var s=esc(String(t||''));
+  return s.replace(/&lt;(\/?)(b|strong|h4)&gt;/g,'<$1$2>').replace(/&lt;br&gt;/g,'<br>').replace(/&lt;b style=&quot;color:#1a7a6e&quot;&gt;/g,'<b style="color:#1a7a6e">');
+}
+function _gsSig(c){return (typeof c.signature==='string'&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(c.signature))?c.signature:''}
+function _gsGarde(c){var ref=c.garde&&c.garde.ref;return ref?(db.gardes||[]).find(function(x){return x.ref===ref&&!x._deleted}):null}
+function viewGardeSigne(pecId){
+  var c=_pecCache.find(function(x){return x.id===pecId});
+  if(!c){showToast('Contrat introuvable');return}
+  var gd=c.garde||{},pc=c.confiance||{},as=c.assurance||{},cl=c.client||{},g=_gsGarde(c),sig=_gsSig(c);
+  var box='padding:10px;background:rgba(255,255,255,.03);border-radius:6px;font-size:12px;line-height:1.7';
+  var bd='<div style="max-height:75vh;overflow-y:auto">';
+  bd+='<div style="padding:10px;background:rgba(6,182,212,.1);border-left:3px solid #06b6d4;border-radius:6px;margin-bottom:14px;font-size:11px;color:var(--mt)">Contrat de garde <b>'+esc(gd.ref||'?')+'</b> · code <code style="background:#1a1a1a;padding:2px 6px;border-radius:3px">'+esc(c.code||'?')+'</code><br>Signé le '+esc(c.dateSignature||'?')+(g?'':'<br><span style="color:#f59e0b">⚠️ Garde introuvable dans l\'app avec cette référence</span>')+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">👤 Client</h4><div style="'+box+';margin-bottom:14px"><b>Signataire :</b> '+esc(c.signataire||((cl.prenom||'')+' '+(cl.nom||'')))+'<br><b>Tél pendant la garde :</b> '+esc(cl.tel||'?')+'<br><b>Email :</b> '+esc(cl.email||'?')+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🏡 Garde</h4><div style="'+box+';margin-bottom:14px"><b>Animal(aux) :</b> '+esc((c.animaux&&c.animaux[0]&&c.animaux[0].nom)||'?')+'<br><b>Entrée :</b> '+esc(gd.debut||'?')+'<br><b>Sortie :</b> '+esc(gd.fin||'?')+'<br><b>Durée :</b> '+esc(gd.jours||'?')+' jour(s) · <b>Total TTC :</b> '+euro(E(gd.total))+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🤝 Personne de confiance</h4><div style="'+box+';margin-bottom:14px"><b>'+esc(pc.nom||'?')+'</b> · '+esc(pc.tel||'?')+(pc.lien?' · '+esc(pc.lien):'')+'</div>';
+  bd+='<h4 style="color:var(--gd);margin-bottom:6px">🛡️ Assurance responsabilité civile</h4><div style="'+box+';margin-bottom:14px">'+esc(as.assureur||'?')+(as.police?' · contrat n° '+esc(as.police):'')+'<br>✅ 7 attestations cochées · conditions version '+esc(c.cgvVersion||'?')+'</div>';
+  if(sig)bd+='<h4 style="color:var(--gd);margin-bottom:6px">✍️ Signature du client</h4><div style="padding:10px;background:white;border-radius:6px;text-align:center;margin-bottom:14px"><img src="'+sig+'" style="max-width:100%;max-height:200px;border:1px solid #ddd;border-radius:4px"></div>';
+  bd+='</div>';
+  var ft='<button class="btn" onclick="cMo()" style="background:#1a2a3a;border-color:#2a4a6f;color:#8ec8ff">✕ Fermer</button> ';
+  ft+='<button class="btn og" onclick="printGardeSigne(\''+pecId+'\')">📄 PDF du contrat signé</button> ';
+  if(g)ft+='<button class="btn" onclick="gardeSigneToFiche(\''+pecId+'\')" style="background:#0a2c2a;border-color:#2a6a60;color:#7ad7c0">⬇️ Reporter dans la fiche garde</button> ';
+  if(c.status!=='traite')ft+='<button class="btn gn" onclick="markPecStatus(\''+pecId+'\',\'traite\');cMo()">✅ Marquer traité</button>';
+  oMo('🏡 Contrat de garde signé — '+esc(gd.ref||''),bd,ft);
+}
+function gardeSigneToFiche(pecId){
+  var c=_pecCache.find(function(x){return x.id===pecId});if(!c)return;
+  var g=_gsGarde(c);if(!g){showToast('⚠️ Garde introuvable dans l\'app');return}
+  var pc=c.confiance||{},as=c.assurance||{};
+  g.confianceNom=pc.nom||'';g.confianceTel=pc.tel||'';g.confianceLien=pc.lien||'';
+  g.assureurRC=as.assureur||'';g.assureurRCPolice=as.police||'';
+  g.contratSigneLe=c.dateSignature||'';g.contratSigneId=c.id;
+  stamp(g);sav();
+  showToast('✅ Personne de confiance et assurance reportées dans la garde '+(g.ref||''));
+}
+function printGardeSigne(pecId){
+  var c=_pecCache.find(function(x){return x.id===pecId});if(!c)return;
+  var gd=c.garde||{},pc=c.confiance||{},as=c.assurance||{},cl=c.client||{},sig=_gsSig(c);
+  var total=E(gd.total),tva=E(db.settings.tvaRate)||20,ht=total/(1+tva/100);
+  var h='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Contrat de garde signé '+esc(gd.ref||'')+'</title><style>';
+  h+='body{font-family:Arial,sans-serif;color:#333;font-size:11px;margin:0}.page{max-width:210mm;margin:0 auto;padding:15mm}';
+  h+='@media print{@page{size:A4;margin:10mm}.page{padding:6mm}}';
+  h+='.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #d4a843;padding-bottom:10px;margin-bottom:12px}';
+  h+='.parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.partie{background:#f8f9fa;padding:10px;border-radius:8px;border-left:4px solid #1a7a6e;line-height:1.7}.partie.client{border-left-color:#d4a843}';
+  h+='.section{margin:10px 0;padding:10px;background:#fafafa;border-radius:8px;break-inside:avoid}.section h3{margin:0 0 8px 0;font-size:12px;color:#1a7a6e;border-bottom:1px solid #ddd;padding-bottom:5px}';
+  h+='table{width:100%;border-collapse:collapse}td{padding:5px 8px;border-bottom:1px solid #eee}';
+  h+='.cgv{background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px 10px;font-size:8.5px;color:#555;line-height:1.32;margin:8px 0}.cgv h4{margin:0 0 8px 0;color:#1a7a6e;font-size:11px}';
+  h+='.signature{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;break-inside:avoid}.sig-box{border:1px solid #999;padding:8px;min-height:95px;border-radius:6px}.sig-label{font-size:10px;color:#666;text-transform:uppercase;margin-bottom:6px}';
+  h+='.ok{margin:3px 0}.footer{margin-top:8px;padding-top:6px;break-inside:avoid;border-top:2px solid #ddd;font-size:10px;color:#888;text-align:center}';
+  h+='</style></head><body><div class="page">';
+  h+='<div class="header"><div><div style="display:flex;align-items:center;gap:8px"><img src="'+LOGO_B64+'" style="height:55px"><img src="'+LOGO_GARDE_B64+'" style="height:55px;border-radius:6px"></div></div>';
+  h+='<div style="text-align:right"><div style="font-size:19px;font-weight:900;color:#d4a843">CONTRAT DE GARDE</div><div style="font-size:12px;color:#1a7a6e;font-weight:700">'+esc(gd.ref||'')+'</div><div style="font-size:10px;color:#1a7a6e;font-weight:700">✅ SIGNÉ EN LIGNE le '+esc(c.dateSignature||'?')+'</div></div></div>';
+  h+='<div class="parties"><div class="partie"><div style="font-size:10px;text-transform:uppercase;color:#666">Le prestataire</div><div style="font-size:13px;font-weight:700;color:#1a7a6e">SAS CATHY PETS</div>6 Chemin du Lavoir<br>02470 Neuilly-Saint-Front<br>SIRET : 928 564 269<br>07.83.43.63.06 · garde-transport@cathypetsitter.com</div>';
+  h+='<div class="partie client"><div style="font-size:10px;text-transform:uppercase;color:#666">Le client</div><div style="font-size:13px;font-weight:700;color:#d4a843">'+esc(c.signataire||((cl.prenom||'')+' '+(cl.nom||'')))+'</div>Téléphone pendant la garde : '+esc(cl.tel||'—')+'<br>Email : '+esc(cl.email||'—')+'</div></div>';
+  h+='<div class="section"><h3>🐾 Garde</h3><table><tr><td style="width:30%"><b>Animal(aux) confié(s)</b></td><td>'+esc((c.animaux&&c.animaux[0]&&c.animaux[0].nom)||'—')+'</td></tr><tr><td><b>Entrée</b></td><td>'+esc(gd.debut||'—')+'</td></tr><tr><td><b>Sortie</b></td><td>'+esc(gd.fin||'—')+'</td></tr><tr><td><b>Durée</b></td><td>'+esc(gd.jours||'—')+' jour(s)</td></tr><tr><td><b>Total TTC</b></td><td><b>'+euro(total)+'</b> (HT '+euro(ht)+' · TVA '+tva+' % '+euro(total-ht)+')</td></tr>'+(gd.notes?'<tr><td><b>Consignes</b></td><td>'+esc(gd.notes)+'</td></tr>':'')+'</table></div>';
+  h+='<div class="section"><h3>👤 Personne de confiance — obligatoire</h3><b>'+esc(pc.nom||'—')+'</b> · Téléphone : '+esc(pc.tel||'—')+(pc.lien?' · Lien : '+esc(pc.lien):'')+'<div style="font-size:10px;color:#666;margin-top:4px">Habilitée à reprendre l\'animal si le client est injoignable ou empêché, ou en cas de retour anticipé.</div></div>';
+  h+='<div class="cgv">'+_gsSafeHtml(c.cgvHtml||'')+'</div>';
+  h+='<div class="section"><h3>✅ Attestations du client — cochées lors de la signature</h3>';
+  ['Mon animal est à jour de ses vaccinations, dont la toux du chenil (Bordetella) obligatoire pour la pension','Mon animal est identifié et traité contre les parasites (puces, tiques, vermifuge) depuis moins de 30 jours','J\'ai communiqué tous les problèmes de santé et de comportement connus de mon animal','Je suis couvert par une assurance responsabilité civile pour mon animal — Assureur : '+esc(as.assureur||'—')+(as.police?' · contrat n° '+esc(as.police):''),'J\'autorise le prestataire à prendre les décisions vétérinaires d\'urgence si nécessaire','J\'ai pris connaissance et j\'accepte les conditions générales de garde ci-dessus ainsi que les CGV de Cathy Pets SAS','Ma personne de confiance a accepté de reprendre mon animal si nécessaire'].forEach(function(t){h+='<div class="ok">☑ '+t+'</div>'});
+  h+='</div>';
+  h+='<div class="signature"><div class="sig-box" style="position:relative"><div class="sig-label">Signature du prestataire</div>'+tamponHtml()+'<div style="font-size:10px;margin-top:4px">Cathy DELORME — Cathy Pets SAS</div></div>';
+  h+='<div class="sig-box"><div class="sig-label">Signature du client — « Lu et approuvé »</div>'+(sig?'<img src="'+sig+'" style="max-width:100%;max-height:85px">':'<div style="color:#c00">Signature non disponible</div>')+'<div style="font-size:9px;color:#666;margin-top:4px">Signé électroniquement le '+esc(c.dateSignature||'?')+' · Code contrat : '+esc(c.code||'?')+'</div></div></div>';
+  h+='<div class="footer">SAS CATHY PETS · Pet-sitting professionnel · Toutes espèces<br>6 Chemin du Lavoir, 02470 Neuilly-Saint-Front · 07.83.43.63.06 · cathypetsitter.com<br>Contrat signé en ligne — conditions version '+esc(c.cgvVersion||'?')+'.</div>';
+  h+='</div></body></html>';
+  openHtmlBlob(h,'Contrat_garde_signe_'+String(gd.ref||'').replace(/[^A-Za-z0-9_-]/g,'_')+'.html');
 }
 
 // Changer le statut d'un PEC
