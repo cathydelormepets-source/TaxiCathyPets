@@ -624,7 +624,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V82</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V82.2</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -9822,8 +9822,13 @@ function addDev(){
   }
   db.settings.nextQuote++;stamp(q);db.devis.push(q);lH('devis','Devis: '+q.ref+' ('+wps.length+' étapes, '+devLignes.length+' article(s))');sav();
   // V80.49 : si le devis a un trajet → synchro automatique vers la plateforme (sans prix)
-  if(wps.length>=2&&typeof syncSupabase==='function'){
-    setTimeout(function(){Promise.resolve(syncSupabase(true)).then(function(){showToast('🗺️ Trajet du devis '+q.ref+' visible sur la plateforme (sans tarif)')}).catch(function(){})},500);
+  // V82.2 : dès qu'une date est saisie, le trajet part sur la plateforme, même devis non validé
+  if(q.dateDebut&&typeof syncSupabase==='function'){
+    if(_devToSupabaseObj(q)){
+      setTimeout(function(){Promise.resolve(syncSupabase(true)).then(function(){showToast('🗺️ Trajet du devis '+q.ref+' visible sur la plateforme (sans tarif)')}).catch(function(){})},500);
+    } else {
+      setTimeout(function(){showToast('⚠️ Devis '+q.ref+' daté mais sans départ/arrivée : ajoute + PEC et + Destination pour qu\'il apparaisse sur la plateforme')},1200);
+    }
   }
   var dz=$('q_aniZone');if(dz)dz.innerHTML='';
   var da=$('q_accZone');if(da)da.innerHTML='';
@@ -9871,7 +9876,7 @@ function addDev(){
     setTimeout(function(){republishAllToPlatform(true)},500);
   }
   // 📅 AUTO-SYNC vers Google Agenda (si connecté + date)
-  if(_gcToken&&(q.dateDebut||q.date)){
+  if(q.dateDebut){
     try{gcAutoExportDevis(q)}catch(e){console.error('Erreur sync Agenda:',e)}
   }
   // Reset formulaire pour en créer un autre
@@ -12758,6 +12763,12 @@ function sDev(id){var q=db.devis.find(function(x){return x.id===id});if(!q)retur
   // 🌐 AUTO-SYNC vers plateforme Vercel (comme Google Agenda)
   if(fbConnected&&q.status!=='refusé'&&q.status!=='annulé'&&q.status!=='facturé'){
     setTimeout(function(){republishAllToPlatform(true)},300);
+  } else if(typeof syncSupabase==='function'){
+    // V82.2 : Firebase non connecté (ou devis refusé/annulé/facturé) → on met quand même la plateforme Vercel à jour
+    setTimeout(function(){try{syncSupabase(true)}catch(e){}},300);
+  }
+  if(q.dateDebut&&q.status!=='refusé'&&q.status!=='annulé'&&q.status!=='facturé'&&!_devToSupabaseObj(q)){
+    setTimeout(function(){showToast('⚠️ Devis '+q.ref+' daté mais sans départ/arrivée : ajoute + PEC et + Destination pour qu\'il apparaisse sur la plateforme')},1200);
   }
   // 📅 AUTO-SYNC Google Agenda
   if(_gcToken){
@@ -12765,11 +12776,14 @@ function sDev(id){var q=db.devis.find(function(x){return x.id===id});if(!q)retur
       if(q.status==='refusé'||q.status==='annulé'){
         // Supprimer de l'agenda si annulé/refusé
         if(q.gcEventId)gcDeleteDevis(q);
-      } else if(q.dateDebut||q.date){
+      } else if(q.dateDebut){
         // Mettre à jour (ou créer)
         gcAutoExportDevis(q);
       }
     }catch(e){console.error('Erreur sync Agenda:',e)}
+  } else if(q.dateDebut&&q.status!=='refusé'&&q.status!=='annulé'){
+    // V82.1 : jeton absent → tentative de reconnexion silencieuse, sinon file d'attente
+    try{gcAutoExportDevis(q)}catch(e){console.error('Erreur sync Agenda:',e)}
   }
 }
 // ═══ RENUMÉROTATION SÉQUENTIELLE — Format CERFRANCE 2026 ═══
@@ -19223,18 +19237,8 @@ function _devToSupabaseObj(q){
   // Fallbacks
   if(!origin)origin=q.departCity||q.departAddress||q.depart||'';
   if(!destination)destination=q.arriveeCity||q.arriveeAddress||q.arrivee||'';
-  // Extraction depuis objet/lignes
-  if(!origin||!destination){
-    var allText=(q.objet||'')+' '+(q.lignes||[]).map(function(lg){return (lg.article||'')+' '+(lg.desc||'')}).join(' ');
-    var patterns=[
-      /([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ][a-zàâäéèêëîïôöùûüÿç\-' ]{2,30})\s*[→➡]\s*([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ][a-zàâäéèêëîïôöùûüÿç\-' ]{2,30})/,
-      /([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ][a-zàâäéèêëîïôöùûüÿç\-' ]{2,30})\s*-\s*([A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ][a-zàâäéèêëîïôöùûüÿç\-' ]{2,30})/
-    ];
-    for(var pi=0;pi<patterns.length;pi++){
-      var m=allText.match(patterns[pi]);
-      if(m){if(!origin)origin=m[1].trim();if(!destination)destination=m[2].trim();break}
-    }
-  }
+  // V82.2 : plus de devinette dans le texte de l'objet (elle publiait des villes fausses, ex. « Orly → Saint »).
+  // Le départ et l'arrivée viennent uniquement des étapes du devis (+ PEC / + Destination).
   // Skip si pas de villes
   if(!origin||!destination)return null;
   // Stops intermédiaires
@@ -19247,14 +19251,14 @@ function _devToSupabaseObj(q){
     }).filter(Boolean);
   }
   // Date ISO
-  var datePrevue=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec||q.date;
+  var datePrevue=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec;
   var dateISO='';
   if(datePrevue){
     try{dateISO=new Date(datePrevue).toISOString()}catch(e){dateISO=datePrevue}
   }
   // Statut
   var status='available';
-  if(q.status==='accepté'||q.status==='accepte'||q.status==='signe')status='confirmed';
+  if(q.status==='accepté'||q.status==='accepte'||q.status==='signe'||q.status==='signé')status='confirmed';
   var tripType=stops.length>0?'tournee':'simple';
   return {
     id:q.id.substring(0,9),
@@ -19328,10 +19332,10 @@ function syncSupabase(silent){
   var today=tdy();
   act(db.devis).forEach(function(q){
     if(q.status==='refusé'||q.status==='annulé'||q.status==='facturé')return;
-    var datePrevue=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec||q.date;
-    if(datePrevue){
-      try{if(new Date(datePrevue).toISOString().slice(0,10)<today)return}catch(e){}
-    }
+    // V82.2 : seule la date d'exécution déclenche la publication (un devis sans date n'est pas publié)
+    var datePrevue=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec;
+    if(!datePrevue)return;
+    try{if(String(datePrevue).slice(0,10)<today)return}catch(e){}
     var obj=_devToSupabaseObj(q);
     if(obj){
       obj.source='v77';
@@ -22255,6 +22259,7 @@ function gcInitClient(clientId, promptMode){
         _gcToken = resp.access_token;
         db.settings.gcToken = _gcToken;
         sav(false);
+        setTimeout(function(){try{gcFlushPendingDevis()}catch(e){}},1500);
         // V80.4 : vérifier que la case "Envoyer des e-mails" a bien été cochée
         var okGmail=((resp.scope||'').indexOf('gmail.send')>=0);
         if(!okGmail&&window._mpPendingSend){
@@ -22304,6 +22309,7 @@ function gcSilentRenew(cb){
         callback:function(resp){
           if(resp&&resp.access_token){
             _gcToken=resp.access_token;db.settings.gcToken=_gcToken;sav(false);
+            setTimeout(function(){try{gcFlushPendingDevis()}catch(e){}},1500);
             done((resp.scope||'').indexOf('gmail.send')>=0);
           } else done(false);
         },
@@ -28758,9 +28764,11 @@ function gcAutoExportGarde(g){
 // 📋 EXPORT DEVIS VERS GOOGLE AGENDA (création ET mise à jour)
 // ═══════════════════════════════════════════════════════
 function gcAutoExportDevis(q){
-  if(!_gcToken)return;
-  var dateEvent=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec||q.date;
+  // V82.1 : uniquement la date d'exécution (jamais la date de création du devis)
+  var dateEvent=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec;
   if(!dateEvent)return;
+  // Agenda jamais configuré sur cet appareil → rien à faire
+  if(!_gcToken&&!db.settings.gcClientId)return;
   
   var calId=encodeURIComponent(db.settings.gcCalendarId||'primary');
   var cl=db.clients.find(function(c){return c.id===q.clientId;});
@@ -28774,8 +28782,9 @@ function gcAutoExportDevis(q){
   if(dateEndEvent.length>10)dateEndEvent=dateEndEvent.slice(0,10);
   
   var statusLabels={
-    'brouillon':'📝 Brouillon',
-    'envoyé':'📤 Envoyé','envoye':'📤 Envoyé',
+    'brouillon':'⏳ En attente de validation',
+    'en_attente':'⏳ En attente de validation','en attente':'⏳ En attente de validation',
+    'envoyé':'📤 Envoyé — en attente de validation','envoye':'📤 Envoyé — en attente de validation',
     'accepté':'✅ Accepté','accepte':'✅ Accepté',
     'signe':'✍️ Signé',
     'refusé':'❌ Refusé',
@@ -28783,6 +28792,7 @@ function gcAutoExportDevis(q){
     'facturé':'💶 Facturé'
   };
   var statusLbl=statusLabels[q.status]||q.status||'';
+  var _gcDevValide=(['accepté','accepte','signe','signé','facturé'].indexOf(q.status)>=0);
   
   var waMsg='';
   if(cl&&cl.tel){
@@ -28803,40 +28813,77 @@ function gcAutoExportDevis(q){
   if(waMsg)desc+='\n💬 WhatsApp: '+waMsg;
   
   var evData={
-    summary:'📋 DEVIS '+q.ref+' — '+(cl?cl.nom:'Client'),
+    summary:(_gcDevValide?'✅ DEVIS ':'⏳ DEVIS EN ATTENTE ')+q.ref+' — '+(cl?cl.nom:'Client'),
     description:desc,
     location:legs.length>=1?legs[0]:'',
     start:{dateTime:dateEvent+'T08:00:00',timeZone:'Europe/Paris'},
     end:{dateTime:dateEndEvent+'T18:00:00',timeZone:'Europe/Paris'},
     colorId:'5',
-    reminders:{useDefault:false,overrides:[{method:'popup',minutes:1440},{method:'popup',minutes:60}]}
+    reminders:{useDefault:false,overrides:[{method:'popup',minutes:4320},{method:'popup',minutes:1440},{method:'popup',minutes:60}]}
   };
   
-  // Si l'événement existe déjà, on le MET À JOUR (PATCH)
-  if(q.gcEventId){
-    fetch('https://www.googleapis.com/calendar/v3/calendars/'+calId+'/events/'+q.gcEventId,{
-      method:'PATCH',headers:{'Authorization':'Bearer '+_gcToken,'Content-Type':'application/json'},
+  // V82.1 : envoi fiable — jeton expiré (401) → renouvellement silencieux puis nouvel essai ;
+  // si l'Agenda reste injoignable, le devis est mis en file d'attente (q.gcPending) et repart
+  // automatiquement à la prochaine connexion Google.
+  var _gcFail=function(){
+    q.gcPending=true;safeSave();
+    gcLog('⚠️ Devis '+q.ref+' en attente d\'ajout à l\'Agenda (Google déconnecté)','err');
+    showToast('⚠️ Google Agenda déconnecté — devis '+q.ref+' en file d\'attente. Reconnecte Google Agenda.');
+  };
+  var _gcRenewThen=function(){
+    var old=_gcToken;
+    gcSilentRenew(function(){
+      if(_gcToken&&_gcToken!==old){_gcSend(true)}else{_gcFail()}
+    });
+  };
+  var _gcSend=function(retried){
+    var isUpd=!!q.gcEventId;
+    var url='https://www.googleapis.com/calendar/v3/calendars/'+calId+'/events'+(isUpd?'/'+q.gcEventId:'');
+    fetch(url,{
+      method:isUpd?'PATCH':'POST',headers:{'Authorization':'Bearer '+_gcToken,'Content-Type':'application/json'},
       body:JSON.stringify(evData)
     }).then(function(r){
-      if(r.ok){gcLog('📅 Devis '+q.ref+' mis à jour dans Agenda','ok');}
-      else if(r.status===404){
+      if(r.status===401||r.status===403){
+        if(retried){_gcFail()}else{_gcRenewThen()}
+        return null;
+      }
+      if(isUpd&&(r.status===404||r.status===410)){
         // Event supprimé manuellement dans Google → recréer
-        q.gcEventId=null;
-        gcAutoExportDevis(q);
+        q.gcEventId=null;_gcSend(retried);
+        return null;
       }
-    }).catch(function(){});
-  } else {
-    fetch('https://www.googleapis.com/calendar/v3/calendars/'+calId+'/events',{
-      method:'POST',headers:{'Authorization':'Bearer '+_gcToken,'Content-Type':'application/json'},
-      body:JSON.stringify(evData)
-    }).then(function(r){return r.json();}).then(function(d){
+      if(!r.ok){_gcFail();return null}
+      return r.json();
+    }).then(function(d){
+      if(!d)return;
       if(d.id){
-        q.gcEventId=d.id;
+        q.gcEventId=d.id;q.gcPending=false;
         safeSave();
-        gcLog('📅 Devis '+q.ref+' ajouté à Google Agenda','ok');
+        gcLog('📅 Devis '+q.ref+(isUpd?' mis à jour dans Agenda':' ajouté à Google Agenda'),'ok');
+        if(!isUpd)showToast('📅 Devis '+q.ref+' ajouté à Google Agenda (rappels J-3, J-1 et 1 h avant)');
       }
-    }).catch(function(){});
-  }
+    }).catch(function(){_gcFail()});
+  };
+  if(!_gcToken){_gcRenewThen();return}
+  _gcSend(false);
+}
+
+// V82.1 : renvoie vers l'Agenda les devis datés restés en file d'attente (ou jamais exportés)
+var _gcFlushLast=0;
+function gcFlushPendingDevis(){
+  if(!_gcToken)return;
+  // garde-fou : au plus une relance par minute (évite toute boucle si Google refuse le jeton)
+  if(Date.now()-_gcFlushLast<60000)return;
+  _gcFlushLast=Date.now();
+  var today=new Date().toISOString().slice(0,10);
+  act(db.devis).filter(function(q){
+    if(q.gcEventId)return false;
+    if(q.status==='refusé'||q.status==='annulé'||q.status==='facturé')return false;
+    var d=q.dateDebut||q.dateTransport||q.dateLivraison||q.dateExec;
+    return d&&d.slice(0,10)>=today;
+  }).forEach(function(q,i){
+    setTimeout(function(){try{gcAutoExportDevis(q)}catch(e){}},i*400);
+  });
 }
 
 // Supprimer le devis de Google Agenda (utile pour la suppression d'un devis ou annulation)
@@ -28862,7 +28909,7 @@ function exportDevToGCal(devId){
     }
     return;
   }
-  if(!q.dateDebut&&!q.date){
+  if(!q.dateDebut){
     alert('⚠️ Ce devis n\'a pas de date — impossible d\'ajouter à l\'Agenda\n\nModifie le devis et ajoute une date d\'exécution');
     return;
   }
@@ -31451,7 +31498,7 @@ window.syncNowGCal = function(){
   if($('gcal_rdv') && $('gcal_rdv').checked){
     act(db.devis).filter(function(q){ 
       if(q.status==='refusé'||q.status==='annulé'||q.status==='facturé')return false;
-      var d = q.dateDebut||q.date;
+      var d = q.dateDebut;
       return d && d.slice(0,10) >= today;
     }).forEach(function(q){
       try{gcAutoExportDevis(q);count++}catch(e){console.error('Erreur sync devis:',e)}
