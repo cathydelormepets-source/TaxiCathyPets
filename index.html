@@ -624,7 +624,7 @@ body.nuit .card{border-color:#0a1520}
 </div>
 </aside>
 <main class="main">
-<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V82.2</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mtg" onclick="tSb(true)">☰</button><div><h2 id="pTi">Dashboard</h2><div class="sub" id="synI">—</div></div></div><div class="acts"><span id="modeBadge" onclick="switchMode(_appMode==='admin'?'chauffeur':'admin')" style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;cursor:pointer;background:rgba(26,122,110,.15);color:var(--a2)">🐾 Cathy Pets</span><span title="Version de l'application" style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(232,101,10,.18);color:#f0a060">V82.3</span><div class="sync-badge"><span class="sync-dot off" id="syncDot"></span><span id="syncLbl">Local</span></div><span id="pwaStatus" style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block;margin-right:4px" title="Hors-ligne"></span><button class="btn" onclick="sTab('rech');setTimeout(function(){var i=$('srI');if(i)i.focus()},200)" title="Recherche globale" data-role="admin">🔎</button><button class="btn at" onclick="sav(true)">💾 Sauver</button><button id="pwaInstallBtn" class="btn gn" onclick="installPWA()" style="display:none">📲 Installer</button><button class="btn gn" onclick="saveAppToPhone()" title="Sauvegarder l'appli sur le téléphone">📲 Sauver appli</button><button class="btn" onclick="expJ()" data-role="admin">⬇️ Export données</button><label class="btn" style="cursor:pointer" data-role="admin">⬆️ Import<input type="file" accept=".json" style="display:none" onchange="impJ(event)"></label></div></div>
 <div class="cnt">
 
 <!-- DASHBOARD -->
@@ -4468,6 +4468,7 @@ document.getElementById('q_contrat_pec').addEventListener('change',function(){
     Tes clients verront immédiatement les nouveaux trajets sur <a href="https://cathydelormepets-source-cathy-pets.vercel.app/" target="_blank" style="color:#22c55e">cathydelormepets-source-cathy-pets.vercel.app</a>
   </div>
   <button class="btn gn" onclick="syncSupabase(false)" style="padding:10px 18px;font-weight:700">🚀 Synchroniser vers la plateforme Vercel</button>
+  <button class="btn" onclick="plImportPlatformTrips(false)" style="padding:10px 18px;font-weight:700;margin-left:6px;background:#1a2a3a;border-color:#2a4a6f;color:#8ec8ff" title="Ajoute dans V77 (Transports) et dans Google Agenda les trajets créés directement sur la plateforme">📥 Importer les trajets de la plateforme (V77 + Agenda)</button>
 </div>
 
 <!-- Configuration -->
@@ -17962,7 +17963,7 @@ function republishAllToPlatform(silent){
 function _publishAllToPlatform(silent){
   if(!fbConnected){if(!silent)alert('⚠️ Firebase n\'est pas connecté');return}
   var today=tdy();
-  var trsAFuturs=act(db.transports).filter(function(t){return t.date&&t.date>=today});
+  var trsAFuturs=act(db.transports).filter(function(t){return t.date&&t.date>=today&&!t.platformTripId});
   var grdsAFuturs=act(db.gardes).filter(function(g){return g.start&&g.start.slice(0,10)>=today});
   var devsRoutes=act(db.devis).filter(function(q){
     return q.status!=='refusé'&&q.status!=='annulé'&&q.status!=='facturé';
@@ -19323,6 +19324,66 @@ function _trToSupabaseObj(t){
   };
 }
 
+// ═══════════════════════════════════════════════════════
+// V82.3 : 📥 IMPORT des trajets créés sur la plateforme Vercel → transports V77 + Google Agenda
+// Un trajet plateforme n'est importé qu'une fois (identifiant fixe t_plat_<id>), même sur plusieurs appareils.
+// ═══════════════════════════════════════════════════════
+function plImportPlatformTrips(silent,tripsList){
+  silent=silent===true;
+  var run=function(trips){
+    var today=tdy(),created=[];
+    var p2=function(x){return (x<10?'0':'')+x};
+    db.platImported=db.platImported||{};
+    (trips||[]).forEach(function(tr){
+      if(!tr||!tr.id)return;
+      if(tr.source==='v77'||tr.source==='request')return;
+      if(!tr.date||!tr.origin||!tr.destination)return;
+      var d=new Date(tr.date);if(isNaN(d.getTime()))return;
+      var dl=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+      if(dl<today)return;
+      var tid='t_plat_'+tr.id;
+      if(db.platImported[tr.id])return;
+      if((db.transports||[]).some(function(x){return x.id===tid||x.platformTripId===tr.id}))return;
+      var stops=(tr.stops||[]).map(function(st){return st&&st.city}).filter(Boolean);
+      var wps=[{address:tr.origin,label:'Départ'}];
+      stops.forEach(function(c){wps.push({address:c,label:'Arrêt'})});
+      wps.push({address:tr.destination,label:'Destination'});
+      var axe=[tr.origin].concat(stops,[tr.destination]).join(' → ');
+      var t={id:tid,ref:'TR-'+(act(db.transports).length+1).toString().padStart(4,'0'),
+        clientId:'',type:'simple',date:dl,heure:p2(d.getHours())+':'+p2(d.getMinutes()),
+        waypoints:wps,participants:1,kmManual:0,kmAuto:0,tolls:0,price:0,
+        tourZone:axe,platformTripId:tr.id,
+        notes:'🌐 Trajet créé sur la plateforme Vercel'+(tr.tourTitle?' — '+tr.tourTitle:'')+(tr.notes?'\n'+tr.notes:'')};
+      stamp(t);db.transports.push(t);db.platImported[tr.id]=1;created.push(t);
+    });
+    if(created.length){
+      sav();
+      lH('transport','📥 '+created.length+' trajet(s) importé(s) de la plateforme : '+created.map(function(t){return t.ref}).join(', '));
+      try{rTrp()}catch(e){}
+      created.forEach(function(t,i){setTimeout(function(){try{gcAutoExportTransport(t)}catch(e){}},500+i*500)});
+      showToast('📥 '+created.length+' trajet(s) de la plateforme ajouté(s) à V77 et à Google Agenda');
+    } else if(!silent){
+      showToast('✅ Aucun nouveau trajet de la plateforme à importer');
+    }
+    return created.length;
+  };
+  if(tripsList){return run(tripsList)}
+  return fetch(SUPABASE_URL+'/rest/v1/app_data?key=eq.'+SUPABASE_TRIPS_KEY+'&select=value',{
+    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}
+  }).then(function(r){return r.json()}).then(function(a){
+    return run(((a&&a[0])||{}).value||[]);
+  }).catch(function(err){
+    if(!silent)showToast('❌ Import plateforme impossible : '+err.message);
+  });
+}
+// Import automatique : jamais sur une application vide et non connectée (évite les doublons entre appareils)
+function plAutoImportPlatformTrips(){
+  try{
+    if(!(typeof fbConnected!=='undefined'&&fbConnected)&&!((db.clients||[]).length||(db.devis||[]).length))return;
+    plImportPlatformTrips(true);
+  }catch(e){}
+}
+
 // Synchroniser tous les trajets V77 vers Supabase (MODE MERGE - ne touche pas aux trajets créés sur la plateforme)
 function syncSupabase(silent){
   silent=silent===true;
@@ -19345,6 +19406,7 @@ function syncSupabase(silent){
   });
   act(db.transports).forEach(function(t){
     if(!t.date||t.date<today)return;
+    if(t.platformTripId)return; // V82.3 : déjà sur la plateforme (trajet importé) → pas de doublon
     var obj=_trToSupabaseObj(t);
     if(obj){
       obj.source='v77';
@@ -19364,6 +19426,8 @@ function syncSupabase(silent){
   ]).then(function(results){
     var existingTrips=(results[0][0]||{}).value||[];
     var requests=(results[1][0]||{}).value||[];
+    // V82.3 : les trajets créés sur la plateforme entrent aussi dans V77 + Agenda
+    setTimeout(function(){try{plImportPlatformTrips(true,existingTrips)}catch(e){}},300);
     
     // 3. Garder UNIQUEMENT les trajets créés directement sur la plateforme (PAS source='v77' et PAS source='request')
     var nonV77Trips=existingTrips.filter(function(t){return t.source!=='v77'&&t.source!=='request'});
@@ -28713,31 +28777,72 @@ function genLivreFactures(){
 
 // =================== GOOGLE AGENDA AUTO-EXPORT ===================
 function gcAutoExportTransport(t){
-  if(!_gcToken||!t.date) return;
+  // V82.3 : envoi fiable (jeton expiré → renouvellement), mise à jour si l'événement existe,
+  // identifiant fixe pour les trajets venus de la plateforme (jamais de doublon dans l'Agenda)
+  if(!t.date) return;
+  if(!_gcToken&&!db.settings.gcClientId) return;
   var calId = encodeURIComponent(db.settings.gcCalendarId||'primary');
   var legs = tLegs(t);
   var cl = db.clients.find(function(c){return c.id===t.clientId;});
   var _aids=getAniIds(t);var an=_aids.length?db.animaux.find(function(a){return a.id===_aids[0]}):null;
   var waMsg = 'https://wa.me/33'+(cl&&cl.tel?cl.tel.replace(/^0/,'').replace(/\s/g,''):'')+'?text='+encodeURIComponent('Bonjour '+(cl?cl.nom:'')+', confirmation de votre transport '+t.ref+' le '+t.date+'. '+ENT('entNom')+' '+ENT('entTel1')+'');
   var evData = {
-    summary:'🚗 '+t.ref+' — '+(cl?cl.nom:'Client'),
+    summary:'🚗 '+t.ref+' — '+(cl?cl.nom:(t.tourZone||'Trajet')),
     description:'Transport Cathy Pets\nClient: '+(cl?cl.nom+' '+(cl.prenom||''):'')+'\nAnimal: '+(an?an.nom+' ('+an.espece+')':'')+'\nTrajet: '+(legs.join(' → '))+'\nKm: '+(t.kmManual||0)+'\nMontant: '+euro(t.price)+'\n\n'+ENT('entNom')+' — '+ENT('entTel1')+'\n'+waMsg,
     location: legs.length?legs[0]:'',
     start:{dateTime:t.date+'T08:00:00',timeZone:'Europe/Paris'},
     end:{dateTime:t.date+'T18:00:00',timeZone:'Europe/Paris'},
     colorId:'2',
-    reminders:{useDefault:false,overrides:[{method:'popup',minutes:1440},{method:'popup',minutes:60}]}
+    reminders:{useDefault:false,overrides:[{method:'popup',minutes:4320},{method:'popup',minutes:1440},{method:'popup',minutes:60}]}
   };
-  fetch('https://www.googleapis.com/calendar/v3/calendars/'+calId+'/events',{
-    method:'POST',headers:{'Authorization':'Bearer '+_gcToken,'Content-Type':'application/json'},
-    body:JSON.stringify(evData)
-  }).then(function(r){return r.json();}).then(function(d){
-    if(d.id){
-      t.gcEventId=d.id;
-      safeSave();
-      gcLog('📅 '+t.ref+' ajouté à Google Agenda','ok');
-    }
-  }).catch(function(){});
+  var fixedId=t.platformTripId?_gcPlatEventId(t.platformTripId):'';
+  var _fail=function(){
+    t.gcPending=true;safeSave();
+    gcLog('⚠️ '+t.ref+' en attente d\'ajout à l\'Agenda (Google déconnecté)','err');
+  };
+  var _renewThen=function(){
+    var oldTok=_gcToken;
+    gcSilentRenew(function(){
+      if(_gcToken&&_gcToken!==oldTok){_send(true)}else{_fail()}
+    });
+  };
+  var _send=function(retried,forceId){
+    var updId=forceId||t.gcEventId||'';
+    var body=JSON.parse(JSON.stringify(evData));
+    if(!updId&&fixedId)body.id=fixedId;
+    if(forceId)body.status='confirmed';
+    fetch('https://www.googleapis.com/calendar/v3/calendars/'+calId+'/events'+(updId?'/'+updId:''),{
+      method:updId?'PATCH':'POST',headers:{'Authorization':'Bearer '+_gcToken,'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){
+      if(r.status===401||r.status===403){
+        if(retried){_fail()}else{_renewThen()}
+        return null;
+      }
+      if(!updId&&r.status===409&&fixedId){_send(retried,fixedId);return null}
+      if(updId&&(r.status===404||r.status===410)){
+        t.gcEventId=null;
+        if(forceId){_fail()}else{_send(retried)}
+        return null;
+      }
+      if(!r.ok){_fail();return null}
+      return r.json();
+    }).then(function(d){
+      if(d&&d.id){
+        t.gcEventId=d.id;t.gcPending=false;
+        safeSave();
+        gcLog('📅 '+t.ref+(updId?' mis à jour dans Agenda':' ajouté à Google Agenda'),'ok');
+      }
+    }).catch(function(){_fail()});
+  };
+  if(!_gcToken){_renewThen();return}
+  _send(false);
+}
+// Identifiant d'événement Google fixe pour un trajet de la plateforme (caractères 0-9 a-f uniquement)
+function _gcPlatEventId(pid){
+  var h='';pid=String(pid||'');
+  for(var i=0;i<pid.length;i++){h+=pid.charCodeAt(i).toString(16)}
+  return 'cpplat'.replace(/[^a-v0-9]/g,'')+h;
 }
 
 function gcAutoExportGarde(g){
@@ -28883,6 +28988,12 @@ function gcFlushPendingDevis(){
     return d&&d.slice(0,10)>=today;
   }).forEach(function(q,i){
     setTimeout(function(){try{gcAutoExportDevis(q)}catch(e){}},i*400);
+  });
+  // V82.3 : transports restés en attente (dont les trajets importés de la plateforme)
+  act(db.transports).filter(function(t){
+    return !t.gcEventId&&(t.gcPending||t.platformTripId)&&t.date&&t.date>=today;
+  }).forEach(function(t,i){
+    setTimeout(function(){try{gcAutoExportTransport(t)}catch(e){}},3000+i*400);
   });
 }
 
@@ -29433,6 +29544,8 @@ resetDWPs();
 try{ facSwitchMode('direct'); fdAddLigne(); }catch(e){}
 setTimeout(initNotifications,2000);
 setTimeout(gcAutoRestore,1000);
+// V82.3 : import automatique des trajets de la plateforme
+try{setTimeout(function(){plAutoImportPlatformTrips()},12000);setInterval(function(){plAutoImportPlatformTrips()},15*60000)}catch(e){}
 // Init nouvelles features
 setTimeout(loadMeteo,500);
 try{renderChecklist()}catch(e){}
